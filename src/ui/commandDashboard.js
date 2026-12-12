@@ -228,7 +228,7 @@ export class CommandDashboard {
     this.markersOn = true;
     this.lowBandwidth = false;
     this.prevResolutionScale = null;
-    this.gridOn = true;
+    this.gridOn = false;
     this.gridLoading = false;
     this.gridUserOff = false;
     this.seeking = false;
@@ -561,16 +561,8 @@ export class CommandDashboard {
     this.r.right = col;
     rd.dock(this.r['risk-slot'], 'sukkur');
     document.getElementById('gmaps-pill-risk')?.classList.add('active');
-    this.gridLoading = true;
-    Promise.resolve(this.ui._showRiskLayer('sukkur'))
-      .catch(() => {})
-      .finally(() => {
-        this.gridLoading = false;
-        if (!this.destroyed) {
-          this.syncModes();
-          this.drawHazard();
-        }
-      });
+    // The risk panel stays accessible; its optional globe overlay starts on demand.
+
   }
 
   buildStrip() {
