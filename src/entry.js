@@ -1,7 +1,7 @@
 import './ui/styles/floodtrace-entry.css';
 const root = document.createElement('main');
 root.id = 'floodtrace-entry';
-root.innerHTML = `<header class="ft-header"><a href="/" class="ft-brand"><img src="/logo.svg" alt="" width="38" height="38">FloodTrace Pakistan <span>Agaahi</span></a><span>Hackathon proof of concept</span></header>
+root.innerHTML = `<header class="ft-header"><a href="/" class="ft-brand"><img src="/logo.svg" alt="" width="38" height="38">Agaahi <span>FloodTrace Pakistan</span></a><span>Hackathon proof of concept</span></header>
 <section class="ft-welcome"><h1>Explore a flood scenario.<br>Plan a practice response.</h1><p>Follow a modeled hazard through Pakistan’s river basin, inspect an affected location, review an incident and decide how to allocate a simulated response.</p><nav aria-label="Start the demonstration"><a class="ft-button ft-primary" href="/map">Open 3D map</a><a class="ft-button" href="/rescue">Start rescue exercise</a></nav>
 <div class="ft-journey"><h2>From hazard to response</h2><ol><li><strong>Model a hazard</strong><span>Choose a scenario, severity and timeline.</span></li><li><strong>Inspect a location</strong><span>Explore exposure and illustrative risk overlays.</span></li><li><strong>Review an incident</strong><span>Add fictional details and check rule-based priority.</span></li><li><strong>Decide a response</strong><span>Reserve a demo unit and follow its simulated dispatch.</span></li></ol></div><p class="ft-limit">Open access · No sign-in required. Modeled scenarios are demonstrations, not validated forecasts. Practice actions do not contact emergency services.</p><p id="ft-start-status" role="status"></p></section>`;
 document.body.append(root);
