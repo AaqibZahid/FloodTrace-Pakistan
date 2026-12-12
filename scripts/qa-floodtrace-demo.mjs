@@ -127,6 +127,7 @@ try {
     clearInterval(progress);
   }
   await page.waitForFunction(() => window.__godsEyeView, { timeout: 180000 });
+  check('dark dashboard theme is active', await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sc-background').trim() === '#09090b'));
   await new Promise((resolve) => setTimeout(resolve, 4500));
   check(
     'new entry suppresses the legacy mission overlay',
@@ -242,7 +243,10 @@ try {
         !window.demoUI.pakistanLayers._resourceEntities.length,
     ),
   );
-  await page.click('#gmaps-layers-card');
+  const commandDashboard = await page.evaluate(() => Boolean(window.demoUI.commandDashboard));
+  check('current command dashboard is retained', commandDashboard);
+  check('optional Agaahi globe grid is deferred', await page.evaluate(() => !window.demoUI.riskLayer.grid));
+  await page.click('.cd-header [data-act="hamburger"]');
   await page.click('label:has(#gmaps-check-pop)');
   await page.click('label:has(#gmaps-check-resources)');
   check(
@@ -281,36 +285,22 @@ try {
     ),
   );
   await page.click('#gmaps-layers-close');
-  await page.click('#gmaps-pill-simulate');
-  await page.waitForSelector('#dialog-start-btn');
-  await page.click('#dialog-start-btn');
-  await page.waitForFunction(
-    () => window.demoComponents.controls.floodSimulationEngine.active,
-  );
+  await page.click('.cd-col-left [data-act="launch"]');
+  await page.waitForFunction(() => window.demoComponents.controls.floodSimulationEngine.active);
   check('scenario launch succeeds', true);
-  check(
-    'operations collapsed by default',
-    await page.$eval('#sim-operations', (el) => !el.open),
-  );
-  await page.click('#sim-operations summary');
-  await page.waitForSelector('#sim-operations[open] .res-defense-section', {
-    timeout: 15000,
-  });
-  check(
-    'operations disclosure renders resource controls',
-    await page.$eval(
-      '#sim-resource-defense-container',
-      (el) => el.children.length > 0,
-    ),
-  );
-  await page.click('#sim-play-pause-btn');
+  check('operations collapsed by default', await page.$eval('#cd-operations', el => el.hidden));
+  await page.click('.cd-header [data-act="operations"]');
+  await page.waitForSelector('#cd-operations:not([hidden]) .cd-fleet-row');
+  check('operations disclosure renders resource controls', true);
+  await page.click('.cd-header [data-act="operations"]');
+  await page.click('.cd-timeline [data-act="tl-play"]');
   check(
     'playback pauses',
     await page.evaluate(
       () => !window.demoComponents.controls.floodSimulationEngine.playing,
     ),
   );
-  await page.$eval('#sim-scrubber', (el) => {
+  await page.$eval('.cd-timeline [data-input="seek"]', (el) => {
     el.value = '5';
     el.dispatchEvent(new Event('input', { bubbles: true }));
   });
@@ -320,7 +310,7 @@ try {
       () => window.demoComponents.controls.floodSimulationEngine.simHours >= 5,
     ),
   );
-  await page.click('#sim-play-pause-btn');
+  await page.click('.cd-timeline [data-act="tl-play"]');
   const mapUrl = page.url();
   await page.click('#gmaps-pill-rescue');
   await page.waitForSelector('#rescue-dispatch');
@@ -391,7 +381,7 @@ try {
   );
   await page.screenshot({ path: output + '/map-mobile.png' });
   await page.setViewport({ width: 1280, height: 900 });
-  await page.click('#sim-exit-btn');
+  await page.click('.cd-col-left [data-act="stop"]');
   check(
     'scenario stops',
     await page.evaluate(
