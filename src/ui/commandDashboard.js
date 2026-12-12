@@ -1105,7 +1105,7 @@ export class CommandDashboard {
         const category = SOS_CATEGORY[s.badgeClass] || 'Rescue';
         return `<li><button type="button" class="cd-sos-row" data-act="sos" data-id="${esc(s.id)}" aria-label="Locate SOS: ${esc(levelText)}, ${esc(category)}, ${esc(s.district)}" title="${esc(category)} · ${esc(s.district)}">
           <span class="cd-sos-time">${esc(s.timestamp)}</span>
-          <span class="cd-sos-coord">${Number(lat).toFixed(3)}, ${Number(lon).toFixed(3)}</span>
+          <span class="cd-sos-coord">${s.coords ? `${Number(lat).toFixed(3)}, ${Number(lon).toFixed(3)}` : 'Location unverified'}</span>
           <span class="cd-badge cd-${level}">${levelText}</span>
           <span class="cd-sos-cat">${esc(category)}</span>
           <span class="cd-sos-district">${esc(s.district)}</span>
