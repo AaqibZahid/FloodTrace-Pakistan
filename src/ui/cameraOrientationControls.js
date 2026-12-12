@@ -45,6 +45,13 @@ export function pickViewTarget(viewer) {
       target = null;
     }
     if (isPickedWorldPosition(target)) return target;
+    // During tile loading the depth buffer may describe empty space below ground.
+    try {
+      target = camera.pickEllipsoid?.(center, Cesium.Ellipsoid.WGS84);
+    } catch {
+      target = null;
+    }
+    return isPickedWorldPosition(target) ? target : null;
   }
 
   if (scene.pickPositionSupported && typeof scene.pickPosition === 'function') {
