@@ -2121,13 +2121,7 @@ export class GoogleMapsUI {
     this.floodEngine?.setTimeScale(this.selectedTimeScale);
     this.simulationBarUI?.show();
 
-    // Launch Resource Defense Game if enabled
-    if (this.resourceManagementEnabled) {
-      this.resourceDefenseGame?.start?.();
-    } else {
-      this.resourceDefenseGame?.stop?.();
-    }
-
+    // Resource reservations remain explicit and are shared with the practice view.
     this.floodEngine?.start();
     this._closeDropdown();
     const activeSc = FLOOD_SCENARIOS[this.selectedScenarioKey];
@@ -2136,7 +2130,6 @@ export class GoogleMapsUI {
   }
 
   _exitSimulation() {
-    this.resourceDefenseGame?.stop?.();
     this.floodEngine?.exit();
     this.simulationBarUI?.hide();
     this._closeDropdown();
@@ -2589,6 +2582,7 @@ export class GoogleMapsUI {
     }
     this.rescueDashboard?.unmount();
     this._setMapVisible(!document.body.classList.contains('ft-entry-visible'));
+    this.commandDashboard?.refresh();
     document.getElementById('gmaps-pill-rescue')?.classList.remove('active');
   }
 
