@@ -379,6 +379,12 @@ try {
       return r.top >= 100 && r.bottom <= innerHeight - 140;
     }),
   );
+  check(
+    'mobile scenario telemetry uses the dark theme foreground',
+    await page.$eval('#flood-sim-dock .sim-tel-val', (el) =>
+      getComputedStyle(el).color === 'rgb(250, 250, 250)',
+    ),
+  );
   await page.screenshot({ path: output + '/map-mobile.png' });
   await page.setViewport({ width: 1280, height: 900 });
   await page.click('.cd-col-left [data-act="stop"]');
