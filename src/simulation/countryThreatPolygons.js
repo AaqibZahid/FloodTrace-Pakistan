@@ -518,6 +518,7 @@ export class CountryThreatPolygons {
     this.viewer = viewer;
     this.floodEngine = floodEngine;
     this.active = false;
+    this.visible = true;
     this.hoveredRegion = null;
 
     this._entities = new Map();
@@ -560,7 +561,14 @@ export class CountryThreatPolygons {
     }
   }
 
+  setVisible(visible) {
+    this.visible = !!visible;
+    if (this.visible && this.floodEngine?.active) this.enable();
+    else this.disable();
+  }
+
   enable() {
+    if (!this.visible || this.active) return;
     this.active = true;
     this._createPolygons();
     this._bindHoverEvents();

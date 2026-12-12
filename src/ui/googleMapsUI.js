@@ -29,7 +29,13 @@ import {
   TIME_SCALES,
   ELIGIBLE_ORIGINATION_POINTS,
 } from '../simulation/flowData.js';
-import { ResourceDefenseGame } from '../simulation/resourceDefenseGame.js';
+import {
+  getExerciseGame,
+  rescueDashboard as previousRescue,
+  setRescueDashboard,
+  clearExerciseSession,
+} from '../simulation/exerciseSession.js';
+import { adjustMapCamera } from './mapNavigation.js';
 import { RescueDashboardUI } from './rescueDashboard.js';
 import { TacticalAiCommander } from '../simulation/tacticalAiCommander.js';
 import { RiskGridLayer } from '../intelligence/gridLayer.js';
@@ -323,6 +329,8 @@ export class GoogleMapsUI {
   }) {
     this.viewer = viewer;
     this.navigation = navigation;
+    this._removers = [];
+    this._pinTimers = new Map();
     this.simulationBarUI = simulationBarUI;
     this.floodEngine = floodEngine;
     this.styleManager = styleManager;
@@ -364,7 +372,7 @@ export class GoogleMapsUI {
     this.demographicHeatmapEngine = new DemographicHeatmapEngine(this.viewer);
 
     // Interactive Resource Defense Simulation Game Engine (Uber-like vehicle routes & safeguard currency)
-    this.resourceDefenseGame = new ResourceDefenseGame(this.viewer, this.floodEngine);
+    this.resourceDefenseGame = getExerciseGame(this.viewer, this.floodEngine);
     this.simulationBarUI?.setResourceDefenseGame(this.resourceDefenseGame);
 
     // Real-Time Tactical AI Commander & Rescue Dispatcher
@@ -377,6 +385,8 @@ export class GoogleMapsUI {
     this.tacticalAiCommander.mount(document.body);
 
     // Dedicated /rescue Route Dashboard (Live distress stream & LLM triage)
+    const savedRescue = previousRescue;
+    savedRescue?.destroy();
     this.rescueDashboard = new RescueDashboardUI({
       tacticalAiCommander: this.tacticalAiCommander,
       resourceDefenseGame: this.resourceDefenseGame,
@@ -384,7 +394,20 @@ export class GoogleMapsUI {
       onReturnToMap: () => this._showGlobeView(),
       onLocateOnGlobe: (sos) => this._locateSosOnGlobe(sos),
     });
-    this.tacticalAiCommander.getIncidents = () => this.rescueDashboard._ranked();
+    if (savedRescue) {
+      for (const key of [
+        'signals',
+        'selectedId',
+        'activeFilter',
+        'searchQuery',
+        'activity',
+        'chatMessages',
+      ])
+        this.rescueDashboard[key] = savedRescue[key];
+    }
+    setRescueDashboard(this.rescueDashboard);
+    this.tacticalAiCommander.getIncidents = () =>
+      this.rescueDashboard._ranked();
 
     // Origin Picker State
     this.selectedOriginPoint = null;
@@ -415,7 +438,11 @@ export class GoogleMapsUI {
   _init() {
     this._injectStyles();
     this._purgeAirplaneMode();
+    const previousNodes = new Set(document.body.children);
     this._renderDOM();
+    this._ownedNodes = [...document.body.children].filter(
+      (node) => !previousNodes.has(node),
+    );
     this._bindEvents();
     this._syncCompass();
     this._initRouting();
@@ -458,6 +485,11 @@ export class GoogleMapsUI {
     } catch (e) {
       console.warn('[GoogleMapsUI] purge airplane mode:', e);
     }
+  }
+
+  _listen(target, type, listener) {
+    target.addEventListener(type, listener);
+    this._removers.push(() => target.removeEventListener(type, listener));
   }
 
   _injectStyles() {
@@ -510,13 +542,13 @@ export class GoogleMapsUI {
           <span class="gmaps-pill-icon">${ICONS.simulate}</span>
           <span>Simulate Flood</span>
         </button>
-        <button id="gmaps-pill-rescue" class="gmaps-pill gmaps-pill-rescue" type="button" title="Live Citizen Distress Signals &amp; LLM Urgency Triage (/rescue)">
+        <button id="gmaps-pill-rescue" class="gmaps-pill gmaps-pill-rescue" type="button" title="Fictional incidents, reviewed priority and simulated dispatch">
           <span class="gmaps-pill-icon"><svg viewBox="0 0 24 24" class="gmaps-pill-svg" style="color:#ef4444;"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></span>
-          <span>Rescue Triage (/rescue)</span>
+          <span>Rescue exercise</span>
         </button>
-        <button id="gmaps-pill-prediction" class="gmaps-pill gmaps-pill-prediction" type="button" title="Live AI Risk Prediction &amp; Earth Observation Pipeline">
+        <button id="gmaps-pill-prediction" class="gmaps-pill gmaps-pill-prediction" type="button" title="Illustrative multi-hazard risk layers">
           <span class="gmaps-pill-icon">${ICONS.prediction}</span>
-          <span>Live Prediction</span>
+          <span>Modeled risk</span>
         </button>
         <button id="gmaps-pill-heatmap" class="gmaps-pill gmaps-pill-heatmap" type="button" title="Demographic &amp; Disaster Risk Heatmaps (Population, Age, Resources, Risk)">
           <span class="gmaps-pill-icon">${ICONS.heatmap}</span>
@@ -584,15 +616,9 @@ export class GoogleMapsUI {
     layersWidget.id = 'gmaps-layers-widget';
     layersWidget.className = 'gmaps-layers-widget';
     layersWidget.innerHTML = `
-      <div id="gmaps-layers-card" class="gmaps-layers-card" title="Change map layers &amp; styles" role="button" tabindex="0">
-        <div class="gmaps-layers-thumb">
-          <div class="layers-thumb-overlay"></div>
-          <div class="gmaps-layers-label">
-            <svg viewBox="0 0 24 24" class="layers-icon-svg"><path fill="currentColor" d="m11.99 18.54-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9.07l-9-7-9 7 1.63 1.27L12 16z"/></svg>
-            <span>Layers</span>
-          </div>
-        </div>
-      </div>
+      <button id="gmaps-layers-card" class="gmaps-layers-card" type="button" title="Change map layers and styles" aria-expanded="false" aria-controls="gmaps-layers-menu">
+        <svg viewBox="0 0 24 24" class="gmaps-svg-icon" aria-hidden="true"><path fill="currentColor" d="m11.99 18.54-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9.07l-9-7-9 7 1.63 1.27L12 16z"/></svg><span>Layers</span>
+      </button>
 
       <!-- Popover Layer Menu -->
       <div id="gmaps-layers-menu" class="gmaps-layers-menu hidden">
@@ -601,17 +627,17 @@ export class GoogleMapsUI {
           <button id="gmaps-layers-close" class="gmaps-close-btn" type="button">✕</button>
         </div>
         <div class="layers-types-row">
-          <button class="layer-type-opt active" data-map-type="3d">
+          <button class="layer-type-opt active" data-map-type="photoreal">
             <div class="layer-type-preview preview-sat"></div>
-            <span>3D Satellite</span>
+            <span>Google 3D</span>
           </button>
-          <button class="layer-type-opt" data-map-type="terrain">
+          <button class="layer-type-opt" data-map-type="esri-imagery">
             <div class="layer-type-preview preview-terrain"></div>
-            <span>Terrain Relief</span>
+            <span>Esri Satellite</span>
           </button>
-          <button class="layer-type-opt" data-map-type="street">
+          <button class="layer-type-opt" data-map-type="osm">
             <div class="layer-type-preview preview-street"></div>
-            <span>Road &amp; River</span>
+            <span>OpenStreetMap</span>
           </button>
         </div>
         <div class="layers-divider"></div>
@@ -619,11 +645,6 @@ export class GoogleMapsUI {
           <span>Map details</span>
         </div>
         <div class="layers-toggles-list">
-          <label class="layer-toggle-row">
-            <input type="checkbox" id="gmaps-check-flood" checked />
-            <span class="toggle-switch"></span>
-            <span>Flood Inundation Corridor</span>
-          </label>
           <label class="layer-toggle-row">
             <input type="checkbox" id="gmaps-check-predictive" checked />
             <span class="toggle-switch"></span>
@@ -649,16 +670,8 @@ export class GoogleMapsUI {
             <span class="toggle-switch"></span>
             <span>3D Map Labels &amp; Barrages</span>
           </label>
-          <label class="layer-toggle-row">
-            <input type="checkbox" id="gmaps-check-cctv" checked />
-            <span class="toggle-switch"></span>
-            <span>River CCTV Gauge Cameras</span>
-          </label>
-          <label class="layer-toggle-row">
-            <input type="checkbox" id="gmaps-check-weather" />
-            <span class="toggle-switch"></span>
-            <span>Rainfall Radar Overlay</span>
-          </label>
+
+
           <label class="layer-toggle-row">
             <input type="checkbox" id="gmaps-check-plane" />
             <span class="toggle-switch"></span>
@@ -690,6 +703,10 @@ export class GoogleMapsUI {
         </button>
       </div>
 
+      <div class="gmaps-nav-group">
+        <button id="gmaps-btn-rotate-left" class="gmaps-nav-btn" type="button" title="Rotate left" aria-label="Rotate left"><svg viewBox="0 0 24 24" class="gmaps-svg-icon"><path fill="currentColor" d="M7 6V2L1 8l6 6v-4a6 6 0 1 1-1 7H2a10 10 0 1 0 5-11Z"/></svg></button>
+        <button id="gmaps-btn-rotate-right" class="gmaps-nav-btn" type="button" title="Rotate right" aria-label="Rotate right"><svg viewBox="0 0 24 24" class="gmaps-svg-icon" style="transform:scaleX(-1)"><path fill="currentColor" d="M7 6V2L1 8l6 6v-4a6 6 0 1 1-1 7H2a10 10 0 1 0 5-11Z"/></svg></button>
+      </div>
       <!-- 3D / Tilt Toggle -->
       <button id="gmaps-btn-tilt" class="gmaps-nav-btn gmaps-nav-tilt" type="button" title="Tilt map between 3D oblique and 2D vertical" aria-label="Toggle 3D view">
         <span class="gmaps-tilt-text">3D</span>
@@ -698,8 +715,7 @@ export class GoogleMapsUI {
       <!-- Compass / North Up -->
       <button id="gmaps-btn-compass" class="gmaps-nav-btn gmaps-compass-btn" type="button" title="Reset map bearing to North" aria-label="Reset bearing">
         <div id="gmaps-compass-needle" class="gmaps-compass-needle">
-          <span class="needle-north"></span>
-          <span class="needle-south"></span>
+          <svg viewBox="0 0 24 24" class="gmaps-svg-icon" aria-hidden="true"><path fill="currentColor" d="m12 2 7 19-7-4-7 4z"/></svg>
         </div>
       </button>
     `;
@@ -719,7 +735,7 @@ export class GoogleMapsUI {
           <span class="legend-color legend-high" title="High flood (250k - 500k cfs)"></span>
           <span class="legend-color legend-critical" title="Very high / super flood (> 500k cfs)"></span>
         </div>
-        <span class="status-metric">140,000 cfs</span>
+        <span class="status-metric">Modeled exercise</span>
         <button id="gmaps-status-sim-btn" class="gmaps-status-action-btn" type="button">Run Simulation</button>
       </div>
     `;
@@ -741,10 +757,12 @@ export class GoogleMapsUI {
     predPanel.className = 'gmaps-prediction-panel hidden';
 
     const cellOptions = PREDICTION_GRID_CELLS.map(
-      (c) => `<option value="${c.id}">${c.name} (${c.compositeGrade})</option>`
+      (c) => `<option value="${c.id}">${c.name} (${c.compositeGrade})</option>`,
     ).join('');
 
-    const modulesHtml = Object.values(RISK_MODULES).map((mod) => `
+    const modulesHtml = Object.values(RISK_MODULES)
+      .map(
+        (mod) => `
       <div class="pred-module-chip active" data-module-id="${mod.id}" title="${mod.subtitle}">
         <span class="mod-icon">${mod.iconSvg}</span>
         <div class="mod-text">
@@ -753,13 +771,15 @@ export class GoogleMapsUI {
         </div>
         <span class="mod-toggle-dot"></span>
       </div>
-    `).join('');
+    `,
+      )
+      .join('');
 
     predPanel.innerHTML = `
       <div class="pred-header">
         <div class="pred-title-group">
-          <div class="pred-tag">LIVE EARTH OBSERVATION &amp; GEE PIPELINE</div>
-          <h3 class="pred-title">AI Risk Prediction Engine</h3>
+          <div class="pred-tag">ILLUSTRATIVE INPUTS · NOT A VALIDATED FORECAST</div>
+          <h3 class="pred-title">Modeled risk explorer</h3>
         </div>
         <div style="display: flex; align-items: center; gap: 8px;">
           <button id="pred-min-btn" class="hud-minimize-toggle-btn" type="button" title="Minimize / Expand Panel">—</button>
@@ -789,7 +809,7 @@ export class GoogleMapsUI {
             <div class="step-num">03</div>
             <div class="step-content">
               <div class="step-name">Intelligence (Grid-Level Risk)</div>
-              <div class="step-detail">Granular 30m grid resolution risk profiles (not national averages)</div>
+              <div class="step-detail">Example local risk profiles; not independently validated observations</div>
             </div>
           </div>
           <div class="pred-step">
@@ -987,7 +1007,8 @@ export class GoogleMapsUI {
   }
 
   toggleLivePrediction(enabled) {
-    const isNowActive = enabled !== undefined ? enabled : !this.livePredictionEngine?.active;
+    const isNowActive =
+      enabled !== undefined ? enabled : !this.livePredictionEngine?.active;
     const pill = document.getElementById('gmaps-pill-prediction');
     const panel = document.getElementById('gmaps-prediction-panel');
 
@@ -995,8 +1016,12 @@ export class GoogleMapsUI {
       this.livePredictionEngine?.enable();
       pill?.classList.add('active');
       panel?.classList.remove('hidden');
-      this._updatePredictionCellDisplay(this.livePredictionEngine?.selectedCell);
-      this._showToast('Live AI Risk Prediction active — 30m Earth observation grid enabled');
+      this._updatePredictionCellDisplay(
+        this.livePredictionEngine?.selectedCell,
+      );
+      this._showToast(
+        'Illustrative risk grid enabled; scores are demonstration inputs',
+      );
     } else {
       this.livePredictionEngine?.disable();
       pill?.classList.remove('active');
@@ -1006,7 +1031,8 @@ export class GoogleMapsUI {
   }
 
   toggleHeatmaps(enabled, mode = 'population') {
-    const isNowActive = enabled !== undefined ? enabled : !this.demographicHeatmapEngine?.active;
+    const isNowActive =
+      enabled !== undefined ? enabled : !this.demographicHeatmapEngine?.active;
     const pill = document.getElementById('gmaps-pill-heatmap');
     const capsule = document.getElementById('gmaps-heatmap-capsule');
 
@@ -1122,7 +1148,9 @@ export class GoogleMapsUI {
     `;
   }
 
-  _openBilingualAdvisory(cell = this.livePredictionEngine?.selectedCell || PREDICTION_GRID_CELLS[0]) {
+  _openBilingualAdvisory(
+    cell = this.livePredictionEngine?.selectedCell || PREDICTION_GRID_CELLS[0],
+  ) {
     const modal = document.getElementById('gmaps-bilingual-modal');
     if (!modal) return;
 
@@ -1173,16 +1201,20 @@ export class GoogleMapsUI {
       });
 
     // 1b. Rescue Triage Trigger
-    document.getElementById('gmaps-pill-rescue')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this._showRescueDashboard(true);
-    });
+    document
+      .getElementById('gmaps-pill-rescue')
+      ?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this._showRescueDashboard(true);
+      });
 
     // 1c. Live Prediction Trigger & Minimize
-    document.getElementById('gmaps-pill-prediction')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.toggleLivePrediction();
-    });
+    document
+      .getElementById('gmaps-pill-prediction')
+      ?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.toggleLivePrediction();
+      });
 
     document.getElementById('pred-min-btn')?.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1191,35 +1223,45 @@ export class GoogleMapsUI {
       e.currentTarget.textContent = isMin ? '+' : '—';
     });
 
-    document.getElementById('pred-close-btn')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.toggleLivePrediction(false);
-    });
+    document
+      .getElementById('pred-close-btn')
+      ?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.toggleLivePrediction(false);
+      });
 
     // 1d. Heatmaps Trigger & Minimize
-    document.getElementById('gmaps-pill-heatmap')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.toggleHeatmaps();
-    });
+    document
+      .getElementById('gmaps-pill-heatmap')
+      ?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.toggleHeatmaps();
+      });
 
-    document.getElementById('heatmap-min-btn')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const cap = document.getElementById('gmaps-heatmap-capsule');
-      const isMin = cap?.classList.toggle('heatmap-minimized');
-      e.currentTarget.textContent = isMin ? '+' : '—';
-    });
+    document
+      .getElementById('heatmap-min-btn')
+      ?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const cap = document.getElementById('gmaps-heatmap-capsule');
+        const isMin = cap?.classList.toggle('heatmap-minimized');
+        e.currentTarget.textContent = isMin ? '+' : '—';
+      });
 
-    document.getElementById('heatmap-close-btn')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.toggleHeatmaps(false);
-    });
+    document
+      .getElementById('heatmap-close-btn')
+      ?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.toggleHeatmaps(false);
+      });
 
     // Heatmap Mode Buttons
     document.querySelectorAll('.heatmap-toggle-btn').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const mode = btn.getAttribute('data-mode');
-        document.querySelectorAll('.heatmap-toggle-btn').forEach((b) => b.classList.remove('active'));
+        document
+          .querySelectorAll('.heatmap-toggle-btn')
+          .forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         this.demographicHeatmapEngine?.setMode(mode);
         this._updateHeatmapLegend(mode);
@@ -1234,65 +1276,99 @@ export class GoogleMapsUI {
         const isNowActive = !chip.classList.contains('active');
         chip.classList.toggle('active', isNowActive);
         this.livePredictionEngine?.setModuleActive(modId, isNowActive);
-        this._showToast(`${isNowActive ? 'Active' : 'Muted'}: ${modId.toUpperCase()} Intelligence Layer`);
+        this._showToast(
+          `${isNowActive ? 'Active' : 'Muted'}: ${modId.toUpperCase()} Intelligence Layer`,
+        );
       });
     });
 
     // Prediction Observation Cell Select
-    document.getElementById('pred-cell-select')?.addEventListener('change', (e) => {
-      const cellId = e.target.value;
-      this.livePredictionEngine?.setSelectedCell(cellId);
-      this._updatePredictionCellDisplay(this.livePredictionEngine?.selectedCell);
-    });
+    document
+      .getElementById('pred-cell-select')
+      ?.addEventListener('change', (e) => {
+        const cellId = e.target.value;
+        this.livePredictionEngine?.setSelectedCell(cellId);
+        this._updatePredictionCellDisplay(
+          this.livePredictionEngine?.selectedCell,
+        );
+      });
 
     // Bilingual Advisory Open & Dismiss
-    document.getElementById('pred-advisory-btn')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this._openBilingualAdvisory();
-    });
+    document
+      .getElementById('pred-advisory-btn')
+      ?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this._openBilingualAdvisory();
+      });
 
     // Agahi Copilot live prediction query
-    document.getElementById('pred-copilot-btn')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const cell = this.livePredictionEngine?.selectedCell;
-      const cellName = cell?.name || 'Current Observation Grid';
-      this.tacticalAiCommander?.setOpen(true);
-      this.tacticalAiCommander?.sendMessage(`Analyze climate risk and Earth observation scores for ${cellName}: Flood SAR exposure is ${cell?.floodExposure}, LST anomaly is ${cell?.lstAnomalyC}, and terrain runoff is ${cell?.slopeDrainage}. Detail recommended infrastructure defense.`);
-    });
+    document
+      .getElementById('pred-copilot-btn')
+      ?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const cell = this.livePredictionEngine?.selectedCell;
+        const cellName = cell?.name || 'Current Observation Grid';
+        this.tacticalAiCommander?.setOpen(true);
+        this.tacticalAiCommander?.sendMessage(
+          `Analyze climate risk and Earth observation scores for ${cellName}: Flood SAR exposure is ${cell?.floodExposure}, LST anomaly is ${cell?.lstAnomalyC}, and terrain runoff is ${cell?.slopeDrainage}. Detail recommended infrastructure defense.`,
+        );
+      });
 
-    document.getElementById('bilingual-close-btn')?.addEventListener('click', () => {
-      document.getElementById('gmaps-bilingual-modal')?.classList.add('hidden');
-    });
+    document
+      .getElementById('bilingual-close-btn')
+      ?.addEventListener('click', () => {
+        document
+          .getElementById('gmaps-bilingual-modal')
+          ?.classList.add('hidden');
+      });
 
-    document.getElementById('bilingual-dismiss-btn')?.addEventListener('click', () => {
-      document.getElementById('gmaps-bilingual-modal')?.classList.add('hidden');
-    });
+    document
+      .getElementById('bilingual-dismiss-btn')
+      ?.addEventListener('click', () => {
+        document
+          .getElementById('gmaps-bilingual-modal')
+          ?.classList.add('hidden');
+      });
 
-    document.querySelector('.bilingual-modal-backdrop')?.addEventListener('click', () => {
-      document.getElementById('gmaps-bilingual-modal')?.classList.add('hidden');
-    });
+    document
+      .querySelector('.bilingual-modal-backdrop')
+      ?.addEventListener('click', () => {
+        document
+          .getElementById('gmaps-bilingual-modal')
+          ?.classList.add('hidden');
+      });
 
-    document.getElementById('bilingual-copy-btn')?.addEventListener('click', () => {
-      const en = document.getElementById('advisory-en-text')?.textContent || '';
-      const ur = document.getElementById('advisory-ur-text')?.textContent || '';
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(`--- NDMA DISASTER ADVISORY ---\n${en}\n\n--- قومی ڈیزاسٹر مینجمنٹ اتھارٹی ہدایت نامہ ---\n${ur}`);
-      }
-      this._showToast('Advisory briefing copied to clipboard');
-    });
+    document
+      .getElementById('bilingual-copy-btn')
+      ?.addEventListener('click', () => {
+        const en =
+          document.getElementById('advisory-en-text')?.textContent || '';
+        const ur =
+          document.getElementById('advisory-ur-text')?.textContent || '';
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(
+            `--- NDMA DISASTER ADVISORY ---\n${en}\n\n--- قومی ڈیزاسٹر مینجمنٹ اتھارٹی ہدایت نامہ ---\n${ur}`,
+          );
+        }
+        this._showToast('Advisory briefing copied to clipboard');
+      });
 
     // Refresh satellite feeds simulated button
-    document.getElementById('pred-refresh-btn')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const btn = e.currentTarget;
-      btn.classList.add('loading');
-      btn.textContent = '↻ Ingesting Sentinel-1 SAR & ERA5...';
-      setTimeout(() => {
-        btn.classList.remove('loading');
-        btn.textContent = '↻ Refresh Satellite Feeds';
-        this._showToast('Satellite feeds updated: Sentinel-1 SAR pass + GEE reanalysis complete');
-      }, 1200);
-    });
+    document
+      .getElementById('pred-refresh-btn')
+      ?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const btn = e.currentTarget;
+        btn.classList.add('loading');
+        btn.textContent = '↻ Ingesting Sentinel-1 SAR & ERA5...';
+        setTimeout(() => {
+          btn.classList.remove('loading');
+          btn.textContent = '↻ Refresh Satellite Feeds';
+          this._showToast(
+            'Satellite feeds updated: Sentinel-1 SAR pass + GEE reanalysis complete',
+          );
+        }, 1200);
+      });
 
     // 2. Category Pills (Glaciers, Dams, Hotspots)
     const pills = document.querySelectorAll('.gmaps-pill[data-category]');
@@ -1413,27 +1489,30 @@ export class GoogleMapsUI {
       });
 
     // 6. Navigation Controls
-    const zoomAmount = () => {
-      const h = this.viewer?.camera?.positionCartographic?.height || 200000;
-      return Math.max(h * 0.45, 100);
-    };
-
-    document
-      .getElementById('gmaps-btn-zoom-in')
-      ?.addEventListener('click', () => {
-        this.viewer?.camera?.zoomIn(zoomAmount());
-      });
-
-    document
-      .getElementById('gmaps-btn-zoom-out')
-      ?.addEventListener('click', () => {
-        this.viewer?.camera?.zoomOut(zoomAmount());
-      });
-
+    for (const [id, action] of Object.entries({
+      'zoom-in': 'in',
+      'zoom-out': 'out',
+      'rotate-left': 'left',
+      'rotate-right': 'right',
+      tilt: 'tilt',
+      compass: 'north',
+    })) {
+      document
+        .getElementById(`gmaps-btn-${id}`)
+        ?.addEventListener('click', () => {
+          if (!adjustMapCamera(this.viewer, this.navigation, action))
+            this._showToast(
+              'Camera adjustment unavailable. Point the view at the globe or enable camera inputs.',
+            );
+        });
+    }
     document
       .getElementById('gmaps-btn-locate')
       ?.addEventListener('click', () => {
-        // Fly to central Pakistan Indus Basin overview
+        if (
+          this.viewer.scene.screenSpaceCameraController.enableInputs === false
+        )
+          return;
         this.flyToLocation({
           name: 'Pakistan (Indus River Basin)',
           lat: 30.3753,
@@ -1442,43 +1521,6 @@ export class GoogleMapsUI {
           pitch: -88,
           heading: 0,
         });
-      });
-
-    document.getElementById('gmaps-btn-tilt')?.addEventListener('click', () => {
-      const tiltBtn = document.getElementById('tilt-map-view');
-      if (tiltBtn) tiltBtn.click();
-      else {
-        // Toggle tilt manually
-        const pitch = Cesium.Math.toDegrees(this.viewer.camera.pitch);
-        const nextPitch = pitch < -55 ? -35 : -89;
-        this.viewer.camera.flyTo({
-          destination: this.viewer.camera.position,
-          orientation: {
-            heading: this.viewer.camera.heading,
-            pitch: Cesium.Math.toRadians(nextPitch),
-            roll: 0,
-          },
-          duration: 1.0,
-        });
-      }
-    });
-
-    document
-      .getElementById('gmaps-btn-compass')
-      ?.addEventListener('click', () => {
-        const northBtn = document.getElementById('north-up-view');
-        if (northBtn) northBtn.click();
-        else {
-          this.viewer.camera.flyTo({
-            destination: this.viewer.camera.position,
-            orientation: {
-              heading: 0,
-              pitch: this.viewer.camera.pitch,
-              roll: 0,
-            },
-            duration: 0.8,
-          });
-        }
       });
 
     // 7. Layers Widget & Menu
@@ -1490,6 +1532,7 @@ export class GoogleMapsUI {
       e.stopPropagation();
       this.layersMenuOpen = !this.layersMenuOpen;
       layersMenu.classList.toggle('hidden', !this.layersMenuOpen);
+      layersCard.setAttribute('aria-expanded', String(this.layersMenuOpen));
       // Keep the plane-mode checkbox in sync with the live flights-layer state
       if (this.layersMenuOpen) {
         const dataManager = this.styleManager?.dataManager;
@@ -1509,50 +1552,99 @@ export class GoogleMapsUI {
       e.stopPropagation();
       this.layersMenuOpen = false;
       layersMenu.classList.add('hidden');
+      layersCard.setAttribute('aria-expanded', 'false');
     });
 
-    // Layer type options (3D Satellite, Terrain, Street)
+    // The map controller owns availability, effective provider and failure fallback.
+    const controller = this.styleManager?.mapStackController;
     const typeBtns = layersMenu?.querySelectorAll('.layer-type-opt');
-    typeBtns?.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        typeBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const mapType = btn.dataset.mapType;
-        this._showToast(
-          `Switched map base to ${btn.querySelector('span').textContent}`,
+    const syncBasemaps = () => {
+      const state = controller?.getState();
+      typeBtns?.forEach((button) => {
+        const stack = state?.stacks.find(
+          (item) => item.id === button.dataset.mapType,
         );
+        button.disabled = !stack?.available || state.status === 'switching';
+        button.classList.toggle(
+          'active',
+          state?.activeId === button.dataset.mapType,
+        );
+        button.setAttribute(
+          'aria-pressed',
+          String(state?.activeId === button.dataset.mapType),
+        );
+        button.title = stack?.available
+          ? stack.label
+          : 'Provider unavailable: configure its key in Provider Settings';
       });
-    });
+    };
+    this._unsubBasemaps = controller?.subscribe(syncBasemaps);
+    syncBasemaps();
+    typeBtns?.forEach((button) =>
+      button.addEventListener('click', async () => {
+        try {
+          const switching = this.styleManager.setMapStack(
+            button.dataset.mapType,
+          );
+          syncBasemaps();
+          const result = await switching;
+          if (!result.ok)
+            this._showToast(
+              result.error || 'Provider failed; previous map retained.',
+            );
+        } catch {
+          this._showToast('Provider unavailable. Try another basemap.');
+        } finally {
+          syncBasemaps();
+        }
+      }),
+    );
 
     // Layer details checkboxes
-    document.getElementById('gmaps-check-predictive')?.addEventListener('change', (e) => {
-      this.predictiveHeatmaps?.setVisible(e.target.checked);
-    });
-    document.getElementById('gmaps-check-country-threat')?.addEventListener('change', (e) => {
-      if (e.target.checked) this.countryThreatPolygons?.enable();
-      else this.countryThreatPolygons?.disable();
-    });
-    document.getElementById('gmaps-check-pop')?.addEventListener('change', (e) => {
-      this.pakistanLayers?.setPopulationVisible(e.target.checked);
-    });
-    document.getElementById('gmaps-check-resources')?.addEventListener('change', (e) => {
-      this.pakistanLayers?.setResourcesVisible(e.target.checked);
-    });
-    document.getElementById('gmaps-check-labels')?.addEventListener('change', (e) => {
-      this.pakistanLayers?.setLabelsVisible(e.target.checked);
-    });
-    document.getElementById('gmaps-check-plane')?.addEventListener('change', (e) => {
-      this.setFlightsLayerEnabled(e.target.checked);
-    });
-    document.getElementById('gmaps-pill-planes')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const currentActive = document.body.classList.contains('plane-mode-active');
-      this.setFlightsLayerEnabled(!currentActive);
-    });
-    document.getElementById('gmaps-plane-banner-exit')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.exitAirplaneMode();
-    });
+    document
+      .getElementById('gmaps-check-predictive')
+      ?.addEventListener('change', (e) => {
+        this.predictiveHeatmaps?.setVisible(e.target.checked);
+      });
+    document
+      .getElementById('gmaps-check-country-threat')
+      ?.addEventListener('change', (e) => {
+        this.countryThreatPolygons?.setVisible(e.target.checked);
+      });
+    document
+      .getElementById('gmaps-check-pop')
+      ?.addEventListener('change', (e) => {
+        this.pakistanLayers?.setPopulationVisible(e.target.checked);
+      });
+    document
+      .getElementById('gmaps-check-resources')
+      ?.addEventListener('change', (e) => {
+        this.pakistanLayers?.setResourcesVisible(e.target.checked);
+      });
+    document
+      .getElementById('gmaps-check-labels')
+      ?.addEventListener('change', (e) => {
+        this.pakistanLayers?.setLabelsVisible(e.target.checked);
+      });
+    document
+      .getElementById('gmaps-check-plane')
+      ?.addEventListener('change', (e) => {
+        this.setFlightsLayerEnabled(e.target.checked);
+      });
+    document
+      .getElementById('gmaps-pill-planes')
+      ?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const currentActive =
+          document.body.classList.contains('plane-mode-active');
+        this.setFlightsLayerEnabled(!currentActive);
+      });
+    document
+      .getElementById('gmaps-plane-banner-exit')
+      ?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.exitAirplaneMode();
+      });
 
     document
       .getElementById('gmaps-emergency-plane-exit')
@@ -1563,15 +1655,17 @@ export class GoogleMapsUI {
 
     // Listen for trackedEntity changes (e.g. if an airplane was clicked)
     if (this.viewer) {
-      this.viewer.trackedEntityChanged.addEventListener(() => {
-        const hasTracked = Boolean(this.viewer.trackedEntity);
-        const emergencyBtn = document.getElementById(
-          'gmaps-emergency-plane-exit',
-        );
-        if (emergencyBtn) {
-          emergencyBtn.classList.toggle('hidden', !hasTracked);
-        }
-      });
+      this._removeTracking = this.viewer.trackedEntityChanged.addEventListener(
+        () => {
+          const hasTracked = Boolean(this.viewer.trackedEntity);
+          const emergencyBtn = document.getElementById(
+            'gmaps-emergency-plane-exit',
+          );
+          if (emergencyBtn) {
+            emergencyBtn.classList.toggle('hidden', !hasTracked);
+          }
+        },
+      );
       // Initial check in case viewer woke up with tracked entity
       if (this.viewer.trackedEntity) {
         document
@@ -1581,7 +1675,7 @@ export class GoogleMapsUI {
     }
 
     // Press Escape to immediately exit Airplane Mode, close panels, and unlock camera
-    window.addEventListener('keydown', (e) => {
+    this._listen(window, 'keydown', (e) => {
       if (e.key === 'Escape') {
         const bilingualModal = document.getElementById('gmaps-bilingual-modal');
         if (bilingualModal && !bilingualModal.classList.contains('hidden')) {
@@ -1594,14 +1688,17 @@ export class GoogleMapsUI {
         if (this.demographicHeatmapEngine?.active) {
           this.toggleHeatmaps(false);
         }
-        if (this.viewer?.trackedEntity || document.body.classList.contains('plane-mode-active')) {
+        if (
+          this.viewer?.trackedEntity ||
+          document.body.classList.contains('plane-mode-active')
+        ) {
           this.exitAirplaneMode();
         }
       }
     });
 
     // Close dropdown on outside click
-    document.addEventListener('click', (e) => {
+    this._listen(document, 'click', (e) => {
       if (
         !e.target.closest('#gmaps-dropdown-card') &&
         !e.target.closest('.gmaps-pill') &&
@@ -1742,11 +1839,13 @@ export class GoogleMapsUI {
               <span>🧭 Pick Origin on 3D Map</span>
             </button>
             <div class="sim-origin-chips-scroll" id="sim-origin-chips-container">
-              ${ELIGIBLE_ORIGINATION_POINTS.map((pt) => `
+              ${ELIGIBLE_ORIGINATION_POINTS.map(
+                (pt) => `
                 <button class="sim-origin-chip ${this.selectedOriginPoint?.id === pt.id ? 'active' : ''}" data-origin-id="${pt.id}" type="button" title="${pt.name} (${pt.region})">
                   ${pt.name}
                 </button>
-              `).join('')}
+              `,
+              ).join('')}
             </div>
           </div>
 
@@ -1876,15 +1975,19 @@ export class GoogleMapsUI {
     `;
 
     // 0. Minimize Dialog button
-    card.querySelector('#sim-dialog-minimize')?.addEventListener('click', (e) => {
-      const isMin = card.classList.toggle('card-minimized');
-      e.currentTarget.textContent = isMin ? '+' : '—';
-    });
+    card
+      .querySelector('#sim-dialog-minimize')
+      ?.addEventListener('click', (e) => {
+        const isMin = card.classList.toggle('card-minimized');
+        e.currentTarget.textContent = isMin ? '+' : '—';
+      });
 
     // 0b. Origin picker trigger & chips
-    card.querySelector('#sim-origin-picker-trigger')?.addEventListener('click', () => {
-      this._enterOriginPickerMode();
-    });
+    card
+      .querySelector('#sim-origin-picker-trigger')
+      ?.addEventListener('click', () => {
+        this._enterOriginPickerMode();
+      });
 
     card.querySelectorAll('.sim-origin-chip').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1901,8 +2004,12 @@ export class GoogleMapsUI {
       elem.addEventListener('click', () => {
         const key = elem.dataset.scenario;
         this.selectedOriginPoint = null;
-        card.querySelectorAll('.sim-origin-chip').forEach((c) => c.classList.remove('active'));
-        card.querySelectorAll('.sim-scenario-card').forEach((c) => c.classList.remove('active'));
+        card
+          .querySelectorAll('.sim-origin-chip')
+          .forEach((c) => c.classList.remove('active'));
+        card
+          .querySelectorAll('.sim-scenario-card')
+          .forEach((c) => c.classList.remove('active'));
         elem.classList.add('active');
         this._updateDialogTelemetry(card);
       });
@@ -1935,14 +2042,22 @@ export class GoogleMapsUI {
     });
 
     // 4. Feature toggles
-    card.querySelector('#dialog-resource-toggle')?.addEventListener('change', (e) => {
-      this.resourceManagementEnabled = e.target.checked;
-      const statusEl = card.querySelector('#dialog-resource-status');
-      if (statusEl) {
-        statusEl.textContent = this.resourceManagementEnabled ? 'ACTIVE / DISPATCH READY (FIRETRUCKS, BOATS, CREWS)' : 'STANDBY';
-      }
-      this._showToast(this.resourceManagementEnabled ? 'Resource defense game enabled (Firetrucks, Boats, Manpower)' : 'Resource defense standby');
-    });
+    card
+      .querySelector('#dialog-resource-toggle')
+      ?.addEventListener('change', (e) => {
+        this.resourceManagementEnabled = e.target.checked;
+        const statusEl = card.querySelector('#dialog-resource-status');
+        if (statusEl) {
+          statusEl.textContent = this.resourceManagementEnabled
+            ? 'ACTIVE / DISPATCH READY (FIRETRUCKS, BOATS, CREWS)'
+            : 'STANDBY';
+        }
+        this._showToast(
+          this.resourceManagementEnabled
+            ? 'Resource defense game enabled (Firetrucks, Boats, Manpower)'
+            : 'Resource defense standby',
+        );
+      });
 
     card
       .querySelector('#dialog-predictive-toggle')
@@ -2357,7 +2472,7 @@ export class GoogleMapsUI {
     const needle = document.getElementById('gmaps-compass-needle');
     if (!needle || !this.viewer) return;
 
-    this.viewer.scene.preRender.addEventListener(() => {
+    this._removeCompass = this.viewer.scene.preRender.addEventListener(() => {
       const heading = this.viewer.camera.heading;
       const deg = Cesium.Math.toDegrees(heading);
       needle.style.transform = `rotate(${-deg}deg)`;
@@ -2440,7 +2555,7 @@ export class GoogleMapsUI {
     }
 
     // Handle back / forward browser navigation
-    window.addEventListener('popstate', () => {
+    this._listen(window, 'popstate', () => {
       if (window.location.pathname === '/rescue') {
         this._showRescueDashboard(false);
       } else {
@@ -2451,25 +2566,53 @@ export class GoogleMapsUI {
 
   _showRescueDashboard(pushHistory = true) {
     if (pushHistory && window.location.pathname !== '/rescue') {
-      window.history.pushState(null, '', '/rescue');
+      this._mapUrl =
+        window.location.pathname +
+        window.location.search +
+        window.location.hash;
+      window.history.pushState({ mapUrl: this._mapUrl }, '', '/rescue');
     }
     this._exitOriginPickerMode();
     this._closeDropdown();
+    this._setMapVisible(false);
     this.rescueDashboard?.mount();
     document.getElementById('gmaps-pill-rescue')?.classList.add('active');
   }
 
   _showGlobeView(pushHistory = true) {
     if (pushHistory && window.location.pathname === '/rescue') {
-      window.history.pushState(null, '', '/');
+      window.history.pushState(
+        null,
+        '',
+        this._mapUrl || window.history.state?.mapUrl || '/map',
+      );
     }
     this.rescueDashboard?.unmount();
+    this._setMapVisible(!document.body.classList.contains('ft-entry-visible'));
     document.getElementById('gmaps-pill-rescue')?.classList.remove('active');
+  }
+
+  _setMapVisible(visible) {
+    if (!visible && !this._renderSuspended) {
+      this._previousRenderLoop = this.viewer.useDefaultRenderLoop;
+      this.viewer.useDefaultRenderLoop = false;
+      this._renderSuspended = true;
+    } else if (visible && this._renderSuspended) {
+      this.viewer.useDefaultRenderLoop = this._previousRenderLoop;
+      this._renderSuspended = false;
+      this.viewer.resize();
+      this.viewer.scene.requestRender();
+    }
   }
 
   _locateSosOnGlobe(sos) {
     this._showGlobeView(true);
-    if (!this.viewer || !sos.coords) return;
+    if (!this.viewer || !sos?.coords) {
+      this._showToast(
+        'No verified coordinates. Add a location before locating this incident.',
+      );
+      return;
+    }
 
     const [lon, lat] = sos.coords;
     this.viewer.camera.flyTo({
@@ -2504,11 +2647,13 @@ export class GoogleMapsUI {
       },
     });
 
-    setTimeout(() => {
-      if (this.viewer && this.viewer.entities) {
+    const pinTimer = setTimeout(() => {
+      this._pinTimers.delete(pinTimer);
+      if (this.viewer && !this.viewer.isDestroyed() && this.viewer.entities) {
         this.viewer.entities.remove(sosBeacon);
       }
     }, 18000);
+    this._pinTimers.set(pinTimer, sosBeacon);
 
     this._showToast(`Located SOS signal from ${sos.sender} in ${sos.district}`);
   }
@@ -2539,11 +2684,13 @@ export class GoogleMapsUI {
     `;
     document.body.appendChild(banner);
 
-    banner.querySelector('#origin-picker-cancel')?.addEventListener('click', () => {
-      this._exitOriginPickerMode();
-      card?.classList.remove('card-minimized');
-      if (minBtn) minBtn.textContent = '—';
-    });
+    banner
+      .querySelector('#origin-picker-cancel')
+      ?.addEventListener('click', () => {
+        this._exitOriginPickerMode();
+        card?.classList.remove('card-minimized');
+        if (minBtn) minBtn.textContent = '—';
+      });
 
     // Create prominent floating hover callout element
     let hoverCalloutEl = document.getElementById('origin-hover-callout');
@@ -2571,13 +2718,17 @@ export class GoogleMapsUI {
           text: `📍 ${pt.name}`,
           font: 'bold 12px "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif',
           fillColor: Cesium.Color.WHITE,
-          backgroundColor: Cesium.Color.fromCssColorString('#071829').withAlpha(0.88),
+          backgroundColor:
+            Cesium.Color.fromCssColorString('#071829').withAlpha(0.88),
           showBackground: true,
           backgroundPadding: new Cesium.Cartesian2(8, 4),
           pixelOffset: new Cesium.Cartesian2(0, -32),
           heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 4500000),
+          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(
+            0,
+            4500000,
+          ),
         },
       });
       ent._originData = pt;
@@ -2610,7 +2761,10 @@ export class GoogleMapsUI {
       for (const ent of this._originPickerEntities) {
         const pos = ent.position?.getValue(Cesium.JulianDate.now());
         if (!pos) continue;
-        const windowCoord = Cesium.SceneTransforms.worldToWindowCoordinates(this.viewer.scene, pos);
+        const windowCoord = Cesium.SceneTransforms.worldToWindowCoordinates(
+          this.viewer.scene,
+          pos,
+        );
         if (!windowCoord) continue;
         const dx = windowCoord.x - screenPos.x;
         const dy = windowCoord.y - screenPos.y;
@@ -2631,8 +2785,10 @@ export class GoogleMapsUI {
       ent.point.outlineColor = Cesium.Color.WHITE;
       if (ent.label) {
         ent.label.fillColor = Cesium.Color.WHITE;
-        ent.label.font = 'bold 12px "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif';
-        ent.label.backgroundColor = Cesium.Color.fromCssColorString('#071829').withAlpha(0.88);
+        ent.label.font =
+          'bold 12px "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif';
+        ent.label.backgroundColor =
+          Cesium.Color.fromCssColorString('#071829').withAlpha(0.88);
       }
     };
 
@@ -2644,13 +2800,17 @@ export class GoogleMapsUI {
       ent.point.outlineColor = Cesium.Color.WHITE;
       if (ent.label) {
         ent.label.fillColor = Cesium.Color.fromCssColorString('#ffad9b');
-        ent.label.font = 'bold 15px "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif';
-        ent.label.backgroundColor = Cesium.Color.fromCssColorString('#17171c').withAlpha(0.96);
+        ent.label.font =
+          'bold 15px "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif';
+        ent.label.backgroundColor =
+          Cesium.Color.fromCssColorString('#17171c').withAlpha(0.96);
       }
     };
 
     // Screen Space Handler for Hover and Click
-    this._originPickerHandler = new Cesium.ScreenSpaceEventHandler(this.viewer.scene.canvas);
+    this._originPickerHandler = new Cesium.ScreenSpaceEventHandler(
+      this.viewer.scene.canvas,
+    );
 
     // MOUSE_MOVE: Prominently reveal gateway name and specs on hover
     this._originPickerHandler.setInputAction((movement) => {
@@ -2765,7 +2925,10 @@ export class GoogleMapsUI {
     const card = document.getElementById('gmaps-dropdown-card');
     if (card) {
       card.querySelectorAll('.sim-origin-chip').forEach((c) => {
-        c.classList.toggle('active', c.getAttribute('data-origin-id') === pt.id);
+        c.classList.toggle(
+          'active',
+          c.getAttribute('data-origin-id') === pt.id,
+        );
       });
       card.querySelectorAll('.sim-scenario-card').forEach((c) => {
         c.classList.toggle('active', c.dataset.scenario === pt.scenarioKey);
@@ -2788,7 +2951,6 @@ export class GoogleMapsUI {
 
       // Launch simulation and reveal Disaster Forecast Engine HUD (Minute, Hourly, Daily, Weekly)
       this.simulationBarUI?.show();
-      this.resourceDefenseGame?.start();
       this.floodEngine?.start();
       this._closeDropdown();
     }
@@ -2804,7 +2966,11 @@ export class GoogleMapsUI {
       duration: 2.0,
     });
 
-    this._showToast(autoLaunch ? `🚀 Simulation active: ${pt.name} — HUD ready` : `Selected origin: ${pt.name} (${pt.region})`);
+    this._showToast(
+      autoLaunch
+        ? `🚀 Simulation active: ${pt.name} — HUD ready`
+        : `Selected origin: ${pt.name} (${pt.region})`,
+    );
   }
 
   exitAirplaneMode() {
@@ -2825,8 +2991,34 @@ export class GoogleMapsUI {
   destroy() {
     this.commandDashboard?.destroy();
     this._exitOriginPickerMode();
+    this._setMapVisible(true);
+    this._ownedNodes?.forEach((node) => node.remove());
+    this._removers.forEach((remove) => remove());
+    this._removeCompass?.();
+    this._removeTracking?.();
+    this._unsubBasemaps?.();
+    clearTimeout(this._searchTimer);
+    clearTimeout(this._toastTimer);
+    for (const [timer, entity] of this._pinTimers) {
+      clearTimeout(timer);
+      this.viewer.entities.remove(entity);
+    }
+    this._pinTimers.clear();
+    this.livePredictionEngine?.destroy();
+    this.demographicHeatmapEngine?.destroy();
+    this.tacticalAiCommander?.destroy();
     this.rescueDashboard?.destroy();
+    for (const id of [
+      'gmaps-top-container',
+      'gmaps-dropdown-card',
+      'gmaps-layers-widget',
+      'gmaps-nav-capsule',
+      'gmaps-bottom-status',
+      'gmaps-emergency-plane-exit',
+    ])
+      document.getElementById(id)?.remove();
     this.resourceDefenseGame?.destroy();
+    clearExerciseSession();
     this.pakistanLayers?.destroy();
     this.predictiveHeatmaps?.destroy();
     this.countryThreatPolygons?.destroy();

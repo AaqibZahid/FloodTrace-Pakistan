@@ -13,12 +13,42 @@
 import * as Cesium from 'cesium';
 
 export const NATIONAL_DEPOTS = [
-  { id: 'depot_pindi', name: 'Rawalpindi / Islamabad 101 Logistics Depot', lat: 33.60, lon: 73.04 },
-  { id: 'depot_peshawar', name: 'Peshawar Valley Rescue 1122 HQ', lat: 34.01, lon: 71.54 },
-  { id: 'depot_lahore', name: 'Lahore Central NDMA Relief Reserve', lat: 31.52, lon: 74.35 },
-  { id: 'depot_multan', name: 'Multan Southern Punjab Staging Base', lat: 30.20, lon: 71.48 },
-  { id: 'depot_sukkur', name: 'Sukkur Barrage Emergency Marine Depot', lat: 27.70, lon: 68.85 },
-  { id: 'depot_karachi', name: 'Karachi Port & Coastal Relief Command', lat: 24.86, lon: 67.02 },
+  {
+    id: 'depot_pindi',
+    name: 'Rawalpindi / Islamabad 101 Logistics Depot',
+    lat: 33.6,
+    lon: 73.04,
+  },
+  {
+    id: 'depot_peshawar',
+    name: 'Peshawar Valley Rescue 1122 HQ',
+    lat: 34.01,
+    lon: 71.54,
+  },
+  {
+    id: 'depot_lahore',
+    name: 'Lahore Central NDMA Relief Reserve',
+    lat: 31.52,
+    lon: 74.35,
+  },
+  {
+    id: 'depot_multan',
+    name: 'Multan Southern Punjab Staging Base',
+    lat: 30.2,
+    lon: 71.48,
+  },
+  {
+    id: 'depot_sukkur',
+    name: 'Sukkur Barrage Emergency Marine Depot',
+    lat: 27.7,
+    lon: 68.85,
+  },
+  {
+    id: 'depot_karachi',
+    name: 'Karachi Port & Coastal Relief Command',
+    lat: 24.86,
+    lon: 67.02,
+  },
 ];
 
 export const RESOURCE_TYPES = {
@@ -93,6 +123,7 @@ export class ResourceDefenseGame {
     };
 
     this._listeners = new Set();
+    this._pingTimers = new Set();
     this._init();
   }
 
@@ -132,7 +163,9 @@ export class ResourceDefenseGame {
         progress: d.progress,
         etaMin: Math.max(1, Math.round((1 - d.progress) * d.simDurationMin)),
       })),
-      incidentAssignments: [...this.incidentAssignments.values()].map((a) => ({ ...a })),
+      incidentAssignments: [...this.incidentAssignments.values()].map((a) => ({
+        ...a,
+      })),
     };
   }
 
@@ -156,7 +189,10 @@ export class ResourceDefenseGame {
       nextWp = waypoints[waypoints.length - 1] || null;
     }
 
-    if (nextWp && (!this.targetState.targetWp || this.targetState.targetWp.id !== nextWp.id)) {
+    if (
+      nextWp &&
+      (!this.targetState.targetWp || this.targetState.targetWp.id !== nextWp.id)
+    ) {
       // Switched to a new downstream target
       this.targetState.targetWp = nextWp;
       this.targetState.etaHours = Math.max(0.2, nextWp.timeHours - simHours);
@@ -199,11 +235,22 @@ export class ResourceDefenseGame {
     const resType = RESOURCE_TYPES[resourceTypeId];
     if (!resType) return { success: false, reason: 'Invalid resource type' };
     if (incidentId && this.incidentAssignments.has(incidentId)) {
-      return { success: false, reason: 'This incident already has an assignment.' };
+      return {
+        success: false,
+        reason: 'This incident already has an assignment.',
+      };
     }
-    if (target && (!Number.isFinite(target.lat) || !Number.isFinite(target.lon) ||
-      Math.abs(target.lat) > 90 || Math.abs(target.lon) > 180)) {
-      return { success: false, reason: 'Valid incident coordinates are required.' };
+    if (
+      target &&
+      (!Number.isFinite(target.lat) ||
+        !Number.isFinite(target.lon) ||
+        Math.abs(target.lat) > 90 ||
+        Math.abs(target.lon) > 180)
+    ) {
+      return {
+        success: false,
+        reason: 'Valid incident coordinates are required.',
+      };
     }
 
     // Check pool limits
@@ -211,7 +258,10 @@ export class ResourceDefenseGame {
       return { success: false, reason: 'No Firetrucks available nationwide!' };
     }
     if (resourceTypeId === 'boat' && this.pool.boats <= 0) {
-      return { success: false, reason: 'No Rescue Boats available nationwide!' };
+      return {
+        success: false,
+        reason: 'No Rescue Boats available nationwide!',
+      };
     }
     if (this.pool.manpower < resType.manpowerCost) {
       return { success: false, reason: 'Insufficient manpower reserve!' };
@@ -231,8 +281,16 @@ export class ResourceDefenseGame {
     const depot = this._findNearestDepot(targetWp.lat, targetWp.lon);
 
     // Calculate distance & travel time
-    const distKm = this._haversineKm(depot.lat, depot.lon, targetWp.lat, targetWp.lon);
-    const simDurationMin = Math.max(15, Math.round((distKm / resType.speedKmH) * 60));
+    const distKm = this._haversineKm(
+      depot.lat,
+      depot.lon,
+      targetWp.lat,
+      targetWp.lon,
+    );
+    const simDurationMin = Math.max(
+      15,
+      Math.round((distKm / resType.speedKmH) * 60),
+    );
 
     this._dispatchCounter++;
     const dispatchId = `dispatch_${this._dispatchCounter}`;
@@ -258,12 +316,16 @@ export class ResourceDefenseGame {
         name: `Transit Route: ${resType.shortName} -> ${targetWp.name}`,
         polyline: {
           positions: Cesium.Cartesian3.fromDegreesArray([
-            depot.lon, depot.lat,
-            targetWp.lon, targetWp.lat,
+            depot.lon,
+            depot.lat,
+            targetWp.lon,
+            targetWp.lat,
           ]),
           width: 2.5,
           material: new Cesium.PolylineDashMaterialProperty({
-            color: Cesium.Color.fromCssColorString(resType.color).withAlpha(0.75),
+            color: Cesium.Color.fromCssColorString(resType.color).withAlpha(
+              0.75,
+            ),
             dashLength: 14.0,
           }),
         },
@@ -290,7 +352,8 @@ export class ResourceDefenseGame {
           outlineColor: Cesium.Color.fromCssColorString('#17171c'),
           outlineWidth: 3,
           showBackground: true,
-          backgroundColor: Cesium.Color.fromCssColorString('#17171c').withAlpha(0.85),
+          backgroundColor:
+            Cesium.Color.fromCssColorString('#17171c').withAlpha(0.85),
           backgroundPadding: new Cesium.Cartesian2(6, 4),
           verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
           pixelOffset: new Cesium.Cartesian2(0, -12),
@@ -303,10 +366,15 @@ export class ResourceDefenseGame {
     }
 
     this.dispatches.push(dispatchObj);
+    this._startLoop();
     if (incidentId) {
       this.incidentAssignments.set(incidentId, {
-        incidentId, dispatchId, type: resourceTypeId, status: 'EN ROUTE',
-        depotName: depot.name, etaMin: simDurationMin,
+        incidentId,
+        dispatchId,
+        type: resourceTypeId,
+        status: 'EN ROUTE',
+        depotName: depot.name,
+        etaMin: simDurationMin,
       });
     }
     this._notify();
@@ -320,9 +388,11 @@ export class ResourceDefenseGame {
   }
 
   _startLoop() {
+    if (this._animFrame || !this.dispatches.length) return;
     const tick = () => {
+      this._animFrame = null;
       this._updateDispatches();
-      this._animFrame = requestAnimationFrame(tick);
+      if (this.dispatches.length) this._animFrame = requestAnimationFrame(tick);
     };
     this._animFrame = requestAnimationFrame(tick);
   }
@@ -344,7 +414,7 @@ export class ResourceDefenseGame {
 
       if (d.carEntity && d.carEntity.position) {
         d.carEntity.position.setValue(
-          Cesium.Cartesian3.fromDegrees(curLon, curLat, 250)
+          Cesium.Cartesian3.fromDegrees(curLon, curLat, 250),
         );
         const remMin = Math.max(1, Math.round((1 - t) * d.simDurationMin));
         if (d.carEntity.label) {
@@ -371,11 +441,15 @@ export class ResourceDefenseGame {
 
     // Remove Cesium entities
     if (this.viewer && this.viewer.entities) {
-      if (dispatchObj.carEntity) this.viewer.entities.remove(dispatchObj.carEntity);
-      if (dispatchObj.lineEntity) this.viewer.entities.remove(dispatchObj.lineEntity);
+      if (dispatchObj.carEntity)
+        this.viewer.entities.remove(dispatchObj.carEntity);
+      if (dispatchObj.lineEntity)
+        this.viewer.entities.remove(dispatchObj.lineEntity);
     }
-    this._entities = this._entities.filter((entity) =>
-      entity !== dispatchObj.carEntity && entity !== dispatchObj.lineEntity);
+    this._entities = this._entities.filter(
+      (entity) =>
+        entity !== dispatchObj.carEntity && entity !== dispatchObj.lineEntity,
+    );
 
     if (dispatchObj.incidentId) {
       const assignment = this.incidentAssignments.get(dispatchObj.incidentId);
@@ -393,9 +467,13 @@ export class ResourceDefenseGame {
     if (resType.id === 'boat') this.targetState.arrivedBoats += 1;
     if (resType.id === 'crew') this.targetState.arrivedManpower += 25;
 
-    this.targetState.safeguardPct = Math.min(100, Math.round(
-      (this.targetState.currentDefense / this.targetState.requiredDefense) * 100
-    ));
+    this.targetState.safeguardPct = Math.min(
+      100,
+      Math.round(
+        (this.targetState.currentDefense / this.targetState.requiredDefense) *
+          100,
+      ),
+    );
 
     if (this.targetState.safeguardPct >= 100) {
       this.targetState.status = 'SECURED (LEVEES DEFENDED)';
@@ -406,7 +484,11 @@ export class ResourceDefenseGame {
     }
 
     // Ping effect at destination
-    this._triggerArrivalPing(dispatchObj.target.lon, dispatchObj.target.lat, resType.color);
+    this._triggerArrivalPing(
+      dispatchObj.target.lon,
+      dispatchObj.target.lat,
+      resType.color,
+    );
     this._notify();
   }
 
@@ -419,7 +501,7 @@ export class ResourceDefenseGame {
         semiMinorAxis: 1800,
         semiMajorAxis: 1800,
         material: new Cesium.ColorMaterialProperty(
-          Cesium.Color.fromCssColorString(colorHex).withAlpha(0.4)
+          Cesium.Color.fromCssColorString(colorHex).withAlpha(0.4),
         ),
         outline: true,
         outlineColor: Cesium.Color.WHITE,
@@ -428,11 +510,15 @@ export class ResourceDefenseGame {
       },
     });
 
-    setTimeout(() => {
-      if (this.viewer && this.viewer.entities) {
+    const timer = setTimeout(() => {
+      this._pingTimers.delete(timer);
+      this._entities = this._entities.filter((entity) => entity !== ping);
+      if (this.viewer && !this.viewer.isDestroyed?.() && this.viewer.entities) {
         this.viewer.entities.remove(ping);
       }
     }, 2500);
+    this._pingTimers.add(timer);
+    this._entities.push(ping);
   }
 
   _findNearestDepot(lat, lon) {
@@ -466,7 +552,10 @@ export class ResourceDefenseGame {
   completeIncident(incidentId) {
     const assignment = this.incidentAssignments.get(incidentId);
     if (!assignment || assignment.status !== 'ON SCENE') {
-      return { success: false, reason: 'Confirm completion after the unit arrives.' };
+      return {
+        success: false,
+        reason: 'Confirm completion after the unit arrives.',
+      };
     }
     const type = RESOURCE_TYPES[assignment.type];
     if (type.id === 'boat') this.pool.boats += 1;
@@ -479,7 +568,11 @@ export class ResourceDefenseGame {
 
   resetPool() {
     // Active incident reservations cannot be erased by the map's reset control.
-    if ([...this.incidentAssignments.values()].some((a) => a.status !== 'COMPLETED')) {
+    if (
+      [...this.incidentAssignments.values()].some(
+        (a) => a.status !== 'COMPLETED',
+      )
+    ) {
       return false;
     }
     this.pool = {
@@ -505,6 +598,9 @@ export class ResourceDefenseGame {
   }
 
   destroy() {
+    for (const timer of this._pingTimers) clearTimeout(timer);
+    this._pingTimers.clear();
+    this._listeners.clear();
     if (this._animFrame) {
       cancelAnimationFrame(this._animFrame);
       this._animFrame = null;

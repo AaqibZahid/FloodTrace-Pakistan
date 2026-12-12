@@ -391,8 +391,7 @@ export class PakistanLayersManager {
 
   _init() {
     this._createLabels();
-    this._createPopulationHeatmap();
-    this._createResourceHeatmap();
+    // Optional entities are created only on first activation.
   }
 
   // 1. Labels
@@ -575,6 +574,8 @@ export class PakistanLayersManager {
   }
 
   setPopulationVisible(visible) {
+    if (visible && !this._populationEntities.length)
+      this._createPopulationHeatmap();
     this.populationVisible = !!visible;
     for (const ent of this._populationEntities) {
       ent.show = this.populationVisible;
@@ -582,6 +583,8 @@ export class PakistanLayersManager {
   }
 
   setResourcesVisible(visible) {
+    if (visible && !this._resourceEntities.length)
+      this._createResourceHeatmap();
     this.resourcesVisible = !!visible;
     for (const ent of this._resourceEntities) {
       ent.show = this.resourcesVisible;
