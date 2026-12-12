@@ -810,7 +810,12 @@ export class CommandDashboard {
     }));
   }
 
+  mapVisible() {
+    return location.pathname !== '/rescue' && !document.body.classList.contains('ft-entry-visible');
+  }
+
   refresh() {
+    if (!this.mapVisible()) return;
     if (this.destroyed) return;
     this.syncForecast();
     this.renderLive();
@@ -823,6 +828,7 @@ export class CommandDashboard {
   }
 
   renderLive() {
+    if (!this.mapVisible()) return;
     if (this.destroyed) return;
     const active = this.engineActive();
     if (this.wasActive !== active) {
@@ -1062,6 +1068,7 @@ export class CommandDashboard {
   }
 
   renderGauges() {
+    if (!this.operationsOpen || !this.mapVisible()) return;
     const { r } = this;
     if (!r.gauges) return;
     const sc = this.scenario();
@@ -1093,6 +1100,7 @@ export class CommandDashboard {
   }
 
   renderSos() {
+    if (!this.operationsOpen || !this.mapVisible()) return;
     const { r } = this;
     if (!r['sos-list']) return;
     const signals = this.signals();
@@ -1119,6 +1127,7 @@ export class CommandDashboard {
   }
 
   renderFleet() {
+    if (!this.operationsOpen || !this.mapVisible()) return;
     const { r } = this;
     if (!r.fleet) return;
     const game = this.ui.resourceDefenseGame;
@@ -1243,6 +1252,7 @@ export class CommandDashboard {
   }
 
   drawHazard() {
+    if (!this.operationsOpen || !this.mapVisible()) return;
     const { r, ui } = this;
     const canvas = r['hz-canvas'];
     const wrap = r['hz-map'];
@@ -1470,6 +1480,7 @@ export class CommandDashboard {
   }
 
   tickSlow() {
+    if (!this.mapVisible()) return;
     if (this.destroyed) return;
     this.renderSos();
     this.syncState();
