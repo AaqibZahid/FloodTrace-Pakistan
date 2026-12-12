@@ -7,7 +7,7 @@
   position: fixed;
   inset: 0;
   z-index: 1000000;
-  background: var(--cohere-soft-stone);
+  background: var(--sc-background);
   color: var(--cohere-ink);
   font-family: var(--font-body);
   overflow: auto;
@@ -21,7 +21,7 @@
   justify-content: space-between;
   gap: 20px;
   padding: 22px 4vw;
-  background: white;
+  background: var(--sc-card);
   border-bottom: 1px solid var(--cohere-hairline);
 }
 .ft-brand {
@@ -34,7 +34,7 @@
 }
 .ft-brand span {
   font-size: 14px;
-  color: #525260;
+  color: var(--sc-muted-foreground);
 }
 .ft-header > span {
   font-size: 13px;
@@ -67,8 +67,8 @@
   min-height: 46px;
   padding: 0 24px;
   border: 1px solid var(--cohere-hairline);
-  border-radius: var(--radius-pill);
-  background: white;
+  border-radius: var(--sc-radius-sm);
+  background: var(--sc-card);
   color: var(--cohere-green);
   font-weight: 600;
   text-decoration: none;
@@ -78,7 +78,7 @@
 }
 .ft-button.ft-primary {
   background: var(--cohere-green);
-  color: white;
+  color: var(--sc-primary-foreground);
   border-color: var(--cohere-green);
 }
 .ft-primary:hover {
@@ -88,7 +88,7 @@
   padding: 26px;
   border: 1px solid var(--cohere-hairline);
   border-radius: var(--radius-card);
-  background: white;
+  background: var(--sc-card);
 }
 .ft-journey h2 {
   margin: 0 0 24px;
@@ -109,7 +109,7 @@
   display: block;
   margin-top: 10px;
   font-size: 14px;
-  color: #525260;
+  color: var(--sc-muted-foreground);
 }
 .ft-limit {
   font-size: 13px;
