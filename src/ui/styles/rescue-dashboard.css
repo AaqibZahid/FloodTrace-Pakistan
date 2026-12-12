@@ -1499,3 +1499,13 @@
 .rescue-dashboard-container .action-btn.dispatch-boat:hover {
   background: var(--cohere-green-dark);
 }
+
+/* The practice view uses the same dark semantic surfaces as the command dashboard. */
+.rescue-dashboard-container { color-scheme: dark; font-family: var(--sc-font); }
+.rescue-dashboard-container :is(.rescue-recommendation,.rescue-report-form,.rescue-activity,.rescue-stream-column,.rescue-search-row,.rescue-demo-controls) { background: var(--sc-background); color: var(--sc-foreground); border-color: var(--sc-border); }
+.rescue-dashboard-container :is(button,input,textarea,select) { border-radius: var(--sc-radius-sm); }
+.rescue-dashboard-container :is(input,textarea,select) { background: var(--sc-muted); color: var(--sc-foreground); border: 1px solid var(--sc-border); }
+.rescue-dashboard-container :is(.rescue-notice,.rescue-exercise-note,.rescue-limit,.rescue-recommendation>span,.rescue-demo-controls>span) { background: var(--sc-muted); color: var(--sc-muted-foreground); }
+.rescue-dashboard-container .rescue-btn-sos-request, .rescue-dashboard-container .action-btn.dispatch-boat { background: var(--sc-primary); color: var(--sc-primary-foreground); box-shadow: none; }
+.rescue-dashboard-container .action-btn.dispatch-boat:hover { background: var(--sc-primary-hover); }
+.rescue-dashboard-container :is(.incident-snippet,.detail-meta,.rescue-empty-copy) { color: var(--sc-muted-foreground); }
