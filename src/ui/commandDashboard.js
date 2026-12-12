@@ -953,6 +953,19 @@ export class CommandDashboard {
     const sc = this.scenario();
     const mult = this.multiplier();
     const wps = sc.waypoints || [];
+    const tel = this.telemetry();
+    if (this.chartScenario === sc && this.chartMultiplier === mult && this.chartActive === Boolean(tel)) {
+      const end = Math.max(wps[wps.length - 1]?.timeHours || 1, 1);
+      const x = (38 + Math.min(tel?.simHours || 0, end) / end * 350).toFixed(1);
+      const cursor = r.chart.querySelector('.cd-c-now');
+      cursor?.setAttribute('x1', x);
+      cursor?.setAttribute('x2', x);
+      r.chart.querySelector('.cd-c-now-label')?.setAttribute('x', x);
+      return;
+    }
+    this.chartScenario = sc;
+    this.chartMultiplier = mult;
+    this.chartActive = Boolean(tel);
     const multText = `${mult.toFixed(1)}x`;
     const legend = `<span class="cd-legend"><i class="cd-lg cd-lg-solid"></i>Simulated (${multText})<i class="cd-lg cd-lg-dash"></i>Baseline (1.0x)</span>`;
     if (sc.dataBasis === 'real' || !wps.length) {
@@ -996,9 +1009,8 @@ export class CommandDashboard {
     const cy = Y(crestQ);
     const anchor = cx > W * 0.65 ? 'end' : cx < W * 0.35 ? 'start' : 'middle';
     const crestLabel = `Crest: ${fmtCompact(crestQ)} cfs · T+${Math.round(peak.timeHours)}h`;
-    const tel = this.telemetry();
     const now = tel
-      ? `<line class="cd-c-now" x1="${X(Math.min(tel.simHours, tmax)).toFixed(1)}" x2="${X(Math.min(tel.simHours, tmax)).toFixed(1)}" y1="${T}" y2="${baseY}"/><text class="cd-c-tick" x="${X(Math.min(tel.simHours, tmax)).toFixed(1)}" y="${T - 4}" text-anchor="middle">now</text>`
+      ? `<line class="cd-c-now" x1="${X(Math.min(tel.simHours, tmax)).toFixed(1)}" x2="${X(Math.min(tel.simHours, tmax)).toFixed(1)}" y1="${T}" y2="${baseY}"/><text class="cd-c-tick cd-c-now-label" x="${X(Math.min(tel.simHours, tmax)).toFixed(1)}" y="${T - 4}" text-anchor="middle">now</text>`
       : '';
     r.chart.innerHTML = `
       <div class="cd-chart-head"><span class="cd-chart-title">${esc(shortName(peak.name, 22))} — Simulated hydrograph</span>${legend}</div>
