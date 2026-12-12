@@ -798,7 +798,12 @@ export class CommandDashboard {
   }
 
   signals() {
-    return this.ui.rescueDashboard?.signals || INITIAL_SOS_SIGNALS;
+    const reports = this.ui.rescueDashboard?._ranked?.() || INITIAL_SOS_SIGNALS;
+    return reports.map((report) => ({ ...report,
+      llmScore: report.score ?? 0,
+      llmRank: report.rank ?? report.danger,
+      timestamp: 'Practice record',
+    }));
   }
 
   refresh() {
