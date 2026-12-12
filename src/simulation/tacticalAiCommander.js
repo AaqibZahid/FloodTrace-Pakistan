@@ -1,25 +1,24 @@
 /**
  * @module simulation/tacticalAiCommander
  * @description Real-time Tactical AI Commander & Rescue Dispatcher.
- * 
+ *
  * Features:
  * - Has full live awareness of the active simulation ID, state (paused or playing),
  *   crest coordinates, river discharge, timeline (simHours & scale), and downstream arrival window.
  * - Real-time monitoring of nationwide emergency rescue fleet deficits (Firetrucks, Boats, Manpower)
  *   and incoming /rescue citizen SOS distress signals.
- * - Proactively briefs the operational commander with NDMA-standard resource deployment strategies.
+ * - Proactively briefs the operational commander with illustrative resource allocation suggestions.
  * - Supports direct resource dispatch execution ("Deploy 2 Firetrucks", "Send Rescue Boat").
  * - Supports Anthropic/Claude compatible API with configurable endpoints:
  *   Base URL: https://token-plan-sgp.xiaomimimo.com/anthropic
- *   Token: tp-s6p0t8aywzu6coascjrefmgw5106ddfgs7qgrqe0rcps673o
- * - Includes robust military/NDMA fallback rule engine for 100% uptime when external API quotas are exhausted.
+ * - Includes robust military/NDMA fallback rule engine for local exercise planning when external API quotas are exhausted.
  */
 
 import { INITIAL_SOS_SIGNALS } from '../ui/rescueDashboard.js';
 
 export const DEFAULT_AI_CONFIG = {
   baseUrl: 'https://token-plan-sgp.xiaomimimo.com/anthropic',
-  apiKey: 'tp-s6p0t8aywzu6coascjrefmgw5106ddfgs7qgrqe0rcps673o',
+  apiKey: '',
   model: 'mimo-v2.5',
 };
 
@@ -58,10 +57,20 @@ export class TacticalAiCommander {
     return { ...DEFAULT_AI_CONFIG };
   }
 
+  destroy() {
+    this._unsubFlood?.();
+    this._unsubGame?.();
+    this.container?.remove();
+    this._listeners.clear();
+  }
+
   saveConfig(newConfig) {
     this.config = { ...this.config, ...newConfig };
     try {
-      localStorage.setItem('floodtrace:tactical_ai_config', JSON.stringify(this.config));
+      localStorage.setItem(
+        'floodtrace:tactical_ai_config',
+        JSON.stringify(this.config),
+      );
     } catch (e) {
       console.warn('[TacticalAI] Error saving config:', e);
     }
@@ -70,13 +79,13 @@ export class TacticalAiCommander {
 
   _initEngineListeners() {
     if (this.floodEngine) {
-      this.floodEngine.subscribe((telemetry) => {
+      this._unsubFlood = this.floodEngine.subscribe((telemetry) => {
         this._onEngineTelemetry(telemetry);
       });
     }
 
     if (this.resourceDefenseGame) {
-      this.resourceDefenseGame.subscribe((resState) => {
+      this._unsubGame = this.resourceDefenseGame.subscribe((resState) => {
         this._onResourceUpdate(resState);
       });
     }
@@ -86,7 +95,11 @@ export class TacticalAiCommander {
     if (!telemetry) return;
 
     // If a new simulation is active and hasn't been briefed yet, trigger proactive briefing
-    if (telemetry.active && telemetry.simulationId && this._lastBriefedSimId !== telemetry.simulationId) {
+    if (
+      telemetry.active &&
+      telemetry.simulationId &&
+      this._lastBriefedSimId !== telemetry.simulationId
+    ) {
       this._lastBriefedSimId = telemetry.simulationId;
       this.triggerProactiveBriefing('INIT');
     }
@@ -98,7 +111,11 @@ export class TacticalAiCommander {
     // Check for critical deficit alerts
     if (resState && resState.targetState) {
       const ts = resState.targetState;
-      if (ts.status && ts.status.includes('DEFICIT') && !this._lastDeficitNotified) {
+      if (
+        ts.status &&
+        ts.status.includes('DEFICIT') &&
+        !this._lastDeficitNotified
+      ) {
         // We can optionally flag warning
       }
     }
@@ -128,19 +145,28 @@ export class TacticalAiCommander {
    * Compiles the comprehensive operational context for the LLM
    */
   getOperationalContext() {
-    const telemetry = this.floodEngine ? this.floodEngine.getCurrentTelemetry() : null;
-    const resState = this.resourceDefenseGame ? this.resourceDefenseGame.getState() : null;
+    const telemetry = this.floodEngine
+      ? this.floodEngine.getCurrentTelemetry()
+      : null;
+    const resState = this.resourceDefenseGame
+      ? this.resourceDefenseGame.getState()
+      : null;
 
     const simId = telemetry?.simulationId || 'SIM-PK-STANDBY';
     const active = telemetry?.active || false;
     const playing = telemetry?.playing || false;
     const timeFormatted = telemetry?.formattedTime || 'T+0h';
     const locationName = telemetry?.locationName || 'N/A';
-    const discharge = telemetry?.dischargeCusecs ? `${telemetry.dischargeCusecs.toLocaleString()} cusecs` : 'N/A';
-    const stageRise = telemetry?.stageRiseM ? `${telemetry.stageRiseM} meters` : 'N/A';
-    const crestCoords = (telemetry?.crestLat && telemetry?.crestLon) 
-      ? `Lat ${telemetry.crestLat.toFixed(3)}°, Lon ${telemetry.crestLon.toFixed(3)}°` 
+    const discharge = telemetry?.dischargeCusecs
+      ? `${telemetry.dischargeCusecs.toLocaleString()} cusecs`
       : 'N/A';
+    const stageRise = telemetry?.stageRiseM
+      ? `${telemetry.stageRiseM} meters`
+      : 'N/A';
+    const crestCoords =
+      telemetry?.crestLat && telemetry?.crestLon
+        ? `Lat ${telemetry.crestLat.toFixed(3)}°, Lon ${telemetry.crestLon.toFixed(3)}°`
+        : 'N/A';
     const status = telemetry?.status || 'STANDBY';
     const scenarioName = telemetry?.scenarioName || 'N/A';
     const magnitudeLabel = telemetry?.magnitudeLabel || 'N/A';
@@ -150,21 +176,35 @@ export class TacticalAiCommander {
     const pool = resState?.pool || { firetrucks: 0, boats: 0, manpower: 0 };
     const targetName = target?.targetWp?.name || 'Upcoming Floodplain';
     const targetEta = target?.etaHours ? `${target.etaHours} hrs` : 'Imminent';
-    const safeguardPct = target?.safeguardPct !== undefined ? `${target.safeguardPct}%` : '0%';
-    const deficitFiretrucks = Math.max(0, (target?.requiredFiretrucks || 0) - (target?.arrivedFiretrucks || 0));
-    const deficitBoats = Math.max(0, (target?.requiredBoats || 0) - (target?.arrivedBoats || 0));
-    const deficitManpower = Math.max(0, (target?.requiredManpower || 0) - (target?.arrivedManpower || 0));
+    const safeguardPct =
+      target?.safeguardPct !== undefined ? `${target.safeguardPct}%` : '0%';
+    const deficitFiretrucks = Math.max(
+      0,
+      (target?.requiredFiretrucks || 0) - (target?.arrivedFiretrucks || 0),
+    );
+    const deficitBoats = Math.max(
+      0,
+      (target?.requiredBoats || 0) - (target?.arrivedBoats || 0),
+    );
+    const deficitManpower = Math.max(
+      0,
+      (target?.requiredManpower || 0) - (target?.arrivedManpower || 0),
+    );
 
     // Emergency distress signals summary
     const pendingSos = (this.getIncidents?.() || INITIAL_SOS_SIGNALS)
-      .filter(s => !s.status || s.status.includes('PENDING')).slice(0, 3);
-    const sosSummary = pendingSos.map(s => 
-      `• [${s.id}] ${s.district} (${s.rank || s.danger}): "${s.message.slice(0, 90)}..." (Reviewed unit need: ${s.resource}; status: ${s.status || 'PENDING DISPATCH'})`
-    ).join('\n');
+      .filter((s) => !s.status || s.status.includes('PENDING'))
+      .slice(0, 3);
+    const sosSummary = pendingSos
+      .map(
+        (s) =>
+          `• [${s.id}] ${s.district} (${s.rank || s.danger}): "${s.message.slice(0, 90)}..." (Reviewed unit need: ${s.resource}; status: ${s.status || 'PENDING DISPATCH'})`,
+      )
+      .join('\n');
 
     // Live Earth Observation & Risk Modules (Agahi Intelligence Grid)
     const predCell = this.livePredictionEngine?.selectedCell;
-    const predSummary = predCell 
+    const predSummary = predCell
       ? `• Observed Grid: ${predCell.name} (Risk Score: ${predCell.compositeScore}/100 [${predCell.compositeGrade}])
 • Flood Exposure (SAR): ${predCell.floodExposure} (${predCell.sarBackscatterDb} dB)
 • Land Surface Temp (LST): ${predCell.lstAnomalyC}
@@ -207,7 +247,7 @@ export class TacticalAiCommander {
    */
   async triggerProactiveBriefing(reason = 'MANUAL') {
     const ctx = this.getOperationalContext();
-    
+
     let prompt = '';
     if (reason === 'INIT') {
       prompt = `ACTIVE SIMULATION DETECTED [${ctx.simId}]. Status is ${ctx.playing ? 'PLAYING' : 'PAUSED'}. Provide an immediate, NDMA tactical deployment briefing for incoming flood crest at ${ctx.locationName} (${ctx.discharge}). Detail resource deficits and immediate deployment orders for Firetrucks and Rescue Boats.`;
@@ -217,7 +257,10 @@ export class TacticalAiCommander {
       prompt = `Provide a comprehensive tactical situation and resource deployment briefing for active simulation [${ctx.simId}].`;
     }
 
-    await this.sendMessage(prompt, { isProactive: true, promptLabel: '🚨 TACTICAL DEPLOYMENT BRIEFING' });
+    await this.sendMessage(prompt, {
+      isProactive: true,
+      promptLabel: '🚨 TACTICAL DEPLOYMENT BRIEFING',
+    });
   }
 
   /**
@@ -233,7 +276,10 @@ export class TacticalAiCommander {
       id: `msg-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
       sender: 'user',
       text: userText,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: new Date().toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
       isProactive: options.isProactive || false,
       promptLabel: options.promptLabel || null,
     };
@@ -251,7 +297,10 @@ export class TacticalAiCommander {
           id: `msg-${Date.now()}-action`,
           sender: 'assistant',
           text: actionResult,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          timestamp: new Date().toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit',
+          }),
           simId: ctx.simId,
         });
         this.isThinking = false;
@@ -267,17 +316,26 @@ export class TacticalAiCommander {
         id: `msg-${Date.now()}-ai`,
         sender: 'assistant',
         text: assistantReply,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        timestamp: new Date().toLocaleTimeString([], {
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
         simId: ctx.simId,
       });
     } catch (err) {
-      console.warn('[TacticalAI] Remote LLM request error, generating localized tactical plan:', err);
+      console.warn(
+        '[TacticalAI] Remote LLM request error, generating localized tactical plan:',
+        err,
+      );
       const fallbackReply = this._generateTacticalPlanLocal(userText, ctx);
       this.messages.push({
         id: `msg-${Date.now()}-local`,
         sender: 'assistant',
         text: fallbackReply,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        timestamp: new Date().toLocaleTimeString([], {
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
         simId: ctx.simId,
         isFallback: true,
       });
@@ -330,6 +388,8 @@ export class TacticalAiCommander {
    * Calls the configured Anthropic-compatible proxy endpoint
    */
   async _callAiService(prompt, ctx) {
+    if (!this.config.apiKey)
+      return this._generateTacticalPlanLocal(prompt, ctx);
     const systemPrompt = `You are Agahi Copilot & NDMA Tactical AI Commander for FloodTrace Pakistan.
 You serve as the climate and disaster intelligence layer for Pakistan, turning fragmented Earth observation (Sentinel-1 SAR, Sentinel-2 NDVI, Sentinel-5P, ERA5 reanalysis) and real-time hydrodynamic river propagation into actionable, grid-level risk scores and tactical orders.
 
@@ -411,41 +471,20 @@ INSTRUCTIONS:
   }
 
   /**
-   * High-fidelity military/NDMA fallback rule engine for 100% uptime when proxy quota is exhausted
+   * High-fidelity military/NDMA fallback rule engine for local exercise planning when proxy quota is exhausted
    */
   _generateTacticalPlanLocal(prompt, ctx) {
-    const isPlaying = ctx.playing;
-    const isPaused = ctx.active && !ctx.playing;
-    const simId = ctx.simId;
-    const loc = ctx.locationName;
-    const target = ctx.targetName;
-    const discharge = ctx.discharge;
-    const eta = ctx.targetEta;
-    const deficits = ctx.deficits;
-    const pool = ctx.pool;
+    return `### Practice response guide
 
-    let plan = `### 📋 NDMA SITUATION & DEPLOYMENT DIRECTIVE\n`;
-    plan += `**Operation ID:** \`${simId}\` • **Status:** ${isPlaying ? '🟢 SIMULATION RUNNING' : (isPaused ? '⏸️ SIMULATION PAUSED' : '⚪ STANDBY')} • **Timeline:** ${ctx.timeFormatted}\n\n`;
+${ctx.active ? `Scenario: ${ctx.scenarioName}. Status: ${ctx.playing ? 'playing' : 'paused'}. Timeline: ${ctx.timeFormatted}. Modeled crest: ${ctx.locationName} (${ctx.crestCoords}). Discharge: ${ctx.discharge}; stage: ${ctx.stageRise}.` : 'No active map scenario. You can still review fictional incidents and simulate a resource assignment.'}
 
-    plan += `#### 1. Real-Time Hydrodynamic Assessment\n`;
-    plan += `- **Active Crest Location:** **${loc}** (${ctx.crestCoords})\n`;
-    plan += `- **Peak Discharge:** **${discharge}** with stage rise of **${ctx.stageRise}**.\n`;
-    plan += `- **Hydraulic Velocity:** Downstream wave front will intercept **${target}** within **${eta}**.\n\n`;
+Available demo pool: ${ctx.pool.boats} boats, ${ctx.pool.firetrucks} dewatering pumps, ${ctx.pool.manpower} personnel.
 
-    plan += `#### 2. Resource Deficit & Vulnerability Analysis\n`;
-    plan += `The defense barrier at **${target}** is currently at **${ctx.safeguardPct}** safeguard capacity:\n`;
-    plan += `- **Firetruck / Dewatering Deficit:** \`${deficits.firetrucks} units\` needed (National Reserve: ${pool.firetrucks})\n`;
-    plan += `- **Swift-Water Boat Deficit:** \`${deficits.boats} boats\` needed (National Reserve: ${pool.boats})\n`;
-    plan += `- **Field Crew Deficit:** \`${deficits.manpower} personnel\` needed (National Reserve: ${pool.manpower})\n\n`;
+Review reported urgency and vulnerability, verify coordinates and access, then approve one suitable unit in the rescue exercise.
 
-    plan += `#### 3. Immediate Tactical Orders\n`;
-    plan += `1. **Mobilize Dewatering Flotilla:** Dispatch **${Math.min(deficits.firetrucks || 2, pool.firetrucks)}x Firetruck Units** and **${Math.min(deficits.boats || 3, pool.boats)}x Rescue Boats** immediately from the nearest regional staging depot.\n`;
-    plan += `2. **Reinforce Riverine Levees:** Deploy **${Math.min(deficits.manpower || 50, pool.manpower)} Manpower Specialists** for rapid sandbag revetment along low-lying bund breaches.\n`;
-    plan += `3. **Priority Triage Dispatch:** Address pending citizen distress calls in Nowshera & Indus tributaries.\n\n`;
+${ctx.sosSummary || 'No pending incidents.'}
 
-    plan += `> 💡 *Quick Action: Click below or type **"Deploy Firetruck"** or **"Deploy Boat"** to execute instant convoy mobilization.*`;
-
-    return plan;
+This deterministic guide is not a forecast or an agency directive. All dispatch is simulated; no real responders are contacted.`;
   }
 
   /**
@@ -460,7 +499,7 @@ INSTRUCTIONS:
 
     div.innerHTML = `
       <!-- Floating Capsule Toggle Button -->
-      <button id="tactical-ai-toggle-btn" class="tactical-ai-toggle-btn" title="Open NDMA Tactical AI Commander">
+      <button id="tactical-ai-toggle-btn" class="tactical-ai-toggle-btn" title="Open practice planning guide">
         <div class="tactical-ai-btn-icon">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
             <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.38-1 1.72V7h4a2 2 0 0 1 2 2v2h1a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1v2a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1V9a2 2 0 0 1 2-2h4V5.72c-.6-.34-1-.98-1-1.72a2 2 0 0 1 2-2zm-3 8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-6 5v2h6v-2H9z"/>
@@ -588,10 +627,18 @@ INSTRUCTIONS:
     const toggleBtn = this.container.querySelector('#tactical-ai-toggle-btn');
     const drawer = this.container.querySelector('#tactical-ai-drawer');
     const closeBtn = this.container.querySelector('#tactical-ai-close-btn');
-    const settingsToggle = this.container.querySelector('#tactical-ai-settings-toggle');
-    const settingsPanel = this.container.querySelector('#tactical-ai-settings-panel');
-    const settingsSave = this.container.querySelector('#tactical-ai-settings-save');
-    const settingsCancel = this.container.querySelector('#tactical-ai-settings-cancel');
+    const settingsToggle = this.container.querySelector(
+      '#tactical-ai-settings-toggle',
+    );
+    const settingsPanel = this.container.querySelector(
+      '#tactical-ai-settings-panel',
+    );
+    const settingsSave = this.container.querySelector(
+      '#tactical-ai-settings-save',
+    );
+    const settingsCancel = this.container.querySelector(
+      '#tactical-ai-settings-cancel',
+    );
     const input = this.container.querySelector('#tactical-ai-input');
     const sendBtn = this.container.querySelector('#tactical-ai-send-btn');
     const chips = this.container.querySelectorAll('.tactical-chip');
@@ -613,9 +660,15 @@ INSTRUCTIONS:
     });
 
     settingsSave?.addEventListener('click', () => {
-      const baseUrl = this.container.querySelector('#tactical-ai-base-url')?.value.trim();
-      const apiKey = this.container.querySelector('#tactical-ai-auth-token')?.value.trim();
-      const model = this.container.querySelector('#tactical-ai-model-id')?.value.trim();
+      const baseUrl = this.container
+        .querySelector('#tactical-ai-base-url')
+        ?.value.trim();
+      const apiKey = this.container
+        .querySelector('#tactical-ai-auth-token')
+        ?.value.trim();
+      const model = this.container
+        .querySelector('#tactical-ai-model-id')
+        ?.value.trim();
 
       this.saveConfig({ baseUrl, apiKey, model });
       settingsPanel?.classList.add('hidden');
@@ -633,13 +686,15 @@ INSTRUCTIONS:
       }
     });
 
-    chips.forEach(chip => {
+    chips.forEach((chip) => {
       chip.addEventListener('click', () => {
         const cmd = chip.getAttribute('data-cmd');
         if (cmd === 'Proactive Briefing') {
           this.triggerProactiveBriefing('MANUAL');
         } else if (cmd === 'SOS Triage') {
-          this.sendMessage('Provide an emergency triage briefing on all pending citizen SOS distress calls and prioritize boat assignments.');
+          this.sendMessage(
+            'Provide an emergency triage briefing on all pending citizen SOS distress calls and prioritize boat assignments.',
+          );
         } else {
           this.sendMessage(cmd);
         }
@@ -687,12 +742,20 @@ INSTRUCTIONS:
   _updateHeaderStatus(telemetry) {
     if (!this.container) return;
 
-    const btnSimBadge = this.container.querySelector('#tactical-ai-btn-sim-badge');
-    const headerSimId = this.container.querySelector('#tactical-ai-sim-id-label');
-    const headerState = this.container.querySelector('#tactical-ai-sim-state-label');
+    const btnSimBadge = this.container.querySelector(
+      '#tactical-ai-btn-sim-badge',
+    );
+    const headerSimId = this.container.querySelector(
+      '#tactical-ai-sim-id-label',
+    );
+    const headerState = this.container.querySelector(
+      '#tactical-ai-sim-state-label',
+    );
     const glanceCrest = this.container.querySelector('#tactical-glance-crest');
     const glanceFlow = this.container.querySelector('#tactical-glance-flow');
-    const glanceDeficit = this.container.querySelector('#tactical-glance-deficit');
+    const glanceDeficit = this.container.querySelector(
+      '#tactical-glance-deficit',
+    );
 
     const simId = telemetry?.simulationId || 'STANDBY';
     const isPlaying = telemetry?.playing;
@@ -729,8 +792,14 @@ INSTRUCTIONS:
 
     if (glanceDeficit && this.resourceDefenseGame) {
       const ts = this.resourceDefenseGame.targetState;
-      const fDef = Math.max(0, (ts.requiredFiretrucks || 0) - (ts.arrivedFiretrucks || 0));
-      const bDef = Math.max(0, (ts.requiredBoats || 0) - (ts.arrivedBoats || 0));
+      const fDef = Math.max(
+        0,
+        (ts.requiredFiretrucks || 0) - (ts.arrivedFiretrucks || 0),
+      );
+      const bDef = Math.max(
+        0,
+        (ts.requiredBoats || 0) - (ts.arrivedBoats || 0),
+      );
       glanceDeficit.textContent = `${fDef} FT / ${bDef} Boats`;
     }
   }
@@ -759,7 +828,12 @@ INSTRUCTIONS:
       let body = this._formatMarkdown(msg.text);
 
       // If it's an assistant message, append interactive quick-dispatch buttons if appropriate
-      if (!isUser && (body.includes('Firetruck') || body.includes('Boat') || body.includes('Safeguard'))) {
+      if (
+        !isUser &&
+        (body.includes('Firetruck') ||
+          body.includes('Boat') ||
+          body.includes('Safeguard'))
+      ) {
         body += `
           <div class="msg-quick-actions">
             <button class="msg-action-btn" data-action="deploy-ft">🚒 Dispatch Firetruck</button>
@@ -802,7 +876,7 @@ INSTRUCTIONS:
 
     // Attach click events to in-message quick dispatch buttons
     const actionBtns = thread.querySelectorAll('.msg-action-btn');
-    actionBtns.forEach(btn => {
+    actionBtns.forEach((btn) => {
       btn.addEventListener('click', (e) => {
         const action = btn.getAttribute('data-action');
         if (action === 'deploy-ft') {

@@ -153,13 +153,25 @@ export class SimulationBarUI {
       </div>
 
       <!-- Resource Defense & Emergency Logistics Simulation Game Section -->
-      <div id="sim-resource-defense-container" class="hidden"></div>
+      <details id="sim-operations"><summary>Operations · simulated resources</summary><div id="sim-resource-defense-container" class="hidden"></div></details>
     `;
 
     document.body.appendChild(this.container);
   }
 
   _wireEvents() {
+    this.container
+      .querySelector('#sim-operations')
+      .addEventListener('toggle', () => {
+        if (
+          this.container.querySelector('#sim-operations').open &&
+          this.resourceGame
+        )
+          this._renderResourceDefenseUI(
+            this.resourceGame.getState(),
+            this.container.querySelector('#sim-resource-defense-container'),
+          );
+      });
     // Minimize / Expand Dock button
     this.container
       .querySelector('#sim-dock-min-btn')
@@ -252,7 +264,13 @@ export class SimulationBarUI {
   }
 
   _updateUI(tel) {
-    if (!this.container) return;
+    if (
+      !this.container ||
+      this.container.classList.contains('hidden') ||
+      location.pathname === '/rescue' ||
+      document.body.classList.contains('ft-entry-visible')
+    )
+      return;
 
     // Scale Tabs active state
     const tabs = this.container.querySelectorAll('.sim-scale-tab');
@@ -344,7 +362,9 @@ export class SimulationBarUI {
 
   setResourceDefenseGame(game) {
     this.resourceGame = game;
-    const resBox = this.container?.querySelector('#sim-resource-defense-container');
+    const resBox = this.container?.querySelector(
+      '#sim-resource-defense-container',
+    );
     if (!resBox) return;
 
     if (!game) {
@@ -353,7 +373,8 @@ export class SimulationBarUI {
     }
 
     resBox.classList.remove('hidden');
-    game.subscribe((gameState) => {
+    this._unsubGame?.();
+    this._unsubGame = game.subscribe((gameState) => {
       this._renderResourceDefenseUI(gameState, resBox);
     });
     this._renderResourceDefenseUI(
@@ -362,12 +383,26 @@ export class SimulationBarUI {
         targetState: game.targetState,
         dispatches: game.dispatches,
       },
-      resBox
+      resBox,
     );
   }
 
   _renderResourceDefenseUI(state, container) {
-    if (!container || !state) return;
+    if (
+      !container ||
+      !state ||
+      !this.container.querySelector('#sim-operations')?.open ||
+      this.container.classList.contains('hidden') ||
+      !['/', '/map'].includes(location.pathname)
+    )
+      return;
+    const key = JSON.stringify([
+      state.pool,
+      state.targetState,
+      state.dispatches?.map((d) => [d.id, Math.round(d.progress * 100)]),
+    ]);
+    if (key === this._lastResourceKey) return;
+    this._lastResourceKey = key;
     const { pool, targetState, dispatches } = state;
     const target = targetState.targetWp;
     const isSecured = targetState.safeguardPct >= 100;
@@ -411,38 +446,60 @@ export class SimulationBarUI {
           </button>
         </div>
 
-        ${dispatches && dispatches.length > 0 ? `
+        ${
+          dispatches && dispatches.length > 0
+            ? `
           <div class="res-active-dispatches-list">
-            ${dispatches.map((d) => `
+            ${dispatches
+              .map(
+                (d) => `
               <div class="res-dispatch-item">
                 <div class="res-item-left">
-                  <span>${d.type.name}</span>
+                  <span>${d.typeName || d.type.name}</span>
                   <span style="color: #64748b;">•</span>
-                  <span style="color: #94a3b8;">${d.depot.name.split(' ')[0]}</span>
+                  <span style="color: #94a3b8;">${d.depot?.name?.split(' ')[0] || 'Demo depot'}</span>
                 </div>
                 <div class="res-item-eta">En Route (${Math.round(d.progress * 100)}% • ${d.etaMin}m)</div>
               </div>
-            `).join('')}
+            `,
+              )
+              .join('')}
           </div>
-        ` : ''}
+        `
+            : ''
+        }
       </div>
     `;
 
     // Bind dispatch clicks
-    container.querySelector('#res-btn-dispatch-truck')?.addEventListener('click', () => {
-      this.resourceGame?.dispatchResource('firetruck');
-    });
-    container.querySelector('#res-btn-dispatch-boat')?.addEventListener('click', () => {
-      this.resourceGame?.dispatchResource('boat');
-    });
-    container.querySelector('#res-btn-dispatch-crew')?.addEventListener('click', () => {
-      this.resourceGame?.dispatchResource('crew');
-    });
+    container
+      .querySelector('#res-btn-dispatch-truck')
+      ?.addEventListener('click', () => {
+        this.resourceGame?.dispatchResource('firetruck');
+      });
+    container
+      .querySelector('#res-btn-dispatch-boat')
+      ?.addEventListener('click', () => {
+        this.resourceGame?.dispatchResource('boat');
+      });
+    container
+      .querySelector('#res-btn-dispatch-crew')
+      ?.addEventListener('click', () => {
+        this.resourceGame?.dispatchResource('crew');
+      });
+  }
+
+  destroy() {
+    this._unsubscribe?.();
+    this._unsubGame?.();
+    this.container?.remove();
+    this.container = null;
   }
 
   show() {
     if (this.container) {
       this.container.classList.remove('hidden');
+      this._updateUI(this.engine.getCurrentTelemetry());
     }
   }
 
@@ -462,4 +519,3 @@ export class SimulationBarUI {
     }
   }
 }
-
