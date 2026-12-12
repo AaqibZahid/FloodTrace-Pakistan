@@ -2148,3 +2148,6 @@ body.cd-active.cd-fullmap .cd-modebar .cd-mode:not(.cd-mode-full) {
 #first-run-launcher .first-run-suppress input {
   accent-color: #fafafa;
 }
+
+.cd-strip[hidden] { display: none !important; }
+body.cd-ops-collapsed { --cd-strip-h: 0px; --cd-strip-off: 104px; }

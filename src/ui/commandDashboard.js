@@ -233,6 +233,7 @@ export class CommandDashboard {
     this.gridUserOff = false;
     this.seeking = false;
     this.busy = false;
+    this.operationsOpen = false;
     this.lang = 'en';
     this.dirty = new Set();
     this.flushTimer = null;
@@ -250,6 +251,13 @@ export class CommandDashboard {
   buildActions() {
     const ui = this.ui;
     return {
+      operations: (el) => {
+        this.operationsOpen = !this.operationsOpen;
+        this.r.strip.hidden = !this.operationsOpen;
+        document.body.classList.toggle('cd-ops-collapsed', !this.operationsOpen);
+        el.setAttribute('aria-expanded', String(this.operationsOpen));
+        if (this.operationsOpen) this.refresh();
+      },
       scenario: (el) => this.selectScenario(el.dataset.key),
       mag: (el) => this.selectMagnitude(el.dataset.key),
       collapse: (el) => this.toggleCollapse(el),
@@ -390,6 +398,7 @@ export class CommandDashboard {
         <button type="button" data-act="lang" data-lang="ur" aria-pressed="false" lang="ur">اردو</button>
       </div>
       <div class="cd-header-actions">
+        <button type="button" class="cd-btn cd-btn-outline cd-btn-sm" data-act="operations" aria-expanded="false" aria-controls="cd-operations">Operations</button>
         <button type="button" class="cd-icon-btn cd-hamburger" data-act="hamburger" aria-label="Map layers menu" aria-pressed="false" title="Map layers">${icon('menu')}</button>
       </div>
       <div class="cd-more-menu" role="group" aria-label="More tools" hidden></div>`,
@@ -612,6 +621,9 @@ export class CommandDashboard {
       'Operations',
     );
     this.r.strip = strip;
+    strip.id = 'cd-operations';
+    strip.hidden = true;
+    document.body.classList.add('cd-ops-collapsed');
     const canvas = this.r['hz-canvas'];
     this.listen(canvas, 'click', (e) => this.pickHazardCell(e));
     if (typeof ResizeObserver === 'function') {
@@ -1497,6 +1509,6 @@ export class CommandDashboard {
     }
     this.roots.forEach((el) => el.remove());
     this.roots = [];
-    document.body.classList.remove('cd-active', 'cd-no-right', 'cd-low-bandwidth', 'cd-fullmap', 'map-grayscale');
+    document.body.classList.remove('cd-active', 'cd-no-right', 'cd-low-bandwidth', 'cd-fullmap', 'map-grayscale', 'cd-ops-collapsed');
   }
 }
