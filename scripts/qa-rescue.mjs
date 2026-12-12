@@ -37,6 +37,9 @@ try {
   await page.addStyleTag({
     content: readFileSync('src/ui/styles/rescue-dashboard.css', 'utf8'),
   });
+  await page.addStyleTag({
+    content: readFileSync('src/ui/styles/shadcn-theme.css', 'utf8'),
+  });
   await page.evaluate(async () => {
     const { RescueDashboardUI } = await import('/src/ui/rescueDashboard.js');
     const { ResourceDefenseGame } =
