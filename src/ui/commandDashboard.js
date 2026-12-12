@@ -1116,7 +1116,7 @@ export class CommandDashboard {
     const { r } = this;
     if (!r['sos-list']) return;
     const signals = this.signals();
-    const signature = signals.map((s) => `${s.id}:${s.status}`).join('|');
+    const signature = signals.map((s) => `${s.id}:${s.status}:${s.llmScore}`).join('|');
     if (signature === this.sosSignature) return;
     this.sosSignature = signature;
     const fresh = signals.filter((s) => s.status === 'PENDING DISPATCH').length;
@@ -1147,6 +1147,9 @@ export class CommandDashboard {
       r.fleet.innerHTML = '<li class="cd-empty">Fleet data unavailable</li>';
       return;
     }
+    const fleetSignature = JSON.stringify([game.pool, game.dispatches.length, this.engineActive()]);
+    if (fleetSignature === this.fleetSignature) return;
+    this.fleetSignature = fleetSignature;
     const status = (n, total) => {
       const ratio = n / total;
       return ratio > 0.5 ? 'Ready' : ratio > 0.2 ? 'Low' : 'Critical';
