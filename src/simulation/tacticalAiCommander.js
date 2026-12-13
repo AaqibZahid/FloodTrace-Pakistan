@@ -361,7 +361,7 @@ export class TacticalAiCommander {
         return `⚠️ **DISPATCH FAILED**: ${res.reason}`;
       }
       const st = this.resourceDefenseGame.getState();
-      return `🚒 **FIRETRUCK DISPATCHED TO DEFENSE ZONE**\n- Target: ${st.targetState.targetWp?.name || 'Active Front'}\n- Route: High-speed arterial corridor transit deployed.\n- Remaining National Firetruck Reserve: **${st.pool.firetrucks} units**.\n- Manpower allocated: **8 specialists**.`;
+      return `🚒 **SIMULATED FIRETRUCK DISPATCHED**\n- Exercise target: ${st.targetState.targetWp?.name || 'Active Front'}\n- Movement follows an illustrative route, not verified road access.\n- Remaining demo firetruck pool: **${st.pool.firetrucks} units**.\n- Simulated manpower allocated: **8 personnel**. No real responder is contacted.`;
     }
 
     if (/^(deploy|dispatch|send) boat$/.test(lower)) {
@@ -370,7 +370,7 @@ export class TacticalAiCommander {
         return `⚠️ **DISPATCH FAILED**: ${res.reason}`;
       }
       const st = this.resourceDefenseGame.getState();
-      return `🚤 **SWIFT-WATER RESCUE FLOTILLA DISPATCHED**\n- Target: ${st.targetState.targetWp?.name || 'Active Front'}\n- Route: Inundation bypass & marine trailer convoy en route.\n- Remaining Boat Reserve: **${st.pool.boats} units**.\n- Current Safeguard Defense: **${st.targetState.safeguardPct}%**.`;
+      return `🚤 **SIMULATED RESCUE BOAT DISPATCHED**\n- Exercise target: ${st.targetState.targetWp?.name || 'Active Front'}\n- Movement follows an illustrative route, not a verified waterway.\n- Remaining demo boat pool: **${st.pool.boats} units**.\n- Modeled safeguard score: **${st.targetState.safeguardPct}%**, not a measured safety guarantee. No real responder is contacted.`;
     }
 
     if (/^(deploy|dispatch|send) crew$/.test(lower)) {
@@ -379,7 +379,7 @@ export class TacticalAiCommander {
         return `⚠️ **DISPATCH FAILED**: ${res.reason}`;
       }
       const st = this.resourceDefenseGame.getState();
-      return `👷 **25-PERSON DISASTER MANPOWER CREW MOBILIZED**\n- Target: ${st.targetState.targetWp?.name || 'Active Front'}\n- Sandbagging, levee fortification, and medical triage staging initiated.\n- Remaining National Manpower Reserve: **${st.pool.manpower} personnel**.`;
+      return `👷 **SIMULATED 25-PERSON CREW DISPATCHED**\n- Exercise target: ${st.targetState.targetWp?.name || 'Active Front'}\n- Demo resource allocation recorded; no actual field work is initiated.\n- Remaining demo manpower pool: **${st.pool.manpower} personnel**. No real responder is contacted.`;
     }
 
     return null;
