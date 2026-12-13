@@ -257,9 +257,14 @@ async function main() {
       2,
       `lifted left (${moved})`,
     );
+    const toolbarBottomAtLift = await page.evaluate(
+      () =>
+        document.getElementById('cd-header')?.getBoundingClientRect().bottom ||
+        0,
+    );
     near(
       lifted.top,
-      Math.max(6, pressed.top - 100),
+      Math.max(6, toolbarBottomAtLift + 6, pressed.top - 100),
       2,
       `lifted top (${moved})`,
     );
