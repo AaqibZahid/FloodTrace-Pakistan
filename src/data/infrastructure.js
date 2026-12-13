@@ -49,7 +49,7 @@ export function createInfrastructureLayers(services) {
       name: 'Flood Gauges & Relief Bases',
       color: '#00e5ff',
       icon: '🌊',
-      source: 'NDMA / PMD',
+      source: 'Illustrative flood context',
       osmDerived: false,
       labels: true,
       labelMax: 200,
