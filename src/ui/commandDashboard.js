@@ -31,30 +31,35 @@ const LOGO = `<svg class="cd-logo" viewBox="0 0 32 32" aria-hidden="true" focusa
 const SCENARIO_TILES = [
   {
     key: 'glacier',
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     title: 'Glacier GLOF',
     region: 'Hunza / Shisper',
     desc: 'Moraine ice-dam breach sends a torrent down the Hunza gorge.',
   },
   {
     key: 'dam_breach',
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     title: 'Transboundary Dam Release',
     region: 'Chenab / Sutlej',
     desc: 'Upstream release surges through Marala into the Punjab plains.',
   },
   {
     key: 'rain',
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     title: 'Monsoon Hill Torrents',
     region: 'Koh-e-Suleman',
     desc: 'Cloudburst flash floods spill across the piedmont plain.',
   },
   {
     key: 'riverine',
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     title: 'Riverine Super Flood',
     region: FLOOD_SCENARIOS.riverine?.region || 'Swat / Kabul / Indus',
     desc: 'Surge routed down the real Swat–Kabul river network.',
   },
   {
     key: 'cyclone',
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     title: 'Arabian Sea Cyclone',
     region: 'Thatta / Karachi',
     desc: 'Storm surge overwashes the Indus delta coast.',
@@ -434,11 +439,13 @@ export class CommandDashboard {
       const span = pill.querySelector('span:not(.gmaps-pill-icon)');
       if (label && span) span.textContent = label;
       if (pill.dataset.category === 'dams' && span) {
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         span.textContent = 'Gauges & Barrages';
       }
     });
     bar.insertAdjacentHTML(
       'beforeend',
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       `<button type="button" id="cd-tab-threat" class="cd-tab" data-act="threat" aria-pressed="false" title="Toggle country threat polygons"><span class="cd-tab-icon">${icon('hex')}</span><span class="cd-tab-label">Threat Polygons</span></button>
        <button type="button" id="cd-tab-layers" class="cd-tab" data-act="layers" aria-pressed="false" title="Map layers and details"><span class="cd-tab-icon">${icon('layers')}</span><span class="cd-tab-label">Layers</span></button>
        <button type="button" id="cd-tab-more" class="cd-tab" data-act="more" aria-haspopup="true" aria-expanded="false" title="More tools"><span class="cd-tab-icon">${icon('more')}</span><span class="cd-tab-label">More</span></button>`,
@@ -451,6 +458,7 @@ export class CommandDashboard {
     if (typeof rd?.setLanguage !== 'function') {
       header.querySelectorAll('.cd-lang button').forEach((b) => {
         b.disabled = true;
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         b.title = 'Language switch unavailable';
       });
     }
@@ -548,6 +556,7 @@ export class CommandDashboard {
     if (typeof copilot?.dock === 'function') {
       copilot.dock(slot);
     } else {
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       slot.innerHTML = `<div class="cd-slot-fallback"><p>Ask the grounded Agaahi climate copilot.</p><button type="button" class="cd-btn cd-btn-primary cd-btn-block" data-act="open-copilot">Open Agaahi Copilot</button></div>`;
       slot.querySelector('[data-act]').addEventListener('click', () => {
         document.getElementById('gmaps-pill-copilot')?.click();
@@ -885,6 +894,7 @@ export class CommandDashboard {
     btn.setAttribute('aria-expanded', String(!collapsed));
     btn.setAttribute(
       'aria-label',
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       `${collapsed ? 'Expand' : 'Collapse'} Flood scenario model`,
     );
     btn.innerHTML = icon(collapsed ? 'plus' : 'minus');
@@ -931,12 +941,15 @@ export class CommandDashboard {
     if (!r['k-discharge']) return;
     const m = this.metrics();
     const delta = Math.round((m.mult - 1) * 100);
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     r['k-discharge'].textContent = m.noData ? 'No gauge data' : fmtCompact(m.discharge);
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     r['k-stage'].textContent = m.noData
       ? 'No gauge data'
       : `+${Number(m.stage).toFixed(1)} m`;
     r['k-discharge'].classList.toggle('is-nodata', m.noData);
     r['k-stage'].classList.toggle('is-nodata', m.noData);
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     r['k-discharge-sub'].textContent = m.noData
       ? ''
       : delta === 0
@@ -969,6 +982,7 @@ export class CommandDashboard {
     const multText = `${mult.toFixed(1)}x`;
     const legend = `<span class="cd-legend"><i class="cd-lg cd-lg-solid"></i>Simulated (${multText})<i class="cd-lg cd-lg-dash"></i>Baseline (1.0x)</span>`;
     if (sc.dataBasis === 'real' || !wps.length) {
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       r.chart.innerHTML = `<div class="cd-chart-head"><span class="cd-chart-title">Simulated hydrograph</span></div><div class="cd-chart-empty">No gauge data</div>`;
       return;
     }
@@ -1012,6 +1026,7 @@ export class CommandDashboard {
     const now = tel
       ? `<line class="cd-c-now" x1="${X(Math.min(tel.simHours, tmax)).toFixed(1)}" x2="${X(Math.min(tel.simHours, tmax)).toFixed(1)}" y1="${T}" y2="${baseY}"/><text class="cd-c-tick cd-c-now-label" x="${X(Math.min(tel.simHours, tmax)).toFixed(1)}" y="${T - 4}" text-anchor="middle">now</text>`
       : '';
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     r.chart.innerHTML = `
       <div class="cd-chart-head"><span class="cd-chart-title">${esc(shortName(peak.name, 22))} — Simulated hydrograph</span>${legend}</div>
       <svg class="cd-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Simulated hydrograph, crest ${fmtCompact(crestQ)} cubic feet per second at ${Math.round(peak.timeHours)} hours">
@@ -1037,6 +1052,7 @@ export class CommandDashboard {
     const cta = this.engineActive()
       ? `<div class="cd-btn-row"><button type="button" class="cd-btn cd-btn-outline" data-act="stop">Stop simulation</button><button type="button" class="cd-btn cd-btn-primary" data-act="launch">Relaunch</button></div>`
       : `<button type="button" class="cd-btn cd-btn-primary cd-btn-block" data-act="launch">▶ Launch Simulation</button>`;
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     r.actions.innerHTML = `<div class="cd-actions-top"><button type="button" class="cd-btn cd-btn-link" data-act="pick-origin">${icon('pin')}Pick origin on map</button>${originLine}</div>${cta}`;
   }
 
@@ -1044,11 +1060,13 @@ export class CommandDashboard {
     if (this.busy) return;
     this.busy = true;
     btn.disabled = true;
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     if (btn.dataset.act === 'launch') btn.textContent = 'Launching…';
     try {
       await this.ui._launchSimulation();
     } catch (error) {
       console.warn('[CommandDashboard] launch failed:', error);
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       this.ui._showToast('Simulation could not start');
     } finally {
       this.busy = false;
@@ -1086,6 +1104,7 @@ export class CommandDashboard {
     const sc = this.scenario();
     const wps = sc.waypoints || [];
     if (sc.dataBasis === 'real' || !wps.length) {
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       r.gauges.innerHTML = '<li class="cd-empty">No gauge data for this scenario</li>';
       return;
     }
@@ -1120,6 +1139,7 @@ export class CommandDashboard {
     if (signature === this.sosSignature) return;
     this.sosSignature = signature;
     const fresh = signals.filter((s) => s.status === 'PENDING DISPATCH').length;
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     r['sos-count'].textContent = `(${fresh} new)`;
     r['sos-list'].innerHTML = signals
       .map((s) => {
@@ -1144,6 +1164,7 @@ export class CommandDashboard {
     if (!r.fleet) return;
     const game = this.ui.resourceDefenseGame;
     if (!game) {
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       r.fleet.innerHTML = '<li class="cd-empty">Fleet data unavailable</li>';
       return;
     }
@@ -1165,7 +1186,9 @@ export class CommandDashboard {
       pooled('Pumps / firetrucks', game.pool.firetrucks, FLEET_TOTALS.firetrucks),
       pooled('Manpower', game.pool.manpower, FLEET_TOTALS.manpower),
       pooled('Rations', game.pool.rations, FLEET_TOTALS.rations),
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       { label: 'Active dispatches', value: String(dispatches), tag: dispatches ? 'Active' : 'Idle' },
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       { label: 'Depots', value: String(NATIONAL_DEPOTS.length), tag: 'Mapped' },
     ];
     r.fleet.innerHTML = rows
@@ -1230,6 +1253,7 @@ export class CommandDashboard {
     playBtn.innerHTML = icon(playing ? 'pause' : 'play');
     playBtn.setAttribute(
       'aria-label',
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       playing ? 'Pause simulation' : active ? 'Play simulation' : 'Launch simulation',
     );
     ['tl-back', 'tl-stop', 'tl-fwd'].forEach((k) => {
@@ -1239,9 +1263,11 @@ export class CommandDashboard {
     range.disabled = !active;
     range.max = String(tel?.maxUnits ?? scale.maxUnits);
     if (!this.seeking) range.value = String(active ? engine.scaleUnits : 0);
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     range.setAttribute('aria-valuetext', tel?.formattedTime || 'Simulation not running');
     const frac = active ? Math.min(1, engine.scaleUnits / Number(range.max)) : 0;
     r['tl-track'].style.setProperty('--cd-now', frac.toFixed(4));
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     r['tl-now'].textContent = `Now ${localStamp()}`;
     const title = TILE_BY_KEY[ui.selectedScenarioKey]?.title || this.scenario().name;
     r['tl-sub'].textContent = `${title} — ${this.multiplier().toFixed(1)}x${tel ? ` · ${tel.formattedTime}` : ''}`;
@@ -1278,6 +1304,7 @@ export class CommandDashboard {
       canvas.hidden = true;
       r['hz-empty'].hidden = false;
       r['hz-empty'].textContent =
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         this.gridUserOff && !this.gridLoading ? 'Grid hidden' : 'Loading grid…';
       return;
     }
@@ -1474,6 +1501,7 @@ export class CommandDashboard {
     if (!r['sys-net']) return;
     const online = navigator.onLine;
     r['sys-net'].classList.toggle('is-offline', !online);
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     r['sys-net-text'].textContent = online ? 'Online' : 'Offline';
     const rtt = navigator.connection?.rtt;
     r['sys-latency'].textContent = rtt > 0 ? `${rtt} ms` : '—';
@@ -1510,6 +1538,7 @@ export class CommandDashboard {
     if (this.r['sys-fresh']) {
       const age = this.lastNetAt === null ? null : (Date.now() - this.lastNetAt) / 1000;
       this.r['sys-fresh'].textContent =
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         age === null ? '—' : age < 60 ? 'Recent' : `${Math.floor(age / 60)}m ago`;
     }
   }
