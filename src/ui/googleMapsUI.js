@@ -1,3 +1,4 @@
+import { addWorldTextEntity } from '../overlays/entityWorldText.js';
 /**
  * @module ui/googleMapsUI
  * @description Google Maps Light Theme UI overlay for Agaahi:
@@ -2620,7 +2621,7 @@ export class GoogleMapsUI {
     });
 
     // Drop emergency rescue pin beacon
-    const sosBeacon = this.viewer.entities.add({
+    const sosBeacon = addWorldTextEntity(this.viewer, {
       position: Cesium.Cartesian3.fromDegrees(lon, lat, 100),
       point: {
         pixelSize: 18,
@@ -2629,16 +2630,7 @@ export class GoogleMapsUI {
         outlineWidth: 3,
         heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
       },
-      label: {
-        text: `SOS: ${sos.sender}\n${sos.district}\n[${sos.rank}]`,
-        font: 'bold 13px Inter, sans-serif',
-        fillColor: Cesium.Color.WHITE,
-        backgroundColor: Cesium.Color.fromCssColorString('#0f172a'),
-        showBackground: true,
-        backgroundPadding: new Cesium.Cartesian2(8, 5),
-        pixelOffset: new Cesium.Cartesian2(0, -45),
-        heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
-      },
+      worldText: { text: `SOS: ${sos.sender}\n${sos.district}\n[${sos.rank}]` },
     });
 
     const pinTimer = setTimeout(() => {
@@ -2698,7 +2690,7 @@ export class GoogleMapsUI {
     // Render Cesium markers for each eligible origination gateway
     this._originPickerEntities = [];
     for (const pt of ELIGIBLE_ORIGINATION_POINTS) {
-      const ent = this.viewer.entities.add({
+      const ent = addWorldTextEntity(this.viewer, {
         position: Cesium.Cartesian3.fromDegrees(pt.lon, pt.lat, pt.alt || 500),
         point: {
           pixelSize: 16,
@@ -2708,22 +2700,7 @@ export class GoogleMapsUI {
           heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
         },
-        label: {
-          text: `📍 ${pt.name}`,
-          font: 'bold 12px "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif',
-          fillColor: Cesium.Color.WHITE,
-          backgroundColor:
-            Cesium.Color.fromCssColorString('#071829').withAlpha(0.88),
-          showBackground: true,
-          backgroundPadding: new Cesium.Cartesian2(8, 4),
-          pixelOffset: new Cesium.Cartesian2(0, -32),
-          heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(
-            0,
-            4500000,
-          ),
-        },
+        worldText: { text: `📍 ${pt.name}` },
       });
       ent._originData = pt;
       this._originPickerEntities.push(ent);
