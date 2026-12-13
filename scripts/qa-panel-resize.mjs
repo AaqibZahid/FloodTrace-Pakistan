@@ -116,6 +116,10 @@ async function main() {
         document.querySelector('.first-run-explore')?.click();
       });
       await page.keyboard.press('Escape');
+      if (await page.$('.cd-header [data-act="tools"]')) {
+        await page.click('#cd-tab-more');
+        await page.click('.cd-more-menu [data-act="tools"]');
+      }
       await page.evaluate(() => {
         document.getElementById('first-run-launcher')?.remove();
         for (const node of document.querySelectorAll('[class*=first-run]'))
