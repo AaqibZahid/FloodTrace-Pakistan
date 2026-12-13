@@ -90,13 +90,11 @@ const SOS_CATEGORY = {
   'p4-supply': 'Supply',
 };
 const PRIMARY_PILLS = [
+  '#gmaps-pill-rescue',
   '#gmaps-pill-risk',
   '#gmaps-pill-copilot',
   '#gmaps-pill-weather',
   '.gmaps-pill[data-category="dams"]',
-  '#gmaps-pill-planes',
-  '#gmaps-pill-cctv',
-  '#gmaps-pill-rescue',
 ];
 const PILL_LABELS = {
   'gmaps-pill-weather': 'Weather',
