@@ -16,7 +16,7 @@ Run `npm install` and `npm run dev`, then open `http://localhost:4173`.
 
 Use fictional information in reports. Reports, priorities and assignments are kept in the current tab; reloading resets the exercise. No practice action contacts NDMA, Rescue 1122 or another responder. Unknown locations can be triaged, but require verified coordinates before simulated dispatch. The separate legacy registry service remains in the codebase; the practice report form does not use it.
 
-The welcome and rescue screens extend the current map dashboard’s white cards, deep green, coral, Space Grotesk/Inter typography and pill controls. Operations starts collapsed. Population and resource entities are created only when enabled. Navigation buttons adjust around the inspected map point and respect camera input and distance limits. Basemap state comes from the map controller, including provider availability and fallback.
+The welcome and rescue screens extend the current map dashboard’s dark neutral surfaces, restrained borders, typography and controls. Operations starts collapsed. Population and resource entities are created only when enabled. Navigation buttons adjust around the inspected map point and respect camera input and distance limits. Basemap state comes from the map controller, including provider availability and fallback.
 
 ## Scope and validation
 
