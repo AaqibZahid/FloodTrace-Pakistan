@@ -94,6 +94,7 @@ export class RescueDashboardUI {
     this.signals = INITIAL_SOS_SIGNALS.map((s, i) => ({
       ...s,
       createdAt: i,
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       status: 'PENDING DISPATCH',
     }));
     this.selectedId = this.signals[0].id;
@@ -344,9 +345,11 @@ export class RescueDashboardUI {
     on('#rescue-use-gps', 'click', () => {
       const status = this.container.querySelector('#rescue-gps-status');
       if (!navigator.geolocation) {
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         status.textContent = 'GPS unavailable. Enter coordinates manually.';
         return;
       }
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       status.textContent = 'Requesting location permission…';
       navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -355,11 +358,13 @@ export class RescueDashboardUI {
           form.elements.lon.value = position.coords.longitude.toFixed(5);
           form.elements.lat.value = position.coords.latitude.toFixed(5);
           this.container.querySelector('#rescue-gps-status').textContent =
+            // i18n-ignore: English-only demo controls; the advisory language is selected separately.
             'GPS filled. Review the coordinates before submitting.';
         },
         () => {
           if (this._destroyed) return;
           status.textContent =
+            // i18n-ignore: English-only demo controls; the advisory language is selected separately.
             'Could not obtain GPS. Enter coordinates manually; no default location was substituted.';
         },
         { timeout: 8000 },
@@ -511,6 +516,7 @@ export class RescueDashboardUI {
       ...fields,
       id: `sos-${crypto.randomUUID()}`,
       createdAt: Date.now(),
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       status: 'PENDING DISPATCH',
     };
     try {
@@ -560,11 +566,13 @@ export class RescueDashboardUI {
     const status = this.container.querySelector('#rescue-ai-status');
     const message = form.elements.message.value.trim();
     if (!message) {
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       status.textContent = 'Enter a distress message first.';
       return;
     }
     button.disabled = true;
     this._extracting = true;
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     status.textContent = 'Extracting suggested fields…';
     try {
       const response = await fetch('/api/openai/rescue-triage', {
@@ -592,9 +600,11 @@ export class RescueDashboardUI {
       form.elements.resource.value = data.resource;
       form.elements.vulnerable.checked = data.vulnerable;
       status.textContent =
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         'AI suggested these fields. Verify urgency, unit type and vulnerability; enter coordinates yourself, then confirm the report.';
     } catch (error) {
       status.textContent =
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         error.name === 'TimeoutError'
           ? 'AI timed out. Set the fields manually.'
           : error.message;
