@@ -7,10 +7,10 @@ The current dark command dashboard, Agaahi risk grids, copilot and data pipeline
 
 ## Try the demonstration
 
-Run `npm install` and `npm run dev`, then open `http://localhost:4173`.
+Use Node 24.14 or newer; the allocation gates require Node 24. Run `npm install` and `npm run dev -- --host 127.0.0.1 --port 4173`, then open `http://127.0.0.1:4173`.
 
 - `/` opens the welcome screen without initializing the globe.
-- `/map` opens the existing map dashboard. Choose **Simulate Flood**, launch a scenario and use playback or the timeline.
+- `/map` opens the existing map dashboard. Choose **Scenario**, launch a scenario and use playback or the timeline.
 - `/rescue` opens an independent practice exercise. From the map it shares the active scenario and resource pool; returning preserves the map URL and running simulation.
 - Existing root URLs with query parameters or a shared hash continue to open the map. Embedded views remain map entries.
 
