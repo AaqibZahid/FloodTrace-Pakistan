@@ -1,3 +1,4 @@
+import { addWorldTextEntity, setWorldText } from '../overlays/entityWorldText.js';
 /**
  * @module simulation/resourceDefenseGame
  * @description Interactive Resource Defense & Emergency Logistics Simulation Game.
@@ -334,7 +335,7 @@ export class ResourceDefenseGame {
       this._entities.push(lineEntity);
 
       // 2. Animated Moving Car / Vehicle Marker
-      const carEntity = this.viewer.entities.add({
+      const carEntity = addWorldTextEntity(this.viewer, {
         name: `${resType.name} Unit #${this._dispatchCounter}`,
         position: Cesium.Cartesian3.fromDegrees(depot.lon, depot.lat, 250),
         point: {
@@ -344,22 +345,7 @@ export class ResourceDefenseGame {
           outlineWidth: 2.5,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
         },
-        label: {
-          text: `${resType.shortName} #${this._dispatchCounter}\nETA: ${simDurationMin}m`,
-          font: 'bold 11px "Space Grotesk", sans-serif',
-          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-          fillColor: Cesium.Color.WHITE,
-          outlineColor: Cesium.Color.fromCssColorString('#17171c'),
-          outlineWidth: 3,
-          showBackground: true,
-          backgroundColor:
-            Cesium.Color.fromCssColorString('#17171c').withAlpha(0.85),
-          backgroundPadding: new Cesium.Cartesian2(6, 4),
-          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-          pixelOffset: new Cesium.Cartesian2(0, -12),
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          scaleByDistance: new Cesium.NearFarScalar(1.0e3, 1.0, 5.0e6, 0.4),
-        },
+        worldText: { text: `${resType.shortName} #${this._dispatchCounter}\nETA: ${simDurationMin}m` },
       });
       dispatchObj.carEntity = carEntity;
       this._entities.push(carEntity);
@@ -417,9 +403,7 @@ export class ResourceDefenseGame {
           Cesium.Cartesian3.fromDegrees(curLon, curLat, 250),
         );
         const remMin = Math.max(1, Math.round((1 - t) * d.simDurationMin));
-        if (d.carEntity.label) {
-          d.carEntity.label.text = `${d.type.shortName} #${d.id.split('_')[1]}\nETA: ${remMin}m`;
-        }
+        setWorldText(d.carEntity, `${d.type.shortName} #${d.id.split('_')[1]}\nETA: ${remMin}m`);
       }
 
       if (t >= 1.0) {
