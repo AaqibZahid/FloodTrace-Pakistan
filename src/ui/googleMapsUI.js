@@ -1810,7 +1810,7 @@ export class GoogleMapsUI {
       <div class="sim-forecast-header">
         <div class="sim-forecast-title-row">
           <span class="sim-forecast-dot"></span>
-          <span class="sim-forecast-title">Disaster Forecast Engine</span>
+          <span class="sim-forecast-title">Flood scenario model</span>
         </div>
         <div class="sim-forecast-scales">
           <button class="sim-forecast-scale-btn ${this.selectedTimeScale === 'minute' ? 'active' : ''}" data-scale="minute" type="button">MINUTE</button>

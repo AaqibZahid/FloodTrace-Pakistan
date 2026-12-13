@@ -515,10 +515,10 @@ export class CommandDashboard {
         <header class="cd-card-head">
           <span class="cd-card-icon">${icon('bolt')}</span>
           <div class="cd-card-titles">
-            <h2 id="cd-fc-title">Disaster Forecast Engine</h2>
-            <p>Select a scenario and run predictive simulation</p>
+            <h2 id="cd-fc-title">Flood scenario model</h2>
+            <p>Explore modeled floods; not a validated forecast</p>
           </div>
-          <button type="button" class="cd-icon-btn" data-act="collapse" aria-expanded="true" aria-label="Collapse Disaster Forecast Engine">${icon('minus')}</button>
+          <button type="button" class="cd-icon-btn" data-act="collapse" aria-expanded="true" aria-label="Collapse Flood scenario model">${icon('minus')}</button>
         </header>
         <div class="cd-card-body">
           <div class="cd-tiles" role="group" aria-label="Scenario">${tiles}</div>
@@ -883,7 +883,7 @@ export class CommandDashboard {
     btn.setAttribute('aria-expanded', String(!collapsed));
     btn.setAttribute(
       'aria-label',
-      `${collapsed ? 'Expand' : 'Collapse'} Disaster Forecast Engine`,
+      `${collapsed ? 'Expand' : 'Collapse'} Flood scenario model`,
     );
     btn.innerHTML = icon(collapsed ? 'plus' : 'minus');
   }
