@@ -263,6 +263,9 @@ export class CommandDashboard {
     return {
       tools: (el) => {
         const open = document.body.classList.toggle('cd-tools-open');
+        this.ui.styleManager?._scheduleRightPanelLayout?.({
+          reconsiderAutoCollapse: true,
+        });
         el.setAttribute('aria-expanded', String(open));
         this.r['tab-more']?.focus();
       },
@@ -427,6 +430,7 @@ export class CommandDashboard {
     const actions = header.querySelector('.cd-header-actions');
     const menu = header.querySelector('.cd-more-menu');
     this.r.header = header;
+    header.id = 'cd-header';
     this.r['more-menu'] = menu;
     menu.insertAdjacentHTML(
       'beforeend',
