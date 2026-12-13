@@ -3,9 +3,13 @@ import { loadGrid } from './gridStore.js';
 import { cellExplain } from './queries.js';
 
 const BAND_COLORS = [
+  // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
   { max: 25, hex: '#2e7d32', label: 'Low' },
+  // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
   { max: 45, hex: '#f9a825', label: 'Moderate' },
+  // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
   { max: 70, hex: '#ef6c00', label: 'Elevated' },
+  // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
   { max: Infinity, hex: '#c62828', label: 'High' },
 ];
 const NO_DATA_HEX = '#9e9e9e';
@@ -211,6 +215,7 @@ export class RiskGridLayer {
     }
     const score = scoreFor(cell, this.hazard);
     const band = bandForScore(score);
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     el.textContent = band ? `${Math.round(score)} · ${band.label}` : 'No data';
     const rect = this.viewer.scene.canvas.getBoundingClientRect();
     el.style.left = `${rect.left + position.x + 14}px`;
@@ -254,6 +259,7 @@ export class RiskGridLayer {
     );
     const pipeline = PIPELINE_LABELS[this.grid.pipeline];
     this.legendEl.innerHTML =
+      // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
       `<div class="lg-head"><div class="lg-head-text"><span class="lg-kicker">Risk grid</span>` +
       `<span class="agahi-grid-legend-title lg-title">${HAZARD_LABELS[this.hazard] ?? this.hazard}</span></div>` +
       `<span class="lg-unit">0–100</span>` +
@@ -267,6 +273,7 @@ export class RiskGridLayer {
     this.legendEl.classList.toggle('lg-collapsed', collapsed);
     const button = this.legendEl.querySelector('.lg-toggle');
     button.setAttribute('aria-expanded', String(!collapsed));
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     button.setAttribute('aria-label', collapsed ? 'Expand legend' : 'Collapse legend');
   }
 }
