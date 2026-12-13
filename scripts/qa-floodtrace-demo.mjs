@@ -91,7 +91,7 @@ try {
         contentType: 'image/png',
         headers: { 'access-control-allow-origin': '*' },
         body: Buffer.from(
-          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jg1sAAAAASUVORK5CYII=',
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWMIyikHAAJJATbAR49fAAAAAElFTkSuQmCC',
           'base64',
         ),
       });
