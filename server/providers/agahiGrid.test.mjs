@@ -11,5 +11,6 @@ test('Agaahi disk reads are restricted to the bundled data directory', async () 
     '/data/agahi/../../../package.json',
     '/data/agahi/%2e%2e/%2e%2e/package.json',
     '/data/agahi/missing.json',
-  ]) assert.equal((await readAgahiData(path)).status, 404, path);
+  ])
+    assert.equal((await readAgahiData(path)).status, 404, path);
 });
