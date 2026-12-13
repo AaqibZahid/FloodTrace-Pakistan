@@ -123,6 +123,7 @@ export class RiskDashboardPanel {
     this.container = document.createElement('div');
     this.container.id = 'agahi-dashboard-panel';
     this.container.className = 'agahi-dash hidden';
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     this.container.innerHTML = `
       <div class="agahi-dash-header">
         <span class="agahi-dash-icon">${ICON_RISK}</span>
