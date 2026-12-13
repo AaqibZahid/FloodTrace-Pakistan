@@ -605,7 +605,7 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
           <textarea 
             id="tactical-ai-input" 
             class="tactical-ai-input" 
-            placeholder="Ask the practice guide or type 'Deploy Firetruck'..." 
+            placeholder="Ask the practice guide or type 'Deploy Firetruck'..."
             rows="1"
           ></textarea>
           <button id="tactical-ai-send-btn" class="tactical-ai-send-btn" title="Send practice question">
