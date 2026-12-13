@@ -119,6 +119,7 @@ export class ResourceDefenseGame {
       arrivedFiretrucks: 0,
       arrivedBoats: 0,
       arrivedManpower: 0,
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       status: 'DEFICIT (VULNERABLE)',
     };
 
@@ -220,6 +221,7 @@ export class ResourceDefenseGame {
       this.targetState.arrivedManpower = 0;
       this.targetState.currentDefense = 0;
       this.targetState.safeguardPct = 0;
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       this.targetState.status = 'DEFICIT (HIGH RISK)';
     } else if (nextWp) {
       this.targetState.etaHours = Math.max(0.1, nextWp.timeHours - simHours);
@@ -344,6 +346,7 @@ export class ResourceDefenseGame {
           outlineWidth: 2.5,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
         },
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         label: {
           text: `${resType.shortName} #${this._dispatchCounter}\nETA: ${simDurationMin}m`,
           font: 'bold 11px "Space Grotesk", sans-serif',
@@ -372,6 +375,7 @@ export class ResourceDefenseGame {
         incidentId,
         dispatchId,
         type: resourceTypeId,
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         status: 'EN ROUTE',
         depotName: depot.name,
         etaMin: simDurationMin,
@@ -453,6 +457,7 @@ export class ResourceDefenseGame {
 
     if (dispatchObj.incidentId) {
       const assignment = this.incidentAssignments.get(dispatchObj.incidentId);
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       if (assignment) assignment.status = 'ON SCENE';
       this._notify();
       return;
@@ -476,10 +481,13 @@ export class ResourceDefenseGame {
     );
 
     if (this.targetState.safeguardPct >= 100) {
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       this.targetState.status = 'SECURED (LEVEES DEFENDED)';
     } else if (this.targetState.safeguardPct >= 60) {
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       this.targetState.status = 'PARTIAL DEFENSE (60%+)';
     } else {
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       this.targetState.status = 'DEFICIT (CRITICAL)';
     }
 
@@ -561,6 +569,7 @@ export class ResourceDefenseGame {
     if (type.id === 'boat') this.pool.boats += 1;
     if (type.id === 'firetruck') this.pool.firetrucks += 1;
     this.pool.manpower += type.manpowerCost;
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     assignment.status = 'COMPLETED';
     this._notify();
     return { success: true };
