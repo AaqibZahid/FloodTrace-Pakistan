@@ -16,7 +16,7 @@
     "groundElevationM": 472,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "NDMA / WAPDA Water Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -36,7 +36,7 @@
     "groundElevationM": 475,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "NDMA / WAPDA Water Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -56,7 +56,7 @@
     "groundElevationM": 420,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "NDMA / WAPDA Water Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -76,7 +76,7 @@
     "groundElevationM": 288,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "KP PDMA Disaster Flood Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -96,7 +96,7 @@
     "groundElevationM": 286,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "KP PDMA Disaster Flood Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -116,7 +116,7 @@
     "groundElevationM": 298,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "KP PDMA Disaster Flood Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -136,7 +136,7 @@
     "groundElevationM": 275,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "NHA Motorway Transport Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -156,7 +156,7 @@
     "groundElevationM": 195,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "Punjab Irrigation Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -176,7 +176,7 @@
     "groundElevationM": 137,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "Punjab Irrigation Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -196,7 +196,7 @@
     "groundElevationM": 75,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "Sindh Irrigation Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -216,7 +216,7 @@
     "groundElevationM": 58,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "Sindh Irrigation Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -236,7 +236,7 @@
     "groundElevationM": 60,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "NHA Motorway Transport Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -256,7 +256,7 @@
     "groundElevationM": 21,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "Sindh Irrigation Telemetry",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   },
   {
@@ -276,7 +276,7 @@
     "groundElevationM": 505,
     "feedType": "synthetic",
     "sourceKind": "pakistan-barrage-cctv",
-    "license": "WASA Flash Flood Warning System",
+    "license": "Illustrative fixture data",
     "poseSource": "curated"
   }
 ]
