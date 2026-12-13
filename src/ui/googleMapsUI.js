@@ -2754,13 +2754,6 @@ export class GoogleMapsUI {
       ent.point.color = Cesium.Color.fromCssColorString('#1863dc');
       ent.point.outlineWidth = 3;
       ent.point.outlineColor = Cesium.Color.WHITE;
-      if (ent.label) {
-        ent.label.fillColor = Cesium.Color.WHITE;
-        ent.label.font =
-          'bold 12px "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif';
-        ent.label.backgroundColor =
-          Cesium.Color.fromCssColorString('#071829').withAlpha(0.88);
-      }
     };
 
     const highlightEntityStyle = (ent) => {
@@ -2769,13 +2762,6 @@ export class GoogleMapsUI {
       ent.point.color = Cesium.Color.fromCssColorString('#ff7759');
       ent.point.outlineWidth = 5;
       ent.point.outlineColor = Cesium.Color.WHITE;
-      if (ent.label) {
-        ent.label.fillColor = Cesium.Color.fromCssColorString('#ffad9b');
-        ent.label.font =
-          'bold 15px "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif';
-        ent.label.backgroundColor =
-          Cesium.Color.fromCssColorString('#17171c').withAlpha(0.96);
-      }
     };
 
     // Screen Space Handler for Hover and Click
