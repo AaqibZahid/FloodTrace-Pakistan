@@ -1,3 +1,4 @@
+import { addWorldTextEntity } from '../overlays/entityWorldText.js';
 import * as Cesium from 'cesium';
 import { escapeHtml } from './countryThreatPolygons.js';
 import {
@@ -405,7 +406,7 @@ export class CorridorResponsePanel {
     if (!this.viewer?.entities) return;
     for (const s of staging) {
       this._entities.push(
-        this.viewer.entities.add({
+        addWorldTextEntity(this.viewer, {
           name: `Staging suggestion - ${s.site.name}`,
           position: Cesium.Cartesian3.fromDegrees(s.site.lon, s.site.lat),
           point: {
@@ -416,21 +417,7 @@ export class CorridorResponsePanel {
             heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
             disableDepthTestDistance: Number.POSITIVE_INFINITY,
           },
-          label: {
-            text: `STAGING · ${s.site.name}\n${s.assets.length} assets · ${s.covers.length} communities`,
-            font: '600 12px "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-            style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-            fillColor: Cesium.Color.WHITE,
-            outlineColor: Cesium.Color.fromCssColorString('#1e2124'),
-            outlineWidth: 3,
-            showBackground: true,
-            backgroundColor:
-              Cesium.Color.fromCssColorString('#5f4b00').withAlpha(0.85),
-            verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-            pixelOffset: new Cesium.Cartesian2(0, -16),
-            heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
-            disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          },
+          worldText: { text: `STAGING · ${s.site.name}\n${s.assets.length} assets · ${s.covers.length} communities` },
         }),
       );
     }
