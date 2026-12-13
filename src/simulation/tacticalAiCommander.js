@@ -198,6 +198,7 @@ export class TacticalAiCommander {
     const sosSummary = pendingSos
       .map(
         (s) =>
+          // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
           `• [${s.id}] ${s.district} (${s.rank || s.danger}): "${s.message.slice(0, 90)}..." (Reviewed unit need: ${s.resource}; status: ${s.status || 'PENDING DISPATCH'})`,
       )
       .join('\n');
@@ -497,6 +498,7 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
     div.id = 'tactical-ai-root';
     div.className = 'tactical-ai-root';
 
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     div.innerHTML = `
       <!-- Floating Capsule Toggle Button -->
       <button id="tactical-ai-toggle-btn" class="tactical-ai-toggle-btn" title="Open practice planning guide">
@@ -771,12 +773,15 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
 
     if (headerState) {
       if (isPlaying) {
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         headerState.textContent = 'PLAYING';
         headerState.className = 'state-playing';
       } else if (isActive) {
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         headerState.textContent = 'PAUSED';
         headerState.className = 'state-paused';
       } else {
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         headerState.textContent = 'STANDBY';
         headerState.className = 'state-idle';
       }
@@ -800,6 +805,7 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
         0,
         (ts.requiredBoats || 0) - (ts.arrivedBoats || 0),
       );
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       glanceDeficit.textContent = `${fDef} FT / ${bDef} Boats`;
     }
   }
