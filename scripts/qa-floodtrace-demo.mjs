@@ -25,6 +25,13 @@ const check = (name, value) => {
 };
 try {
   const page = await browser.newPage();
+  const headerBrandClearOfSearch = () =>
+    page.evaluate(() => {
+      const brand = document.querySelector('.cd-brand').getBoundingClientRect();
+      const logo = document.querySelector('.cd-logo').getBoundingClientRect();
+      const search = document.querySelector('.cd-search-slot').getBoundingClientRect();
+      return brand.right <= search.left && logo.right <= brand.right;
+    });
   page.setDefaultTimeout(60000);
   await page.setViewport({ width: 1280, height: 900 });
   const errors = [];
@@ -128,6 +135,7 @@ try {
   }
   await page.waitForFunction(() => window.__godsEyeView, { timeout: 180000 });
   check('dark dashboard theme is active', await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sc-background').trim() === '#09090b'));
+  check('desktop branding stays clear of search', await headerBrandClearOfSearch());
   await new Promise((resolve) => setTimeout(resolve, 4500));
   check(
     'new entry suppresses the legacy mission overlay',
@@ -364,6 +372,7 @@ try {
   );
   await page.setViewport({ width: 390, height: 844 });
   await new Promise((resolve) => setTimeout(resolve, 300));
+  check('mobile branding stays clear of search', await headerBrandClearOfSearch());
   check(
     'narrow-screen navigation fits viewport',
     await page.$eval('#gmaps-nav-capsule', (el) => {
