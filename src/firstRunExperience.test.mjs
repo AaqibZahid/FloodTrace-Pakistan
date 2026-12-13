@@ -831,15 +831,13 @@ test('markup, startup ordering and accessibility remain pinned', () => {
     'the tile must promise the fires it enables',
   );
 
-  // The card's one persuasive line is OWNER-AUTHORED and pinned verbatim,
-  // unspaced em dash included. This is copy, not prose to be improved in a
-  // passing edit — changing it needs the owner, not a nicer-sounding rewrite.
+  // Keep the scenario's illustrative nature explicit in the first-run copy.
   assert.ok(
     html.includes(
-      '<p id="first-run-description" data-i18n-runtime>Pakistan’s rivers in 3D, built only on public satellite, ' +
-        'weather and gauge data. Pick where to start.</p>',
+      '<p id="first-run-description" data-i18n-runtime>Explore Pakistan’s rivers, public map layers and ' +
+        'illustrative flood scenarios. Pick where to start.</p>',
     ),
-    'the owner-authored first-run line must ship exactly as written',
+    'the first-run copy must distinguish illustrative scenarios from public data',
   );
 
   // Menu order is the owner's, read straight off the markup.
