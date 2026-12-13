@@ -294,8 +294,8 @@ export const CITY_POIS = {
     name: 'Rawalpindi',
     groundElevation: 505,
     viewBounds: {
-      southwest: { lat: 33.55, lng: 73.0 },
-      northeast: { lat: 33.65, lng: 73.12 },
+      southwest: { lat: 33.52, lng: 73.0 },
+      northeast: { lat: 33.72, lng: 73.14 },
     },
     pois: [
       {
