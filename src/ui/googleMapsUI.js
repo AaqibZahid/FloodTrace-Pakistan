@@ -960,12 +960,12 @@ export class GoogleMapsUI {
             
             <div class="advisory-metrics-box">
               <div class="advisory-metric">
-                <span class="k">Model Confidence:</span>
-                <span class="v">94.2% (Random Forest Classifier)</span>
+                <span class="k">Validation:</span>
+                <span class="v">Illustrative profile; accuracy not independently measured</span>
               </div>
               <div class="advisory-metric">
-                <span class="k">Data Feeds:</span>
-                <span class="v">Sentinel-1 SAR C-Band + ERA5 Atmospheric</span>
+                <span class="k">Basis:</span>
+                <span class="v">Preset demonstration profile; see Risk Intelligence for sourced grid data</span>
               </div>
               <div class="advisory-metric">
                 <span class="k">Recommended Action:</span>
@@ -981,12 +981,12 @@ export class GoogleMapsUI {
 
             <div class="advisory-metrics-box">
               <div class="advisory-metric">
-                <span class="k">ماڈل کا یقین:</span>
-                <span class="v">94.2 فیصد (مشین لرننگ ماڈل)</span>
+                <span class="k">تصدیق:</span>
+                <span class="v">نمائشی خاکہ؛ درستگی کی آزادانہ جانچ نہیں ہوئی</span>
               </div>
               <div class="advisory-metric">
-                <span class="k">ڈیٹا ذرائع:</span>
-                <span class="v">سینٹینل 1 ریڈار اور موسمیاتی ڈیٹا</span>
+                <span class="k">بنیاد:</span>
+                <span class="v">مشق کے لیے پہلے سے تیار کردہ نمائشی خاکہ</span>
               </div>
               <div class="advisory-metric">
                 <span class="k">تجویز کردہ اقدام:</span>
