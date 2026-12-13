@@ -820,10 +820,7 @@ test('markup, startup ordering and accessibility remain pinned', () => {
   const envTile = html.slice(
     html.indexOf('data-first-run-choice="environmental"'),
   );
-  const visible = envTile.slice(
-    envTile.indexOf('<small>'),
-    envTile.indexOf('</small>'),
-  );
+  const visible = envTile.match(/<small\b[^>]*>(.*?)<\/small>/s)?.[1] ?? '';
   assert.match(visible, /earthquakes/i);
   assert.match(
     visible,
