@@ -50,6 +50,7 @@ export async function submitRescueRequest(sosPayload) {
     trapped_count: Number(sosPayload.trappedCount) || 1,
     has_children_or_elderly: Boolean(sosPayload.hasVulnerable),
     water_depth_ft: Number.isFinite(Number(sosPayload.waterDepthFt)) ? Number(sosPayload.waterDepthFt) : 0,
+    // i18n-ignore: persisted practice status code, not translated storage data.
     status: 'PENDING DISPATCH',
     created_at: new Date().toISOString(),
   };
