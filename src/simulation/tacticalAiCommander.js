@@ -251,16 +251,16 @@ export class TacticalAiCommander {
 
     let prompt = '';
     if (reason === 'INIT') {
-      prompt = `ACTIVE SIMULATION DETECTED [${ctx.simId}]. Status is ${ctx.playing ? 'PLAYING' : 'PAUSED'}. Provide an immediate, NDMA tactical deployment briefing for incoming flood crest at ${ctx.locationName} (${ctx.discharge}). Detail resource deficits and immediate deployment orders for Firetrucks and Rescue Boats.`;
+      prompt = `HACKATHON SIMULATION [${ctx.simId}]. Status is ${ctx.playing ? 'PLAYING' : 'PAUSED'}. Explain the modeled flood crest at ${ctx.locationName} (${ctx.discharge}) and the demo firetruck and boat resource needs. Suggest practice allocations, not real deployment orders or agency advice.`;
     } else if (reason === 'PAUSED') {
-      prompt = `Simulation [${ctx.simId}] has been PAUSED at ${ctx.timeFormatted}. Assess current defensive posture at ${ctx.targetName}, evaluate resource travel times and remaining pool reserves, and suggest corrective resource allocation before playback resumes.`;
+      prompt = `Simulation [${ctx.simId}] has been PAUSED at ${ctx.timeFormatted}. Explain the exercise state at ${ctx.targetName}, illustrative travel times and remaining demo resources. Suggest practice allocations before playback resumes; do not treat model outputs as observations.`;
     } else {
-      prompt = `Provide a comprehensive tactical situation and resource deployment briefing for active simulation [${ctx.simId}].`;
+      prompt = `Provide a practice briefing for hackathon simulation [${ctx.simId}]. Distinguish modeled values and fictional reports from observations; no real responder or agency is represented.`;
     }
 
     await this.sendMessage(prompt, {
       isProactive: true,
-      promptLabel: '🚨 TACTICAL DEPLOYMENT BRIEFING',
+      promptLabel: '📋 PRACTICE SCENARIO BRIEFING',
     });
   }
 
