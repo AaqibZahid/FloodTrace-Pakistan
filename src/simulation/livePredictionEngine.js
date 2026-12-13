@@ -21,7 +21,9 @@ import * as Cesium from 'cesium';
 export const RISK_MODULES = {
   flood: {
     id: 'flood',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     title: 'Flood Intelligence',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     subtitle: 'Sentinel-1 SAR Radar & Inundation Pathways',
     tag: 'SAR C-BAND',
     color: '#003c33',
@@ -32,7 +34,9 @@ export const RISK_MODULES = {
   },
   heat: {
     id: 'heat',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     title: 'Heat Intelligence',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     subtitle: 'Land Surface Temp (LST) & Urban Heat Islands',
     tag: 'MODIS / TIRS',
     color: '#e65100',
@@ -43,7 +47,9 @@ export const RISK_MODULES = {
   },
   terrain: {
     id: 'terrain',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     title: 'Terrain Intelligence',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     subtitle: 'Elevation Drainage & Slope Flow Accumulation',
     tag: 'DEM 30M ALOS',
     color: '#4a148c',
@@ -54,7 +60,9 @@ export const RISK_MODULES = {
   },
   environment: {
     id: 'environment',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     title: 'Environmental Monitoring',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     subtitle: 'Sentinel-5P NO₂, CO, SO₂ & Aerosol Optical Depth',
     tag: 'SENTINEL-5P',
     color: '#004d40',
@@ -65,7 +73,9 @@ export const RISK_MODULES = {
   },
   vegetation: {
     id: 'vegetation',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     title: 'Vegetation Intelligence',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     subtitle: 'Sentinel-2 NDVI Trends & Biomass Saturation',
     tag: 'NDVI 10M',
     color: '#1b5e20',
@@ -76,7 +86,9 @@ export const RISK_MODULES = {
   },
   climate: {
     id: 'climate',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     title: 'Climate Risk Scoring',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     subtitle: 'Composite Multi-Hazard Vulnerability Index',
     tag: 'ML COMPOSITE',
     color: '#17171c',
@@ -330,6 +342,7 @@ export class LivePredictionEngine {
           outlineWidth: 2,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
         },
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         label: {
           text: `${cell.name}\nScore: ${cell.compositeScore}/100 [${cell.compositeGrade}]\nSAR: ${cell.sarBackscatterDb} dB | LST: ${cell.lstAnomalyC}`,
           font: '600 12px "Space Grotesk", -apple-system, sans-serif',
