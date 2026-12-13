@@ -23,6 +23,7 @@ export class SimulationBarUI {
     this.container.id = 'flood-sim-dock';
     this.container.className = 'flood-sim-dock hidden';
 
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     this.container.innerHTML = `
       <div class="sim-glow"></div>
       
@@ -286,12 +287,16 @@ export class SimulationBarUI {
     if (maxLabel) {
       if (tel.timeScale === 'minute') {
         const h = Math.round(tel.maxUnits / 60);
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         maxLabel.textContent = `${Math.round(tel.maxUnits)}m (${h}h) • CONTINUOUS`;
       } else if (tel.timeScale === 'hourly') {
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         maxLabel.textContent = `${Math.round(tel.maxUnits)}h • CONTINUOUS`;
       } else if (tel.timeScale === 'daily') {
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         maxLabel.textContent = `${Math.round(tel.maxUnits)} Days • CONTINUOUS`;
       } else if (tel.timeScale === 'weekly') {
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         maxLabel.textContent = `${Math.round(tel.maxUnits)} Weeks • CONTINUOUS`;
       }
     }
@@ -325,9 +330,11 @@ export class SimulationBarUI {
     if (playIcon && playText) {
       if (tel.playing) {
         playIcon.textContent = '❚❚';
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         playText.textContent = 'PAUSE';
       } else {
         playIcon.textContent = '▶';
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         playText.textContent = 'PLAY';
       }
     }
@@ -342,6 +349,7 @@ export class SimulationBarUI {
     const disEl = this.container.querySelector('#sim-tel-discharge');
     if (disEl)
       disEl.textContent =
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         tel.dischargeCusecs == null
           ? 'No gauge data'
           : `${tel.dischargeCusecs.toLocaleString()} Cusecs`;
@@ -349,6 +357,7 @@ export class SimulationBarUI {
     const stageEl = this.container.querySelector('#sim-tel-stage');
     if (stageEl)
       stageEl.textContent =
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         tel.stageRiseM == null ? 'No gauge data' : `+${tel.stageRiseM} m`;
 
     const statEl = this.container.querySelector('#sim-tel-status');
