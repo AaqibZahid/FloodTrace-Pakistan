@@ -60,8 +60,6 @@ const RISK_HAZARDS = [
   ['veg', 'Vegetation'],
 ];
 
-
-
 export const ICONS = {
   simulate: `<svg viewBox="0 0 24 24" class="gmaps-pill-svg"><path fill="currentColor" d="M11 21h-1l1-7H7.5c-.88 0-.33-.75-.31-.78C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/></svg>`,
   glacier: `<svg viewBox="0 0 24 24" class="gmaps-pill-svg"><path fill="currentColor" d="m14 6-3.75 5 2.85 3.8-1.6 1.2L7 10l-6 8h22L14 6z"/></svg>`,
@@ -932,7 +930,10 @@ export class GoogleMapsUI {
       const collapsed = legend.classList.toggle('lg-collapsed');
       e.currentTarget.setAttribute('aria-expanded', String(!collapsed));
       // i18n-ignore: English-only demo controls; the advisory language is selected separately.
-      e.currentTarget.setAttribute('aria-label', collapsed ? 'Expand legend' : 'Collapse legend');
+      e.currentTarget.setAttribute(
+        'aria-label',
+        collapsed ? 'Expand legend' : 'Collapse legend',
+      );
     });
     let stack = document.getElementById('lg-stack');
     if (!stack) {
@@ -942,7 +943,10 @@ export class GoogleMapsUI {
     }
     stack.appendChild(legend);
     new MutationObserver(() => {
-      legend.classList.toggle('lg-hidden', capsule.classList.contains('hidden'));
+      legend.classList.toggle(
+        'lg-hidden',
+        capsule.classList.contains('hidden'),
+      );
     }).observe(capsule, { attributes: true, attributeFilter: ['class'] });
     this._updateHeatmapLegend('population');
   }
@@ -1075,8 +1079,17 @@ export class GoogleMapsUI {
         // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         title: 'Population density',
         unit: 'people',
-        stops: [['#0f766e', 0], ['#0284c7', 35], ['#7c3aed', 70]],
-        ticks: [['1.8M', 0], ['8.7M', 35], ['15.6M', 70], ['21.5M', 100]],
+        stops: [
+          ['#0f766e', 0],
+          ['#0284c7', 35],
+          ['#7c3aed', 70],
+        ],
+        ticks: [
+          ['1.8M', 0],
+          ['8.7M', 35],
+          ['15.6M', 70],
+          ['21.5M', 100],
+        ],
         lo: 'Sparse',
         hi: 'Very high',
         foot: 'Regional tiers · Digital Census 2023',
@@ -1086,8 +1099,16 @@ export class GoogleMapsUI {
         // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         title: 'Dependent population',
         unit: '% <5 & >65',
-        stops: [['#0284c7', 0], ['#d97706', 48.8], ['#ea580c', 85.4]],
-        ticks: [['38%', 0], ['42%', 48.8], ['45%', 85.4]],
+        stops: [
+          ['#0284c7', 0],
+          ['#d97706', 48.8],
+          ['#ea580c', 85.4],
+        ],
+        ticks: [
+          ['38%', 0],
+          ['42%', 48.8],
+          ['45%', 85.4],
+        ],
         lo: 'Balanced',
         hi: 'Critical',
         foot: 'Children under 5 plus elderly over 65',
@@ -1097,8 +1118,17 @@ export class GoogleMapsUI {
         // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         title: 'Relief logistics',
         unit: 'score',
-        stops: [['#d97706', 0], ['#0d9488', 33.3], ['#059669', 66.7]],
-        ticks: [['0', 0], ['50', 33.3], ['100', 66.7], ['>100', 100]],
+        stops: [
+          ['#d97706', 0],
+          ['#0d9488', 33.3],
+          ['#059669', 66.7],
+        ],
+        ticks: [
+          ['0', 0],
+          ['50', 33.3],
+          ['100', 66.7],
+          ['>100', 100],
+        ],
         lo: 'Deficit',
         hi: 'Major hub',
         foot: 'Score = boats + 1.5 × camps',
@@ -1108,8 +1138,18 @@ export class GoogleMapsUI {
         // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         title: 'Composite climate risk',
         unit: '0–100',
-        stops: [['#16a34a', 0], ['#d97706', 65], ['#ea580c', 80], ['#dc2626', 90]],
-        ticks: [['0', 0], ['65', 65], ['80', 80], ['90', 90]],
+        stops: [
+          ['#16a34a', 0],
+          ['#d97706', 65],
+          ['#ea580c', 80],
+          ['#dc2626', 90],
+        ],
+        ticks: [
+          ['0', 0],
+          ['65', 65],
+          ['80', 80],
+          ['90', 90],
+        ],
         lo: 'Low',
         hi: 'Critical',
         foot: 'Regional tiers · multi-hazard index',
@@ -1121,13 +1161,20 @@ export class GoogleMapsUI {
       .join(', ');
     const ramp = legend.querySelector('.legend-scale-bar');
     ramp.className = `legend-scale-bar lg-ramp ${spec.ramp}`;
-    ramp.style.setProperty('--lg-ramp', `linear-gradient(to right, ${gradient})`);
+    ramp.style.setProperty(
+      '--lg-ramp',
+      `linear-gradient(to right, ${gradient})`,
+    );
     legend.querySelector('#heatmap-legend-active').textContent = spec.title;
     legend.querySelector('.lg-unit').textContent = spec.unit;
     legend.querySelector('.legend-labels').innerHTML = spec.ticks
-      .map(([text, at]) => `<span style="left:${at}%;transform:translateX(${at <= 0 ? 0 : at >= 100 ? -100 : -50}%)">${text.replace('>', '&gt;')}</span>`)
+      .map(
+        ([text, at]) =>
+          `<span style="left:${at}%;transform:translateX(${at <= 0 ? 0 : at >= 100 ? -100 : -50}%)">${text.replace('>', '&gt;')}</span>`,
+      )
       .join('');
-    legend.querySelector('.lg-caps').innerHTML = `<span>${spec.lo}</span><span>${spec.hi}</span>`;
+    legend.querySelector('.lg-caps').innerHTML =
+      `<span>${spec.lo}</span><span>${spec.hi}</span>`;
     legend.querySelector('.lg-foot').textContent = spec.foot;
   }
 
@@ -2154,7 +2201,9 @@ export class GoogleMapsUI {
     this._closeDropdown();
     const activeSc = FLOOD_SCENARIOS[this.selectedScenarioKey];
     // i18n-ignore: English-only demo controls; the advisory language is selected separately.
-    this._showToast(`Simulation started: ${this.selectedOriginPoint ? this.selectedOriginPoint.name : (activeSc?.name || 'Flood Forecast')}`);
+    this._showToast(
+      `Simulation started: ${this.selectedOriginPoint ? this.selectedOriginPoint.name : activeSc?.name || 'Flood Forecast'}`,
+    );
     this.commandDashboard?.refresh();
   }
 
