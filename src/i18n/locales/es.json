@@ -2901,5 +2901,10 @@
   "Earthquakes and fires from optional public feeds": "Sismos e incendios de fuentes públicas opcionales",
   "EXPLORE PAKISTAN 3D": "EXPLORAR PAKISTÁN EN 3D",
   "Interactive 3D Indus Basin navigation": "Navegación 3D interactiva por la cuenca del Indo",
-  "Tip: press F to toggle full map view.": "Consejo: pulsa F para alternar la vista de mapa completo."
+  "Tip: press F to toggle full map view.": "Consejo: pulsa F para alternar la vista de mapa completo.",
+  "GNSS integrity requires a view anchor": "La integridad GNSS requiere un punto de referencia de la vista",
+  "GNSS integrity rate limited": "Límite de solicitudes de integridad GNSS alcanzado",
+  "GNSS integrity feed unavailable": "Fuente de integridad GNSS no disponible",
+  "Malformed GNSS integrity response": "Respuesta de integridad GNSS mal formada",
+  "GNSS integrity response has no observation time": "La respuesta de integridad GNSS no tiene hora de observación"
 }
