@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { cctvProxy } from '../../server/providers/cctv.js';
+import { DEFAULT_CCTV_SOURCE_FILE } from '../../server/providers/cctv/constants.js';
 import { radioBrowserProxy } from '../../server/providers/radio.js';
 import { localProviderPlugins } from '../../server/providers/local.js';
 
@@ -35,7 +36,7 @@ function fixture(t, id) {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(path.join(root, 'config'));
   writeFileSync(
-    path.join(root, 'config/cctv_sources.austin.json'),
+    path.join(root, DEFAULT_CCTV_SOURCE_FILE),
     JSON.stringify([
       {
         id,
@@ -156,7 +157,7 @@ test('a failed CCTV media fetch reports a fixed health message, not the error te
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(path.join(root, 'config'));
   writeFileSync(
-    path.join(root, 'config/cctv_sources.austin.json'),
+    path.join(root, DEFAULT_CCTV_SOURCE_FILE),
     JSON.stringify([
       {
         id: 'leaky',
