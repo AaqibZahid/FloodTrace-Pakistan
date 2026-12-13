@@ -932,6 +932,7 @@ export class GoogleMapsUI {
       // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       e.currentTarget.setAttribute(
         'aria-label',
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         collapsed ? 'Expand legend' : 'Collapse legend',
       );
     });
@@ -2202,6 +2203,7 @@ export class GoogleMapsUI {
     const activeSc = FLOOD_SCENARIOS[this.selectedScenarioKey];
     // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     this._showToast(
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       `Simulation started: ${this.selectedOriginPoint ? this.selectedOriginPoint.name : activeSc?.name || 'Flood Forecast'}`,
     );
     this.commandDashboard?.refresh();
