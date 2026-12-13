@@ -160,7 +160,11 @@ function buildCorridor(reaches, communities, scenario) {
     (reachId) => windows.get(reachId) || null,
   );
   const path = buildPath(chain);
-  const lastPathPoint = path[path.length - 1] || { lat: 33.5, lon: 71.95, timeHours: 40 };
+  const lastPathPoint = path[path.length - 1] || {
+    lat: 33.5,
+    lon: 71.95,
+    timeHours: 40,
+  };
 
   // Indus River Mainstem downstream continuation across the 168h (7-day) timeline
   const indusMainstemWaypoints = [

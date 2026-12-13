@@ -41,7 +41,10 @@ test('catalogs construct distinct layers and classification from their supplied 
     surface: fixtureSurface(b.signal),
   });
   assert.equal(first.layers.length, 33);
-  assert.ok(first.get('pakistan-flood-gauges'), 'Pakistan flood context is registered');
+  assert.ok(
+    first.get('pakistan-flood-gauges'),
+    'Pakistan flood context is registered',
+  );
   assert.ok(first.get('local-adsb'), 'Local ADS-B is registered');
   assert.deepEqual(
     first.metadata.find(({ id }) => id === 'local-adsb'),

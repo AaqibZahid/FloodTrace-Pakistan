@@ -424,7 +424,9 @@ export class CorridorResponsePanel {
             heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
             disableDepthTestDistance: Number.POSITIVE_INFINITY,
           },
-          worldText: { text: `STAGING · ${s.site.name}\n${s.assets.length} assets · ${s.covers.length} communities` },
+          worldText: {
+            text: `STAGING · ${s.site.name}\n${s.assets.length} assets · ${s.covers.length} communities`,
+          },
         }),
       );
     }

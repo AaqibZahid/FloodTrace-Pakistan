@@ -673,11 +673,7 @@ test('public transit attribution and the demo scope remain explicit', () => {
     new URL('../../README.md', import.meta.url),
     'utf8',
   );
-  assert.ok(
-    readme.includes(
-      'A hackathon proof of concept',
-    ),
-  );
+  assert.ok(readme.includes('A hackathon proof of concept'));
   assert.ok(
     readme.includes(
       'not validated forecasting or operational emergency infrastructure',

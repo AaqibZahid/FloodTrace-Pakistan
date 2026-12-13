@@ -1,4 +1,7 @@
-import { addWorldTextEntity, setWorldText } from '../overlays/entityWorldText.js';
+import {
+  addWorldTextEntity,
+  setWorldText,
+} from '../overlays/entityWorldText.js';
 /**
  * @module simulation/resourceDefenseGame
  * @description Interactive Resource Defense & Emergency Logistics Simulation Game.
@@ -347,7 +350,9 @@ export class ResourceDefenseGame {
           outlineWidth: 2.5,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
         },
-        worldText: { text: `${resType.shortName} #${this._dispatchCounter}\nETA: ${simDurationMin}m` },
+        worldText: {
+          text: `${resType.shortName} #${this._dispatchCounter}\nETA: ${simDurationMin}m`,
+        },
       });
       dispatchObj.carEntity = carEntity;
       this._entities.push(carEntity);
@@ -406,7 +411,10 @@ export class ResourceDefenseGame {
           Cesium.Cartesian3.fromDegrees(curLon, curLat, 250),
         );
         const remMin = Math.max(1, Math.round((1 - t) * d.simDurationMin));
-        setWorldText(d.carEntity, `${d.type.shortName} #${d.id.split('_')[1]}\nETA: ${remMin}m`);
+        setWorldText(
+          d.carEntity,
+          `${d.type.shortName} #${d.id.split('_')[1]}\nETA: ${remMin}m`,
+        );
       }
 
       if (t >= 1.0) {

@@ -169,10 +169,13 @@ export function createMilitarySource({
       if (!response.ok) throw httpError(response, 'Military aircraft');
       const baseTimeMs = epoch(finite(payload?.timestamp) * 1000);
       return {
-        records: baseTimeMs == null ? [] : normalizeAircraftTrack(payload?.trace, {
-          baseTimeMs,
-          readsb: true,
-        }),
+        records:
+          baseTimeMs == null
+            ? []
+            : normalizeAircraftTrack(payload?.trace, {
+                baseTimeMs,
+                readsb: true,
+              }),
         complete: false,
       };
     },
