@@ -534,7 +534,7 @@ export class CommandDashboard {
           <div class="cd-tiles" role="group" aria-label="Scenario">${tiles}</div>
           <div class="cd-label">Scenario magnitude (relative to baseline)</div>
           <div class="cd-seg cd-seg-mag" role="group" aria-label="Scenario magnitude">${mags}</div>
-          <div class="cd-preview-title">Live hydrological preview — <b data-r="scname"></b></div>
+          <div class="cd-preview-title">Modeled hydrological preview — <b data-r="scname"></b></div>
           <div class="cd-kpis">
             <div class="cd-kpi"><span class="cd-kpi-label">Discharge (cfs)</span><span class="cd-kpi-val" data-r="k-discharge">—</span><span class="cd-kpi-sub" data-r="k-discharge-sub"></span></div>
             <div class="cd-kpi"><span class="cd-kpi-label">Stage rise</span><span class="cd-kpi-val" data-r="k-stage">—</span><span class="cd-kpi-sub" data-r="k-where"></span></div>

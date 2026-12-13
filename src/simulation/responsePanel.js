@@ -147,7 +147,7 @@ export class CorridorResponsePanel {
     if (!scenario) {
       this._clearMarkers();
       // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
-      this.body.innerHTML = `<p class="corridor-muted">Select the <strong>Swat–Kabul (Real)</strong> scenario to use staging, alerts and the 2022 check.</p>`;
+      this.body.innerHTML = `<p class="corridor-muted">Select the <strong>Swat–Kabul Riverine</strong> scenario to use staging, alerts and the 2022 comparison.</p>`;
       return;
     }
     this._ensureFacilities();
