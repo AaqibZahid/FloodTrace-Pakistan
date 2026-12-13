@@ -391,9 +391,9 @@ export class CommandDashboard {
           <span class="cd-live-time" data-r="live-time"></span>
         </div>
       </div>
-      <div class="cd-lang" role="group" aria-label="Language">
-        <button type="button" data-act="lang" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-act="lang" data-lang="ur" aria-pressed="false" lang="ur">اردو</button>
+      <div class="cd-lang" role="group" aria-label="Risk advisory language" title="Risk advisory language; dashboard controls remain in English">
+        <button type="button" data-act="lang" data-lang="en" aria-pressed="true" aria-label="Risk advisory in English">EN</button>
+        <button type="button" data-act="lang" data-lang="ur" aria-pressed="false" aria-label="Risk advisory in Urdu" lang="ur">اردو</button>
       </div>
       <div class="cd-header-actions">
         <button type="button" class="cd-btn cd-btn-outline cd-btn-sm" data-act="operations" aria-expanded="false" aria-controls="cd-operations">Operations</button>
