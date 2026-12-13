@@ -296,6 +296,7 @@ export class RiskGridLayer {
     // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     button.setAttribute(
       'aria-label',
+      // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
       collapsed ? 'Expand legend' : 'Collapse legend',
     );
   }
