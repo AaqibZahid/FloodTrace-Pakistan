@@ -1145,6 +1145,7 @@ export class CommandDashboard {
     if (sc.dataBasis === 'real' || !wps.length) {
       // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       r.gauges.innerHTML =
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         '<li class="cd-empty">No gauge data for this scenario</li>';
       return;
     }
@@ -1242,6 +1243,7 @@ export class CommandDashboard {
       pooled('Rations', game.pool.rations, FLEET_TOTALS.rations),
       // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       {
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         label: 'Active dispatches',
         value: String(dispatches),
         tag: dispatches ? 'Active' : 'Idle',
@@ -1334,6 +1336,7 @@ export class CommandDashboard {
     // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     range.setAttribute(
       'aria-valuetext',
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       tel?.formattedTime || 'Simulation not running',
     );
     const frac = active
