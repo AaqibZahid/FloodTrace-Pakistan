@@ -261,6 +261,11 @@ export class CommandDashboard {
   buildActions() {
     const ui = this.ui;
     return {
+      tools: (el) => {
+        const open = document.body.classList.toggle('cd-tools-open');
+        el.setAttribute('aria-expanded', String(open));
+        this.r['tab-more']?.focus();
+      },
       operations: (el) => {
         this.operationsOpen = !this.operationsOpen;
         this.r.strip.hidden = !this.operationsOpen;
@@ -423,6 +428,11 @@ export class CommandDashboard {
     const menu = header.querySelector('.cd-more-menu');
     this.r.header = header;
     this.r['more-menu'] = menu;
+    menu.insertAdjacentHTML(
+      'beforeend',
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
+      `<button type="button" class="cd-btn cd-btn-outline" data-act="tools" aria-expanded="false" aria-controls="right-context-rail">Map tools</button>`,
+    );
     this.moved = { search, bar, share, top: search?.parentElement || null };
 
     if (search) {
@@ -1680,6 +1690,7 @@ export class CommandDashboard {
       'cd-fullmap',
       'map-grayscale',
       'cd-ops-collapsed',
+      'cd-tools-open',
     );
   }
 }

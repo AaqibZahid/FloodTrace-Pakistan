@@ -2150,6 +2150,12 @@ body.cd-active.cd-fullmap .cd-modebar .cd-mode:not(.cd-mode-full) {
 }
 
 .cd-strip[hidden] { display: none !important; }
+body.cd-active.cd-tools-open #right-context-rail {
+  top: 64px;
+  z-index: 1120;
+  max-height: calc(100vh - 170px);
+}
+body.cd-active.cd-fullmap #right-context-rail { display: none !important; }
 body.cd-ops-collapsed { --cd-strip-h: 0px; --cd-strip-off: 104px; }
 
 body.cd-active #gmaps-layers-menu { left: auto; bottom: auto; }
