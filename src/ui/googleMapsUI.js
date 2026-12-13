@@ -946,7 +946,7 @@ export class GoogleMapsUI {
       <div class="bilingual-modal-card">
         <div class="bilingual-header">
           <div class="bilingual-title-group">
-            <span class="bilingual-badge">NDMA / PDMA EMERGENCY INTELLIGENCE ADVISORY</span>
+            <span class="bilingual-badge">PRACTICE ADVISORY · NOT AN OFFICIAL EMERGENCY BULLETIN</span>
             <h2 class="bilingual-headline" id="bilingual-headline">Field Briefing: Sukkur Barrage Bottleneck Corridor</h2>
           </div>
           <button id="bilingual-close-btn" class="bilingual-close-btn" type="button">✕</button>
@@ -954,7 +954,7 @@ export class GoogleMapsUI {
 
         <div class="bilingual-body">
           <div class="bilingual-column english-col">
-            <div class="lang-tag">ENGLISH BRIEFING (CABINET &amp; BUDGET BRIEFING)</div>
+            <div class="lang-tag">ENGLISH PRACTICE BRIEFING</div>
             <h4 class="advisory-sub" id="advisory-en-sub">Priority Hazard Assessment</h4>
             <p class="advisory-text" id="advisory-en-text"></p>
             
@@ -975,7 +975,7 @@ export class GoogleMapsUI {
           </div>
 
           <div class="bilingual-column urdu-col" dir="rtl">
-            <div class="lang-tag">قومی ایمرجنسی ہدایت نامہ (فیلڈ بریفنگ)</div>
+            <div class="lang-tag">مشق کی بریفنگ — سرکاری ہدایت نامہ نہیں</div>
             <h4 class="advisory-sub" id="advisory-ur-sub">سیلابی خطرے کی فوری وارننگ</h4>
             <p class="advisory-text" id="advisory-ur-text"></p>
 
@@ -1347,7 +1347,7 @@ export class GoogleMapsUI {
           document.getElementById('advisory-ur-text')?.textContent || '';
         if (navigator.clipboard?.writeText) {
           navigator.clipboard.writeText(
-            `--- NDMA DISASTER ADVISORY ---\n${en}\n\n--- قومی ڈیزاسٹر مینجمنٹ اتھارٹی ہدایت نامہ ---\n${ur}`,
+            `--- PRACTICE ADVISORY — NOT AN OFFICIAL BULLETIN ---\n${en}\n\n--- مشق کی بریفنگ — سرکاری ہدایت نامہ نہیں ---\n${ur}`,
           );
         }
         this._showToast('Advisory briefing copied to clipboard');
