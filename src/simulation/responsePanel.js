@@ -38,6 +38,7 @@ export class CorridorResponsePanel {
     this.container = document.createElement('div');
     this.container.id = 'corridor-response-panel';
     this.container.className = 'corridor-panel hidden';
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     this.container.innerHTML = `
       <div class="corridor-panel-header">
         <span class="corridor-panel-title">Response · Swat–Kabul corridor</span>
@@ -144,6 +145,7 @@ export class CorridorResponsePanel {
     const scenario = this._scenario();
     if (!scenario) {
       this._clearMarkers();
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       this.body.innerHTML = `<p class="corridor-muted">Select the <strong>Swat–Kabul (Real)</strong> scenario to use staging, alerts and the 2022 check.</p>`;
       return;
     }
@@ -189,6 +191,7 @@ export class CorridorResponsePanel {
         </div>`,
       )
       .join('');
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     this.body.innerHTML = `
       <p class="corridor-muted">Suggestions only. Assets are synthetic DEMO units; roads and bridges not confirmed passable.</p>
       ${items || '<p class="corridor-muted">No high-band community has an open arrival window of 2 h or more, or no asset is available.</p>'}
@@ -226,6 +229,7 @@ export class CorridorResponsePanel {
         </label>`,
       )
       .join('');
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     this.body.innerHTML = `
       <p class="corridor-muted">Pick communities to watch, then draft a warning. Drafts are built from reviewed templates; nothing is sent.</p>
       ${rows || '<p class="corridor-muted">No high or medium band community has an open window.</p>'}
@@ -258,6 +262,7 @@ export class CorridorResponsePanel {
           <span>${escapeHtml(c.label)}</span>
         </label>`,
     ).join('');
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     this.body.innerHTML = `
       <div class="corridor-status">Status: <strong>${draft.status.toUpperCase()}</strong> · drafted at T+${fmtH(draft.draftedAtH)} h${draft.decidedAtH != null ? ` · decided at T+${fmtH(draft.decidedAtH)} h` : ''}</div>
       <div class="corridor-meta">Targets: ${draft.facts.communities.map(escapeHtml).join(', ')}${draft.facts.stagingSite ? ` · staging site: ${escapeHtml(draft.facts.stagingSite)}` : ''}</div>
@@ -283,6 +288,7 @@ export class CorridorResponsePanel {
     const box = this.body.querySelector('[data-checks]');
     if (!box || !this.draft) return;
     this.draft.checks = runChecks(this.draft.facts, this.draft.texts);
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     box.innerHTML = `
       <div class="corridor-card-title">Guardrail checks</div>
       <ul class="corridor-list">
@@ -380,6 +386,7 @@ export class CorridorResponsePanel {
       const btn = this.body.querySelector('[data-action="draft"]');
       if (btn) {
         btn.disabled = this.selected.size === 0;
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         btn.textContent = `Draft warning (${this.selected.size})`;
       }
     } else if (confirm && this.draft?.status === 'draft') {
@@ -416,6 +423,7 @@ export class CorridorResponsePanel {
             heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
             disableDepthTestDistance: Number.POSITIVE_INFINITY,
           },
+          // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
           label: {
             text: `STAGING · ${s.site.name}\n${s.assets.length} assets · ${s.covers.length} communities`,
             font: '600 12px "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
