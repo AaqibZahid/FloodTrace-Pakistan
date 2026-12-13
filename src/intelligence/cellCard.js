@@ -73,6 +73,7 @@ export function renderCellCard(explain, { lang = 'en', onAdvisory } = {}) {
   const hazards = explain.hazards || {};
   const metrics = explain.metrics || {};
   const hasMetrics = METRICS.some(([key]) => metrics[key] !== null && metrics[key] !== undefined);
+  // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
   root.innerHTML = `
     <div class="agahi-grid-card-head">
       <div>
