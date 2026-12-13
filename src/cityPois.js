@@ -514,7 +514,7 @@ export const CITY_POIS = {
     name: 'Hyderabad',
     groundElevation: 21,
     viewBounds: {
-      southwest: { lat: 25.4, lng: 68.28 },
+      southwest: { lat: 25.38, lng: 68.28 },
       northeast: { lat: 25.48, lng: 68.35 },
     },
     pois: [
