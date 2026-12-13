@@ -2968,5 +2968,10 @@
   "Earthquakes and fires from optional public feeds": "Землетрясения и пожары из необязательных открытых источников",
   "EXPLORE PAKISTAN 3D": "ИЗУЧИТЬ ПАКИСТАН В 3D",
   "Interactive 3D Indus Basin navigation": "Интерактивная 3D-навигация по бассейну Инда",
-  "Tip: press F to toggle full map view.": "Совет: нажмите F для переключения полноэкранного вида карты."
+  "Tip: press F to toggle full map view.": "Совет: нажмите F для переключения полноэкранного вида карты.",
+  "GNSS integrity requires a view anchor": "Для проверки целостности GNSS нужна опорная точка вида",
+  "GNSS integrity rate limited": "Превышен лимит запросов целостности GNSS",
+  "GNSS integrity feed unavailable": "Источник данных целостности GNSS недоступен",
+  "Malformed GNSS integrity response": "Некорректный ответ целостности GNSS",
+  "GNSS integrity response has no observation time": "В ответе целостности GNSS нет времени наблюдения"
 }
