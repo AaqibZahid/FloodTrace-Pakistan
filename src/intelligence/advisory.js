@@ -8,6 +8,7 @@ const EN = {
   noData: 'no data',
   bands: { high: 'High', elevated: 'Elevated', moderate: 'Moderate', low: 'Low', insufficient_data: 'Insufficient data' },
   hazards: { flood: 'flood', heat: 'heat', terrain: 'terrain', air: 'air quality', veg: 'vegetation' },
+  // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
   title: {
     cell: 'Cell advisory · {id} · {bandName} risk',
     area: 'Area advisory · {aoiName} · {bandName} risk',
@@ -103,6 +104,7 @@ const UR = {
   noData: 'ڈیٹا دستیاب نہیں',
   bands: { high: 'شدید', elevated: 'بلند', moderate: 'درمیانہ', low: 'کم', insufficient_data: 'ڈیٹا ناکافی' },
   hazards: { flood: 'سیلاب', heat: 'گرمی', terrain: 'زمینی ساخت', air: 'فضائی آلودگی', veg: 'سبزے کی صورتحال' },
+  // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
   title: {
     cell: 'خانے کی ایڈوائزری · {id} · {bandName} خطرہ',
     area: 'علاقائی ایڈوائزری · {aoiName} · {bandName} خطرہ',
