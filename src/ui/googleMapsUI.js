@@ -1784,7 +1784,7 @@ export class GoogleMapsUI {
       {
         key: 'dam_breach',
         // i18n-ignore: English-only demo controls; the advisory language is selected separately.
-        title: 'Indian Dam Release',
+        title: 'Transboundary Dam Release',
         desc: 'Baglihar / Salal Transboundary Surge',
         badge: 'Border Release',
         icon: ICONS.dam,
@@ -1803,8 +1803,8 @@ export class GoogleMapsUI {
         key: 'riverine',
         // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         title: 'Swat–Kabul Riverine',
-        desc: 'Kalam trigger down the real river network',
-        badge: 'Real Data',
+        desc: 'Modeled surge along the mapped river network',
+        badge: 'Mapped corridor',
         icon: ICONS.dam,
         cls: 'badge-primary',
       },
