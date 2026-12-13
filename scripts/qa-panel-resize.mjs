@@ -303,11 +303,21 @@ async function main() {
     );
     console.log('PASS: header drag lifts CCTV out of the rail');
 
-    // Park near the top: the voice dock would cover the south corners once
-    // the loop below has grown the window.
+    // Leave room for all north-growing gestures below the fixed toolbar,
+    // while keeping the south corners clear of the voice dock.
     {
       const header = await headerPoint();
-      await drag(header, 0, 120 - header.y);
+      const panel = await readPanel();
+      const toolbarBottom = await page.evaluate(
+        () =>
+          document.getElementById('cd-header')?.getBoundingClientRect()
+            .bottom || 0,
+      );
+      const northGrowth =
+        RESIZE_DIRECTIONS.filter((dir) => dir.includes('n')).length * 40;
+      const headerTarget =
+        toolbarBottom + 18 + northGrowth + header.y - panel.top;
+      await drag(header, 0, headerTarget - header.y);
     }
 
     const limits = {
@@ -328,6 +338,10 @@ async function main() {
           : '';
         return `${node.tagName.toLowerCase()}${node.id ? `#${node.id}` : ''}.${[...node.classList].join('.')}${dirAttr}`;
       }, point);
+      assert.ok(
+        hit.includes(`[data-dir=${dir}]`),
+        `${dir} handle is covered by ${hit}`,
+      );
       await drag(point, dx, dy);
       const after = await readPanel();
       const expected = resizeBox(before, dir, dx, dy, limits);
