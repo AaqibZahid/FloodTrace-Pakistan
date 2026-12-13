@@ -429,6 +429,10 @@ export async function boot(page, url) {
   if (mapUrl.pathname === '/') mapUrl.pathname = '/map';
   await page.goto(mapUrl.href, { waitUntil: 'domcontentloaded' });
   await clearFirstRun(page);
+  if (await page.$('.cd-header [data-act="tools"]')) {
+    await page.click('#cd-tab-more');
+    await page.click('.cd-more-menu [data-act="tools"]');
+  }
 }
 
 function readPanel(page) {
