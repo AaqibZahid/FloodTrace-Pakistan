@@ -2906,5 +2906,6 @@
   "GNSS integrity rate limited": "Límite de solicitudes de integridad GNSS alcanzado",
   "GNSS integrity feed unavailable": "Fuente de integridad GNSS no disponible",
   "Malformed GNSS integrity response": "Respuesta de integridad GNSS mal formada",
-  "GNSS integrity response has no observation time": "La respuesta de integridad GNSS no tiene hora de observación"
+  "GNSS integrity response has no observation time": "La respuesta de integridad GNSS no tiene hora de observación",
+  "GNSS feed rate limited (HTTP 429)": "Fuente GNSS: límite de peticiones superado (HTTP 429)"
 }

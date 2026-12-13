@@ -2973,5 +2973,6 @@
   "GNSS integrity rate limited": "Превышен лимит запросов целостности GNSS",
   "GNSS integrity feed unavailable": "Источник данных целостности GNSS недоступен",
   "Malformed GNSS integrity response": "Некорректный ответ целостности GNSS",
-  "GNSS integrity response has no observation time": "В ответе целостности GNSS нет времени наблюдения"
+  "GNSS integrity response has no observation time": "В ответе целостности GNSS нет времени наблюдения",
+  "GNSS feed rate limited (HTTP 429)": "Поток GNSS: превышен лимит запросов (HTTP 429)"
 }
