@@ -157,6 +157,18 @@ try {
     'normal entry starts actual map',
     await page.evaluate(() => !!window.demoComponents.scene.viewer),
   );
+  check('shared map label canvas is visible', await page.$eval(
+    '#world-overlay-root', (el) => getComputedStyle(el).display !== 'none',
+  ));
+  const toolsVisible = () => page.$eval('#right-context-rail',
+    (el) => getComputedStyle(el).display !== 'none');
+  check('secondary map tools start hidden', !(await toolsVisible()));
+  await page.click('#cd-tab-more');
+  await page.click('.cd-more-menu [data-act="tools"]');
+  check('More reveals working map tools', await toolsVisible());
+  await page.click('#cd-tab-more');
+  await page.click('.cd-more-menu [data-act="tools"]');
+  check('secondary map tools can be hidden again', !(await toolsVisible()));
   const camera = () =>
     page.evaluate(async () => {
       const { readCameraTargetFrame } =
