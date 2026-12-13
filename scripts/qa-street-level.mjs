@@ -425,7 +425,9 @@ async function clickPanelControl(page, selector, { timeout = 5_000 } = {}) {
 
 /** Load the app and clear the first-run dialog. */
 export async function boot(page, url) {
-  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  const mapUrl = new URL(url);
+  if (mapUrl.pathname === '/') mapUrl.pathname = '/map';
+  await page.goto(mapUrl.href, { waitUntil: 'domcontentloaded' });
   await clearFirstRun(page);
 }
 
