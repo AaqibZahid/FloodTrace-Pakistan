@@ -89,6 +89,7 @@ async function main() {
   const args = process.argv.slice(2);
   const urlIndex = args.indexOf('--url');
   const url = urlIndex >= 0 ? args[urlIndex + 1] : 'http://localhost:4173';
+  const mapUrl = new URL('/map', url).href;
   if (args.includes('--fail-on-retry')) process.env.QA_FAIL_ON_RETRY = '1';
   const browser = await puppeteer.launch({
     headless: true,
@@ -106,7 +107,7 @@ async function main() {
     await hookRenderErrors(page);
 
     const boot = async () => {
-      await page.goto(`${url}/`, { waitUntil: 'domcontentloaded' });
+      await page.goto(mapUrl, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => window.__godsEyeView?.viewer, {
         timeout: 90_000,
       });
@@ -185,7 +186,7 @@ async function main() {
     };
     const drag = (from, dx, dy) => dragPointer(page, from, dx, dy);
 
-    await page.goto(`${url}/`, { waitUntil: 'domcontentloaded' });
+    await page.goto(mapUrl, { waitUntil: 'domcontentloaded' });
     await page.evaluate((key) => {
       localStorage.removeItem(key);
       localStorage.removeItem('godsEyeView.v8.panelFloatHintShown');
