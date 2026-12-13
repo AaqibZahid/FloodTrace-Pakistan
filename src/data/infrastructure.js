@@ -58,5 +58,5 @@ export function createInfrastructureLayers(services) {
     services,
   );
 
-  return [floodGauges, dams, datacenters];
+  return [datacenters, dams, floodGauges];
 }
