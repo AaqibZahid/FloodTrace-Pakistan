@@ -108,7 +108,7 @@ export const PREDICTION_GRID_CELLS = [
     id: 'sukkur_corridor',
     name: 'Sukkur Barrage Bottleneck Corridor',
     region: 'Upper Sindh',
-    lat: 27.70,
+    lat: 27.7,
     lon: 68.86,
     radiusM: 14000,
     sarBackscatterDb: -18.4,
@@ -119,8 +119,10 @@ export const PREDICTION_GRID_CELLS = [
     ndviTrend: '-0.32 (Submerged Agriculture / Loss of Crop Canopy)',
     compositeScore: 92.4,
     compositeGrade: 'EXTREME RISK',
-    advisoryEn: 'High probability of levee breach within 36 hours. Evacuate low-lying katcha communities along Sukkur-Larkana axis.',
-    advisoryUr: 'اگلے 36 گھنٹوں میں بند ٹوٹنے کا شدید خطرہ۔ سکھر اور لاڑکانہ کے کچے کے علاقوں کو فوری خالی کرایا جائے۔',
+    advisoryEn:
+      'High probability of levee breach within 36 hours. Evacuate low-lying katcha communities along Sukkur-Larkana axis.',
+    advisoryUr:
+      'اگلے 36 گھنٹوں میں بند ٹوٹنے کا شدید خطرہ۔ سکھر اور لاڑکانہ کے کچے کے علاقوں کو فوری خالی کرایا جائے۔',
   },
   {
     id: 'nowshera_kabul',
@@ -137,8 +139,10 @@ export const PREDICTION_GRID_CELLS = [
     ndviTrend: '-0.18 (Riverine Scouring)',
     compositeScore: 88.6,
     compositeGrade: 'HIGH ALERT',
-    advisoryEn: 'Rapid Kabul River surge approaching GT Road bridge. Activate Peshawar-Nowshera flood bypass channels.',
-    advisoryUr: 'دریائے کابل سے نوڈیشنل جی ٹی روڈ پل پر سیلابی لہر کا خطرہ۔ نوشہرہ بائی پاس چینلز کو متحرک کیا جائے۔',
+    advisoryEn:
+      'Rapid Kabul River surge approaching GT Road bridge. Activate Peshawar-Nowshera flood bypass channels.',
+    advisoryUr:
+      'دریائے کابل سے نوڈیشنل جی ٹی روڈ پل پر سیلابی لہر کا خطرہ۔ نوشہرہ بائی پاس چینلز کو متحرک کیا جائے۔',
   },
   {
     id: 'dg_khan_torrents',
@@ -155,8 +159,10 @@ export const PREDICTION_GRID_CELLS = [
     ndviTrend: '-0.24 (Topsoil Erosion & Crop Stripping)',
     compositeScore: 89.2,
     compositeGrade: 'HIGH ALERT',
-    advisoryEn: 'Flash torrents descending from Koh-e-Suleman gorges. Pre-position Rescue 1122 swift-water craft at Rajanpur.',
-    advisoryUr: 'کوہ سلیمان سے تیز رفتار رود کوہیوں کا اخراج۔ راجن پور میں فوری امدادی کشتیاں تعینات کی جائیں۔',
+    advisoryEn:
+      'Flash torrents descending from Koh-e-Suleman gorges. Pre-position Rescue 1122 swift-water craft at Rajanpur.',
+    advisoryUr:
+      'کوہ سلیمان سے تیز رفتار رود کوہیوں کا اخراج۔ راجن پور میں فوری امدادی کشتیاں تعینات کی جائیں۔',
   },
   {
     id: 'manchhar_lake_basin',
@@ -173,8 +179,10 @@ export const PREDICTION_GRID_CELLS = [
     ndviTrend: '-0.41 (Prolonged Inundation Submergence)',
     compositeScore: 94.8,
     compositeGrade: 'EXTREME RISK',
-    advisoryEn: 'Controlled relief cuts required at RD-14 and RD-52 to avert catastrophic levee failure threatening Sehwan Sharif.',
-    advisoryUr: 'منچھر جھیل میں گنجائش سے زائد پانی۔ سیہون شریف کو بچانے کے لیے آر ڈی 14 پر ریلیف کٹ تجویز کیا جاتا ہے۔',
+    advisoryEn:
+      'Controlled relief cuts required at RD-14 and RD-52 to avert catastrophic levee failure threatening Sehwan Sharif.',
+    advisoryUr:
+      'منچھر جھیل میں گنجائش سے زائد پانی۔ سیہون شریف کو بچانے کے لیے آر ڈی 14 پر ریلیف کٹ تجویز کیا جاتا ہے۔',
   },
   {
     id: 'chashma_reservoir',
@@ -191,8 +199,10 @@ export const PREDICTION_GRID_CELLS = [
     ndviTrend: '+0.08 (Stable Irrigated Farmlands)',
     compositeScore: 68.2,
     compositeGrade: 'MODERATE WATCH',
-    advisoryEn: 'Hydel reservoir operating within safe margin. Regulate diversion into Chashma-Jhelum Link Canal.',
-    advisoryUr: 'چشمہ بیراج محفوظ حدود میں کام کر رہا ہے۔ چشمہ جہلم لنک کینال میں پانی کی روانی برقرار رکھی جائے۔',
+    advisoryEn:
+      'Hydel reservoir operating within safe margin. Regulate diversion into Chashma-Jhelum Link Canal.',
+    advisoryUr:
+      'چشمہ بیراج محفوظ حدود میں کام کر رہا ہے۔ چشمہ جہلم لنک کینال میں پانی کی روانی برقرار رکھی جائے۔',
   },
   {
     id: 'karachi_coastal_belt',
@@ -209,8 +219,10 @@ export const PREDICTION_GRID_CELLS = [
     ndviTrend: '-0.15 (Urban Encroachment on Mangrove Deltas)',
     compositeScore: 84.5,
     compositeGrade: 'HIGH ALERT',
-    advisoryEn: 'High urban runoff expected during monsoon squalls. Clear Lyari and Gujjar Nullah choking points to prevent arterial flooding.',
-    advisoryUr: 'شہری سیلاب کا شدید اندیشہ۔ لیاری اور گجر نالوں کی صفائی کو فوری یقینی بنایا جائے تاکہ شاہراہیں ڈوبنے سے بچ سکیں۔',
+    advisoryEn:
+      'High urban runoff expected during monsoon squalls. Clear Lyari and Gujjar Nullah choking points to prevent arterial flooding.',
+    advisoryUr:
+      'شہری سیلاب کا شدید اندیشہ۔ لیاری اور گجر نالوں کی صفائی کو فوری یقینی بنایا جائے تاکہ شاہراہیں ڈوبنے سے بچ سکیں۔',
   },
 ];
 
@@ -267,7 +279,11 @@ export class LivePredictionEngine {
       this.selectedCell = found;
       if (this.viewer) {
         this.viewer.camera.flyTo({
-          destination: Cesium.Cartesian3.fromDegrees(found.lon, found.lat, 48000),
+          destination: Cesium.Cartesian3.fromDegrees(
+            found.lon,
+            found.lat,
+            48000,
+          ),
           duration: 1.5,
         });
       }
@@ -286,14 +302,14 @@ export class LivePredictionEngine {
       let outlineColor = isCritical
         ? Cesium.Color.fromCssColorString('#ff1744')
         : isHigh
-        ? Cesium.Color.fromCssColorString('#ff7759')
-        : Cesium.Color.fromCssColorString('#00b4d8');
+          ? Cesium.Color.fromCssColorString('#ff7759')
+          : Cesium.Color.fromCssColorString('#00b4d8');
 
       let fillColor = isCritical
         ? Cesium.Color.fromCssColorString('#ff1744').withAlpha(0.24)
         : isHigh
-        ? Cesium.Color.fromCssColorString('#ff7759').withAlpha(0.18)
-        : Cesium.Color.fromCssColorString('#003c33').withAlpha(0.20);
+          ? Cesium.Color.fromCssColorString('#ff7759').withAlpha(0.18)
+          : Cesium.Color.fromCssColorString('#003c33').withAlpha(0.2);
 
       // Main Risk Inundation / Observation Cell
       const ellipse = this.viewer.entities.add({
@@ -321,10 +337,11 @@ export class LivePredictionEngine {
             semiMinorAxis: cell.radiusM * 1.25,
             semiMajorAxis: cell.radiusM * 1.25,
             material: new Cesium.ColorMaterialProperty(
-              Cesium.Color.fromCssColorString('#00b4d8').withAlpha(0.08)
+              Cesium.Color.fromCssColorString('#00b4d8').withAlpha(0.08),
             ),
             outline: true,
-            outlineColor: Cesium.Color.fromCssColorString('#00b4d8').withAlpha(0.55),
+            outlineColor:
+              Cesium.Color.fromCssColorString('#00b4d8').withAlpha(0.55),
             outlineWidth: 1.5,
             heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
           },
@@ -343,7 +360,9 @@ export class LivePredictionEngine {
           outlineWidth: 2,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
         },
-        worldText: { text: `${cell.name}\nScore: ${cell.compositeScore}/100 [${cell.compositeGrade}]\nSAR: ${cell.sarBackscatterDb} dB | LST: ${cell.lstAnomalyC}` },
+        worldText: {
+          text: `${cell.name}\nScore: ${cell.compositeScore}/100 [${cell.compositeGrade}]\nSAR: ${cell.sarBackscatterDb} dB | LST: ${cell.lstAnomalyC}`,
+        },
       });
       pinEntity.predictionCellData = cell;
       this._entities.push(pinEntity);
