@@ -239,8 +239,8 @@ export const CITY_POIS = {
     name: 'Charsadda',
     groundElevation: 298,
     viewBounds: {
-      southwest: { lat: 34.1, lng: 71.7 },
-      northeast: { lat: 34.2, lng: 71.8 },
+      southwest: { lat: 34.1, lng: 71.54 },
+      northeast: { lat: 34.23, lng: 71.8 },
     },
     pois: [
       {
