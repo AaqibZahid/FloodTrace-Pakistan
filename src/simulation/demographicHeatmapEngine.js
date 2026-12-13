@@ -197,6 +197,7 @@ export class DemographicHeatmapEngine {
       return {
         fillColor,
         outlineColor,
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         label: `${(pop / 1000000).toFixed(1)}M People`,
         badgeText: `${(pop / 1000000).toFixed(1)}M (${grade})`,
         value: pop,
@@ -233,6 +234,7 @@ export class DemographicHeatmapEngine {
       return {
         fillColor,
         outlineColor,
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         label: `${totalVulnerablePct.toFixed(1)}% Vulnerable`,
         badgeText: `${totalVulnerablePct.toFixed(1)}% (<5 & >65)`,
         value: totalVulnerablePct,
@@ -373,6 +375,7 @@ export class DemographicHeatmapEngine {
     const demo = region.demographics || {};
     const res = region.resources || {};
 
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     this._tooltipEl.innerHTML = `
       <div class="demo-tooltip-header">
         <div class="demo-tooltip-title">${region.name}</div>
