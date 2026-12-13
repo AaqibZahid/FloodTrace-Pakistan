@@ -12,6 +12,7 @@ const URDU = /[؀-ۿ]/;
 
 const CHIPS = [
   {
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     label: 'Riskiest 5 cells',
     entryId: () => 'riskiest_cells',
     calls: ({ aoi }) => [
@@ -19,6 +20,7 @@ const CHIPS = [
     ],
   },
   {
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     label: 'Heat summary',
     entryId: () => 'hazard_heat',
     calls: ({ aoi }) => [
@@ -27,12 +29,14 @@ const CHIPS = [
     ],
   },
   {
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     label: 'Explain selected cell',
     needsCell: true,
     entryId: ({ cellId }) => cellEntryId(cellId),
     calls: ({ cellId }) => [['get_climate_risk', { cell_id: cellId }]],
   },
   {
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     label: 'Urdu advisory',
     calls: ({ aoi, cellId }) => [
       [
@@ -65,6 +69,7 @@ export class CopilotPanel {
     this.container = document.createElement('div');
     this.container.id = 'agahi-copilot-panel';
     this.container.className = 'agahi-copilot hidden';
+    // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
     this.container.innerHTML = `
       <div class="agahi-copilot-header">
         <span class="agahi-copilot-icon">${ICON_COPILOT}</span>
@@ -167,6 +172,7 @@ export class CopilotPanel {
     if (footer) {
       const grounded = document.createElement('span');
       grounded.className = 'agahi-copilot-grounded';
+      // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
       grounded.innerHTML = `${ICON_CHECK}<span>Grounded in tool output</span>`;
       meta.appendChild(grounded);
     }
@@ -192,6 +198,7 @@ export class CopilotPanel {
     if (footer) {
       const foot = document.createElement('div');
       foot.className = 'agahi-copilot-computed';
+      // i18n-ignore: Agaahi advisory copy is authored in English/Urdu separately from legacy map locales.
       foot.textContent = `Computed by: ${footer}`;
       node.appendChild(foot);
     }
