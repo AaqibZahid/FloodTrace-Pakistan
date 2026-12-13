@@ -128,8 +128,14 @@ export function createMilitarySource({
   now = () => Date.now(),
 } = {}) {
   async function snapshotResponse(signal) {
-    const result = await readResponse(fetchImpl, '/api/military', { signal }, 'Military aircraft');
-    if (!result.response.ok) throw httpError(result.response, 'Military aircraft');
+    const result = await readResponse(
+      fetchImpl,
+      '/api/military',
+      { signal },
+      'Military aircraft',
+    );
+    if (!result.response.ok)
+      throw httpError(result.response, 'Military aircraft');
     return result;
   }
   return {
@@ -161,9 +167,10 @@ export function createMilitarySource({
         'Military aircraft',
       );
       if (!response.ok) throw httpError(response, 'Military aircraft');
+      const baseTimeMs = epoch(finite(payload?.timestamp) * 1000);
       return {
-        records: normalizeAircraftTrack(payload?.trace, {
-          baseTimeMs: finite(payload?.timestamp) * 1000,
+        records: baseTimeMs == null ? [] : normalizeAircraftTrack(payload?.trace, {
+          baseTimeMs,
           readsb: true,
         }),
         complete: false,
@@ -171,6 +178,7 @@ export function createMilitarySource({
     },
   };
 }
+
 export function createVesselSource({
   fetchImpl = defaultFetch,
   apiUrl = '/api/vessels',
