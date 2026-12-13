@@ -26,7 +26,7 @@ export function addWorldTextEntity(viewer, { worldText, ...options }, publish = 
       : entity.position?.getValue?.(viewer.clock?.currentTime) ?? entity.position,
     variant: 'label',
     accent: worldText.accent || '#fafafa',
-    distance: { near: 0, far: 5_000_000 },
+    maxDistance: 5_000_000,
   };
   state.entries.set(entity, entry);
   records.set(entity, { state, entry });
