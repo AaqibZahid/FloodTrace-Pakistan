@@ -1,3 +1,4 @@
+import { addWorldTextEntity } from '../overlays/entityWorldText.js';
 /**
  * @module simulation/demographicHeatmapEngine
  * @description Dynamic Demographic & Risk Heatmap Engine for Pakistan.
@@ -129,7 +130,7 @@ export class DemographicHeatmapEngine {
 
       // Center Pin / Value Label
       const [cLat, cLon] = reg.center;
-      const label = this.viewer.entities.add({
+      const label = addWorldTextEntity(this.viewer, {
         name: `Label: ${reg.name}`,
         position: Cesium.Cartesian3.fromDegrees(cLon, cLat, 450),
         point: {
@@ -139,22 +140,7 @@ export class DemographicHeatmapEngine {
           outlineWidth: 2,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
         },
-        label: {
-          text: `${reg.name}\n${metric.badgeText}`,
-          font: '600 11.5px "Space Grotesk", sans-serif',
-          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-          fillColor: Cesium.Color.WHITE,
-          outlineColor: Cesium.Color.fromCssColorString('#17171c'),
-          outlineWidth: 3,
-          showBackground: true,
-          backgroundColor: Cesium.Color.fromCssColorString('#17171c').withAlpha(0.88),
-          backgroundPadding: new Cesium.Cartesian2(8, 5),
-          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-          pixelOffset: new Cesium.Cartesian2(0, -12),
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          scaleByDistance: new Cesium.NearFarScalar(1.0e3, 1.0, 5.0e6, 0.4),
-          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0.0, 4.5e6),
-        },
+        worldText: { text: `${reg.name}\n${metric.badgeText}` },
       });
 
       label.demographicData = {
