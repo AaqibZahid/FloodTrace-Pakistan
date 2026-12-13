@@ -38,7 +38,10 @@ export function addWorldTextEntity(viewer, { worldText, ...options }, publish = 
 export function setWorldText(entity, text) {
   const record = records.get(entity);
   if (!record || !record.state.entries.has(entity)) return;
-  const [title, ...details] = String(text ?? '').split('\n');
+  const copy = String(text ?? '');
+  if (copy === record.text) return;
+  record.text = copy;
+  const [title, ...details] = copy.split('\n');
   Object.assign(record.entry, { title, details });
   record.state.refresh();
 }
