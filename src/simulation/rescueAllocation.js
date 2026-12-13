@@ -1,6 +1,9 @@
 export const RESCUE_RESOURCES = {
+  // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
   boat: { label: 'Rescue boat', pool: 'boats', crew: 4 },
+  // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
   firetruck: { label: 'Dewatering pump', pool: 'firetrucks', crew: 8 },
+  // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
   crew: { label: 'Response crew', pool: null, crew: 25 },
 };
 

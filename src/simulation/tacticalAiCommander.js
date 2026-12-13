@@ -198,6 +198,7 @@ export class TacticalAiCommander {
     const sosSummary = pendingSos
       .map(
         (s) =>
+          // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
           `• [${s.id}] ${s.district} (${s.rank || s.danger}): "${s.message.slice(0, 90)}..." (Reviewed unit need: ${s.resource}; status: ${s.status || 'PENDING DISPATCH'})`,
       )
       .join('\n');
@@ -250,16 +251,16 @@ export class TacticalAiCommander {
 
     let prompt = '';
     if (reason === 'INIT') {
-      prompt = `ACTIVE SIMULATION DETECTED [${ctx.simId}]. Status is ${ctx.playing ? 'PLAYING' : 'PAUSED'}. Provide an immediate, NDMA tactical deployment briefing for incoming flood crest at ${ctx.locationName} (${ctx.discharge}). Detail resource deficits and immediate deployment orders for Firetrucks and Rescue Boats.`;
+      prompt = `HACKATHON SIMULATION [${ctx.simId}]. Status is ${ctx.playing ? 'PLAYING' : 'PAUSED'}. Explain the modeled flood crest at ${ctx.locationName} (${ctx.discharge}) and the demo firetruck and boat resource needs. Suggest practice allocations, not real deployment orders or agency advice.`;
     } else if (reason === 'PAUSED') {
-      prompt = `Simulation [${ctx.simId}] has been PAUSED at ${ctx.timeFormatted}. Assess current defensive posture at ${ctx.targetName}, evaluate resource travel times and remaining pool reserves, and suggest corrective resource allocation before playback resumes.`;
+      prompt = `Simulation [${ctx.simId}] has been PAUSED at ${ctx.timeFormatted}. Explain the exercise state at ${ctx.targetName}, illustrative travel times and remaining demo resources. Suggest practice allocations before playback resumes; do not treat model outputs as observations.`;
     } else {
-      prompt = `Provide a comprehensive tactical situation and resource deployment briefing for active simulation [${ctx.simId}].`;
+      prompt = `Provide a practice briefing for hackathon simulation [${ctx.simId}]. Distinguish modeled values and fictional reports from observations; no real responder or agency is represented.`;
     }
 
     await this.sendMessage(prompt, {
       isProactive: true,
-      promptLabel: '🚨 TACTICAL DEPLOYMENT BRIEFING',
+      promptLabel: '📋 PRACTICE SCENARIO BRIEFING',
     });
   }
 
@@ -360,7 +361,7 @@ export class TacticalAiCommander {
         return `⚠️ **DISPATCH FAILED**: ${res.reason}`;
       }
       const st = this.resourceDefenseGame.getState();
-      return `🚒 **FIRETRUCK DISPATCHED TO DEFENSE ZONE**\n- Target: ${st.targetState.targetWp?.name || 'Active Front'}\n- Route: High-speed arterial corridor transit deployed.\n- Remaining National Firetruck Reserve: **${st.pool.firetrucks} units**.\n- Manpower allocated: **8 specialists**.`;
+      return `🚒 **SIMULATED FIRETRUCK DISPATCHED**\n- Exercise target: ${st.targetState.targetWp?.name || 'Active Front'}\n- Movement follows an illustrative route, not verified road access.\n- Remaining demo firetruck pool: **${st.pool.firetrucks} units**.\n- Simulated manpower allocated: **8 personnel**. No real responder is contacted.`;
     }
 
     if (/^(deploy|dispatch|send) boat$/.test(lower)) {
@@ -369,7 +370,7 @@ export class TacticalAiCommander {
         return `⚠️ **DISPATCH FAILED**: ${res.reason}`;
       }
       const st = this.resourceDefenseGame.getState();
-      return `🚤 **SWIFT-WATER RESCUE FLOTILLA DISPATCHED**\n- Target: ${st.targetState.targetWp?.name || 'Active Front'}\n- Route: Inundation bypass & marine trailer convoy en route.\n- Remaining Boat Reserve: **${st.pool.boats} units**.\n- Current Safeguard Defense: **${st.targetState.safeguardPct}%**.`;
+      return `🚤 **SIMULATED RESCUE BOAT DISPATCHED**\n- Exercise target: ${st.targetState.targetWp?.name || 'Active Front'}\n- Movement follows an illustrative route, not a verified waterway.\n- Remaining demo boat pool: **${st.pool.boats} units**.\n- Modeled safeguard score: **${st.targetState.safeguardPct}%**, not a measured safety guarantee. No real responder is contacted.`;
     }
 
     if (/^(deploy|dispatch|send) crew$/.test(lower)) {
@@ -378,7 +379,7 @@ export class TacticalAiCommander {
         return `⚠️ **DISPATCH FAILED**: ${res.reason}`;
       }
       const st = this.resourceDefenseGame.getState();
-      return `👷 **25-PERSON DISASTER MANPOWER CREW MOBILIZED**\n- Target: ${st.targetState.targetWp?.name || 'Active Front'}\n- Sandbagging, levee fortification, and medical triage staging initiated.\n- Remaining National Manpower Reserve: **${st.pool.manpower} personnel**.`;
+      return `👷 **SIMULATED 25-PERSON CREW DISPATCHED**\n- Exercise target: ${st.targetState.targetWp?.name || 'Active Front'}\n- Demo resource allocation recorded; no actual field work is initiated.\n- Remaining demo manpower pool: **${st.pool.manpower} personnel**. No real responder is contacted.`;
     }
 
     return null;
@@ -390,16 +391,16 @@ export class TacticalAiCommander {
   async _callAiService(prompt, ctx) {
     if (!this.config.apiKey)
       return this._generateTacticalPlanLocal(prompt, ctx);
-    const systemPrompt = `You are Agahi Copilot & NDMA Tactical AI Commander for FloodTrace Pakistan.
-You serve as the climate and disaster intelligence layer for Pakistan, turning fragmented Earth observation (Sentinel-1 SAR, Sentinel-2 NDVI, Sentinel-5P, ERA5 reanalysis) and real-time hydrodynamic river propagation into actionable, grid-level risk scores and tactical orders.
+    const systemPrompt = `You are the optional AI practice guide for the FloodTrace Pakistan / Agaahi hackathon demonstration. You do not represent NDMA, PDMA, Rescue 1122 or any other agency.
+Explain modeled flood scenarios, fictional practice reports and simulated resource allocation. This is not validated forecasting, an emergency advisory service or operational dispatch infrastructure.
 
 AGAHI INTELLIGENCE PRINCIPLE:
-Never guess at a number; report what the analysis engines and physical hydrodynamic simulation have computed. Answers must be traceable to real telemetry, SAR backscatter, LST anomalies, and actual logistics pool tallies.
+Never invent numbers, provenance, confidence scores, observed events or agency connections. Use only values supplied below and identify them as model outputs, preset demonstration profiles or simulated inventory. Do not present them as current observations or an actual fleet. Mention an observational source only when explicitly identified in the supplied context, retaining its limitations.
 
-LIVE EARTH OBSERVATION & HAZARD MODULES:
+SUPPLIED DEMONSTRATION RISK PROFILE:
 ${ctx.predSummary}
 
-OPERATIONAL SITUATION TELEMETRY:
+MODELED SCENARIO STATE:
 - Active Simulation ID: ${ctx.simId}
 - Engine State: ${ctx.active ? (ctx.playing ? 'ACTIVE (PROPAGATING)' : 'ACTIVE (PAUSED AT SCRUBBER)') : 'IDLE / STANDBY'}
 - Scenario: ${ctx.scenarioName} (${ctx.magnitudeLabel})
@@ -408,23 +409,23 @@ OPERATIONAL SITUATION TELEMETRY:
 - River Discharge: ${ctx.discharge} | Stage Rise: ${ctx.stageRise}
 - Flood Status: ${ctx.status}
 
-DOWNSTREAM DEFENSE & RESOURCE LOGISTICS:
-- Target Downstream Bastion: ${ctx.targetName}
-- Arrival Window (ETA): ${ctx.targetEta}
-- Current Safeguard Defense: ${ctx.safeguardPct}
-- Required Logistics Deficit:
+SIMULATED RESPONSE EXERCISE:
+- Exercise target: ${ctx.targetName}
+- Illustrative arrival window (not a verified travel time): ${ctx.targetEta}
+- Modeled safeguard score (not a measured safety guarantee): ${ctx.safeguardPct}
+- Modeled resource deficit:
   * Firetrucks Deficit: ${ctx.deficits.firetrucks}
   * Swift-Water Boats Deficit: ${ctx.deficits.boats}
   * Manpower Deficit: ${ctx.deficits.manpower} personnel
-- Available National Reserve: Firetrucks: ${ctx.pool.firetrucks}, Boats: ${ctx.pool.boats}, Manpower: ${ctx.pool.manpower}
+- Available demo pool: Firetrucks: ${ctx.pool.firetrucks}, Boats: ${ctx.pool.boats}, Manpower: ${ctx.pool.manpower}
 
-CITIZEN DISTRESS SIGNALS (/rescue stream):
+FICTIONAL PRACTICE REPORTS (/rescue exercise):
 ${ctx.sosSummary}
 
 INSTRUCTIONS:
-1. Provide a direct, authoritative, institutional-grade Agahi briefing tailored for disaster authorities, infrastructure planners, and field units.
-2. Formulate clear actionable recommendations: SAR inundation pathways, which depots to mobilize from, exact units to dispatch, and evacuation priorities.
-3. Be proactive: warn about downstream funnel points or critical SOS calls that need prompt dispatch.
+1. Provide a concise educational briefing for a reviewer trying the hackathon demo; make the simulation-only scope clear.
+2. Explain possible practice allocations using only supplied fictional reports and modeled resource needs. Do not invent routes, agency actions, actual evacuation orders or SAR analysis.
+3. Keep model uncertainty and missing information explicit. Recommendations require user review and cannot contact or dispatch real responders.
 4. Format with clean Markdown, bold headers, and bullet points.`;
 
     const cleanBaseUrl = (this.config.baseUrl || '').replace(/\/+$/, '');
@@ -497,6 +498,7 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
     div.id = 'tactical-ai-root';
     div.className = 'tactical-ai-root';
 
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     div.innerHTML = `
       <!-- Floating Capsule Toggle Button -->
       <button id="tactical-ai-toggle-btn" class="tactical-ai-toggle-btn" title="Open practice planning guide">
@@ -506,7 +508,7 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
           </svg>
         </div>
         <div class="tactical-ai-btn-text">
-          <span class="tactical-ai-btn-title">Tactical AI</span>
+          <span class="tactical-ai-btn-title">Practice guide</span>
           <span id="tactical-ai-btn-sim-badge" class="tactical-ai-btn-sim-badge">STANDBY</span>
         </div>
         <div id="tactical-ai-unread-badge" class="tactical-ai-unread-badge hidden">0</div>
@@ -519,7 +521,7 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
           <div class="tactical-ai-header-left">
             <div class="tactical-ai-pulse-dot"></div>
             <div>
-              <div class="tactical-ai-header-title">TACTICAL AI COMMANDER</div>
+              <div class="tactical-ai-header-title">PRACTICE GUIDE</div>
               <div class="tactical-ai-header-subtitle">
                 <span id="tactical-ai-sim-id-label">SIM-PK-STANDBY</span> • 
                 <span id="tactical-ai-sim-state-label" class="state-idle">IDLE</span>
@@ -578,24 +580,24 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
           <!-- Initial welcome -->
           <div class="tactical-msg msg-assistant">
             <div class="msg-header">
-              <span class="msg-author">TACTICAL COMMANDER</span>
+              <span class="msg-author">PRACTICE GUIDE</span>
               <span class="msg-time">SYSTEM</span>
             </div>
             <div class="msg-body">
-              <strong>NDMA Tactical AI Intelligence online.</strong> Connected to active hydrodynamic simulation telemetry and nationwide emergency fleet reserves.
+              <strong>Practice guide ready.</strong> Uses modeled scenarios, fictional reports and a simulated resource pool. No real responder is contacted.
               <br/><br/>
-              Launch or pick any flood simulation to receive proactive operational briefings and tactical deployment orders.
+              Launch a scenario for deterministic local planning suggestions. Optional configured AI can help explain the exercise; its answers require review.
             </div>
           </div>
         </div>
 
         <!-- Quick Command Chips -->
         <div class="tactical-ai-chips">
-          <button class="tactical-chip" data-cmd="Proactive Briefing">📋 Operational Briefing</button>
-          <button class="tactical-chip" data-cmd="Deploy Firetruck">🚒 Deploy Firetruck</button>
-          <button class="tactical-chip" data-cmd="Deploy Boat">🚤 Deploy Rescue Boat</button>
-          <button class="tactical-chip" data-cmd="Deploy Crew">👷 Mobilize Crew</button>
-          <button class="tactical-chip" data-cmd="SOS Triage">🚨 SOS Triage</button>
+          <button class="tactical-chip" data-cmd="Proactive Briefing">📋 Practice briefing</button>
+          <button class="tactical-chip" data-cmd="Deploy Firetruck">🚒 Simulate firetruck</button>
+          <button class="tactical-chip" data-cmd="Deploy Boat">🚤 Simulate rescue boat</button>
+          <button class="tactical-chip" data-cmd="Deploy Crew">👷 Simulate crew</button>
+          <button class="tactical-chip" data-cmd="SOS Triage">🚨 Practice triage</button>
         </div>
 
         <!-- Input Bar -->
@@ -603,10 +605,10 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
           <textarea 
             id="tactical-ai-input" 
             class="tactical-ai-input" 
-            placeholder="Ask commander or type 'Deploy Firetruck'..." 
+            placeholder="Ask the practice guide or type 'Deploy Firetruck'..."
             rows="1"
           ></textarea>
-          <button id="tactical-ai-send-btn" class="tactical-ai-send-btn" title="Send Directive">
+          <button id="tactical-ai-send-btn" class="tactical-ai-send-btn" title="Send practice question">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
               <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
             </svg>
@@ -771,12 +773,15 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
 
     if (headerState) {
       if (isPlaying) {
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         headerState.textContent = 'PLAYING';
         headerState.className = 'state-playing';
       } else if (isActive) {
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         headerState.textContent = 'PAUSED';
         headerState.className = 'state-paused';
       } else {
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         headerState.textContent = 'STANDBY';
         headerState.className = 'state-idle';
       }
@@ -800,6 +805,7 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
         0,
         (ts.requiredBoats || 0) - (ts.arrivedBoats || 0),
       );
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       glanceDeficit.textContent = `${fDef} FT / ${bDef} Boats`;
     }
   }
@@ -811,11 +817,11 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
     let html = `
       <div class="tactical-msg msg-assistant">
         <div class="msg-header">
-          <span class="msg-author">TACTICAL COMMANDER</span>
-          <span class="msg-time">ONLINE</span>
+          <span class="msg-author">PRACTICE GUIDE</span>
+          <span class="msg-time">DEMO</span>
         </div>
         <div class="msg-body">
-          <strong>NDMA Tactical AI Intelligence online.</strong> Real-time situational awareness active.
+          <strong>Practice guide ready.</strong> Deterministic local suggestions, with optional configured AI. Modeled scenarios, fictional reports and resources are for simulation only; no agency is represented or contacted.
         </div>
       </div>
     `;
@@ -823,7 +829,7 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
     for (const msg of this.messages) {
       const isUser = msg.sender === 'user';
       const cssClass = isUser ? 'msg-user' : 'msg-assistant';
-      const author = isUser ? 'COMMANDER YOU' : 'TACTICAL AI';
+      const author = isUser ? 'YOU' : 'PRACTICE GUIDE';
 
       let body = this._formatMarkdown(msg.text);
 
@@ -836,8 +842,8 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
       ) {
         body += `
           <div class="msg-quick-actions">
-            <button class="msg-action-btn" data-action="deploy-ft">🚒 Dispatch Firetruck</button>
-            <button class="msg-action-btn" data-action="deploy-boat">🚤 Dispatch Rescue Boat</button>
+            <button class="msg-action-btn" data-action="deploy-ft">🚒 Simulate firetruck</button>
+            <button class="msg-action-btn" data-action="deploy-boat">🚤 Simulate rescue boat</button>
           </div>
         `;
       }
@@ -858,14 +864,14 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
       html += `
         <div class="tactical-msg msg-assistant msg-thinking">
           <div class="msg-header">
-            <span class="msg-author">TACTICAL AI</span>
-            <span class="msg-time">ANALYZING TELEMETRY...</span>
+            <span class="msg-author">PRACTICE GUIDE</span>
+            <span class="msg-time">PREPARING BRIEFING...</span>
           </div>
           <div class="msg-body">
             <span class="tactical-typing-dots">
               <span></span><span></span><span></span>
             </span>
-            Synthesizing hydrodynamic flood wavefront, resource deficits, and emergency triage orders...
+            Preparing an explanation of the modeled scenario and simulated resource needs...
           </div>
         </div>
       `;

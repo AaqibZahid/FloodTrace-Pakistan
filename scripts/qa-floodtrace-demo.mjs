@@ -17,6 +17,7 @@ const browser = await puppeteer.launch({
   executablePath,
   args: ['--no-sandbox', '--disable-dev-shm-usage'],
 });
+const TILE_PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWMIyikHAAJJATbAR49fAAAAAElFTkSuQmCC';
 const checks = [];
 const check = (name, value) => {
   assert.ok(value, name);
@@ -25,7 +26,23 @@ const check = (name, value) => {
 };
 try {
   const page = await browser.newPage();
+  const headerBrandClearOfSearch = () =>
+    page.evaluate(() => {
+      const brand = document.querySelector('.cd-brand').getBoundingClientRect();
+      const logo = document.querySelector('.cd-logo').getBoundingClientRect();
+      const search = document.querySelector('.cd-search-slot').getBoundingClientRect();
+      return brand.right <= search.left && logo.right <= brand.right;
+    });
   page.setDefaultTimeout(60000);
+  check(
+    'fixture map tiles decode in the browser',
+    await page.evaluate((png) => new Promise((resolve) => {
+      const image = new Image();
+      image.onload = () => resolve(image.naturalWidth === 1 && image.naturalHeight === 1);
+      image.onerror = () => resolve(false);
+      image.src = 'data:image/png;base64,' + png;
+    }), TILE_PNG),
+  );
   await page.setViewport({ width: 1280, height: 900 });
   const errors = [];
   const submissions = [];
@@ -84,7 +101,7 @@ try {
         contentType: 'image/png',
         headers: { 'access-control-allow-origin': '*' },
         body: Buffer.from(
-          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jg1sAAAAASUVORK5CYII=',
+          TILE_PNG,
           'base64',
         ),
       });
@@ -128,6 +145,7 @@ try {
   }
   await page.waitForFunction(() => window.__godsEyeView, { timeout: 180000 });
   check('dark dashboard theme is active', await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sc-background').trim() === '#09090b'));
+  check('desktop branding stays clear of search', await headerBrandClearOfSearch());
   await new Promise((resolve) => setTimeout(resolve, 4500));
   check(
     'new entry suppresses the legacy mission overlay',
@@ -157,6 +175,18 @@ try {
     'normal entry starts actual map',
     await page.evaluate(() => !!window.demoComponents.scene.viewer),
   );
+  check('shared map label canvas is visible', await page.$eval(
+    '#world-overlay-root', (el) => getComputedStyle(el).display !== 'none',
+  ));
+  const toolsVisible = () => page.$eval('#right-context-rail',
+    (el) => getComputedStyle(el).display !== 'none');
+  check('secondary map tools start hidden', !(await toolsVisible()));
+  await page.click('#cd-tab-more');
+  await page.click('.cd-more-menu [data-act="tools"]');
+  check('More reveals working map tools', await toolsVisible());
+  await page.click('#cd-tab-more');
+  await page.click('.cd-more-menu [data-act="tools"]');
+  check('secondary map tools can be hidden again', !(await toolsVisible()));
   const camera = () =>
     page.evaluate(async () => {
       const { readCameraTargetFrame } =
@@ -352,6 +382,7 @@ try {
   );
   await page.setViewport({ width: 390, height: 844 });
   await new Promise((resolve) => setTimeout(resolve, 300));
+  check('mobile branding stays clear of search', await headerBrandClearOfSearch());
   check(
     'narrow-screen navigation fits viewport',
     await page.$eval('#gmaps-nav-capsule', (el) => {

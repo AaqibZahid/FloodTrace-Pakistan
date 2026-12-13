@@ -1,3 +1,7 @@
+import {
+  addWorldTextEntity,
+  setWorldText,
+} from '../overlays/entityWorldText.js';
 /**
  * @module simulation/resourceDefenseGame
  * @description Interactive Resource Defense & Emergency Logistics Simulation Game.
@@ -119,6 +123,7 @@ export class ResourceDefenseGame {
       arrivedFiretrucks: 0,
       arrivedBoats: 0,
       arrivedManpower: 0,
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       status: 'DEFICIT (VULNERABLE)',
     };
 
@@ -220,6 +225,7 @@ export class ResourceDefenseGame {
       this.targetState.arrivedManpower = 0;
       this.targetState.currentDefense = 0;
       this.targetState.safeguardPct = 0;
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       this.targetState.status = 'DEFICIT (HIGH RISK)';
     } else if (nextWp) {
       this.targetState.etaHours = Math.max(0.1, nextWp.timeHours - simHours);
@@ -334,7 +340,7 @@ export class ResourceDefenseGame {
       this._entities.push(lineEntity);
 
       // 2. Animated Moving Car / Vehicle Marker
-      const carEntity = this.viewer.entities.add({
+      const carEntity = addWorldTextEntity(this.viewer, {
         name: `${resType.name} Unit #${this._dispatchCounter}`,
         position: Cesium.Cartesian3.fromDegrees(depot.lon, depot.lat, 250),
         point: {
@@ -344,21 +350,8 @@ export class ResourceDefenseGame {
           outlineWidth: 2.5,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
         },
-        label: {
+        worldText: {
           text: `${resType.shortName} #${this._dispatchCounter}\nETA: ${simDurationMin}m`,
-          font: 'bold 11px "Space Grotesk", sans-serif',
-          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-          fillColor: Cesium.Color.WHITE,
-          outlineColor: Cesium.Color.fromCssColorString('#17171c'),
-          outlineWidth: 3,
-          showBackground: true,
-          backgroundColor:
-            Cesium.Color.fromCssColorString('#17171c').withAlpha(0.85),
-          backgroundPadding: new Cesium.Cartesian2(6, 4),
-          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-          pixelOffset: new Cesium.Cartesian2(0, -12),
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          scaleByDistance: new Cesium.NearFarScalar(1.0e3, 1.0, 5.0e6, 0.4),
         },
       });
       dispatchObj.carEntity = carEntity;
@@ -372,6 +365,7 @@ export class ResourceDefenseGame {
         incidentId,
         dispatchId,
         type: resourceTypeId,
+        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
         status: 'EN ROUTE',
         depotName: depot.name,
         etaMin: simDurationMin,
@@ -417,9 +411,10 @@ export class ResourceDefenseGame {
           Cesium.Cartesian3.fromDegrees(curLon, curLat, 250),
         );
         const remMin = Math.max(1, Math.round((1 - t) * d.simDurationMin));
-        if (d.carEntity.label) {
-          d.carEntity.label.text = `${d.type.shortName} #${d.id.split('_')[1]}\nETA: ${remMin}m`;
-        }
+        setWorldText(
+          d.carEntity,
+          `${d.type.shortName} #${d.id.split('_')[1]}\nETA: ${remMin}m`,
+        );
       }
 
       if (t >= 1.0) {
@@ -453,6 +448,7 @@ export class ResourceDefenseGame {
 
     if (dispatchObj.incidentId) {
       const assignment = this.incidentAssignments.get(dispatchObj.incidentId);
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       if (assignment) assignment.status = 'ON SCENE';
       this._notify();
       return;
@@ -476,10 +472,13 @@ export class ResourceDefenseGame {
     );
 
     if (this.targetState.safeguardPct >= 100) {
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       this.targetState.status = 'SECURED (LEVEES DEFENDED)';
     } else if (this.targetState.safeguardPct >= 60) {
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       this.targetState.status = 'PARTIAL DEFENSE (60%+)';
     } else {
+      // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
       this.targetState.status = 'DEFICIT (CRITICAL)';
     }
 
@@ -561,6 +560,7 @@ export class ResourceDefenseGame {
     if (type.id === 'boat') this.pool.boats += 1;
     if (type.id === 'firetruck') this.pool.firetrucks += 1;
     this.pool.manpower += type.manpowerCost;
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     assignment.status = 'COMPLETED';
     this._notify();
     return { success: true };

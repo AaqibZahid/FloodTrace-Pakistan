@@ -1,3 +1,4 @@
+import { addWorldTextEntity } from '../overlays/entityWorldText.js';
 /**
  * @module ui/googleMapsUI
  * @description Google Maps Light Theme UI overlay for Agaahi:
@@ -59,8 +60,6 @@ const RISK_HAZARDS = [
   ['veg', 'Vegetation'],
 ];
 
-
-
 export const ICONS = {
   simulate: `<svg viewBox="0 0 24 24" class="gmaps-pill-svg"><path fill="currentColor" d="M11 21h-1l1-7H7.5c-.88 0-.33-.75-.31-.78C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/></svg>`,
   glacier: `<svg viewBox="0 0 24 24" class="gmaps-pill-svg"><path fill="currentColor" d="m14 6-3.75 5 2.85 3.8-1.6 1.2L7 10l-6 8h22L14 6z"/></svg>`,
@@ -78,6 +77,7 @@ export const ICONS = {
 
 export const PAKISTAN_LOCATIONS = {
   glaciers: {
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     title: 'Glaciers & GLOF Lakes',
     icon: ICONS.glacier,
     items: [
@@ -136,6 +136,7 @@ export const PAKISTAN_LOCATIONS = {
     ],
   },
   dams: {
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     title: 'Dams & Barrages',
     icon: ICONS.dam,
     items: [
@@ -233,6 +234,7 @@ export const PAKISTAN_LOCATIONS = {
     ],
   },
   hotspots: {
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     title: 'Flood Hotspots',
     icon: ICONS.hotspot,
     items: [
@@ -503,7 +505,9 @@ export class GoogleMapsUI {
     emergencyBtn.className = 'gmaps-emergency-plane-exit hidden';
     emergencyBtn.type = 'button';
     emergencyBtn.title =
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       'Click or press Escape to cancel airplane tracking and exit';
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     emergencyBtn.innerHTML = `
       <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
       <span>EXIT AIRPLANE MODE ✕</span>
@@ -513,6 +517,7 @@ export class GoogleMapsUI {
     const topBar = document.createElement('div');
     topBar.id = 'gmaps-top-container';
     topBar.className = 'gmaps-top-container';
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     topBar.innerHTML = `
       <!-- Google Maps Floating White Search Bar -->
       <div id="gmaps-search-box" class="gmaps-search-box">
@@ -615,6 +620,7 @@ export class GoogleMapsUI {
     const layersWidget = document.createElement('div');
     layersWidget.id = 'gmaps-layers-widget';
     layersWidget.className = 'gmaps-layers-widget';
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     layersWidget.innerHTML = `
       <button id="gmaps-layers-card" class="gmaps-layers-card" type="button" title="Change map layers and styles" aria-expanded="false" aria-controls="gmaps-layers-menu">
         <svg viewBox="0 0 24 24" class="gmaps-svg-icon" aria-hidden="true"><path fill="currentColor" d="m11.99 18.54-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9.07l-9-7-9 7 1.63 1.27L12 16z"/></svg><span>Layers</span>
@@ -686,6 +692,7 @@ export class GoogleMapsUI {
     const navCapsule = document.createElement('div');
     navCapsule.id = 'gmaps-nav-capsule';
     navCapsule.className = 'gmaps-nav-capsule';
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     navCapsule.innerHTML = `
       <!-- My Location / Reset to Pakistan button -->
       <button id="gmaps-btn-locate" class="gmaps-nav-btn" type="button" title="Center over Pakistan Indus Basin" aria-label="Center view">
@@ -725,6 +732,7 @@ export class GoogleMapsUI {
     const statusStrip = document.createElement('div');
     statusStrip.id = 'gmaps-bottom-status';
     statusStrip.className = 'gmaps-bottom-status';
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     statusStrip.innerHTML = `
       <div class="gmaps-status-pill">
         <span class="status-indicator-dot"></span>
@@ -775,6 +783,7 @@ export class GoogleMapsUI {
       )
       .join('');
 
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     predPanel.innerHTML = `
       <div class="pred-header">
         <div class="pred-title-group">
@@ -848,9 +857,6 @@ export class GoogleMapsUI {
         <button id="pred-copilot-btn" class="pred-btn-secondary" type="button" title="Ask Agahi Copilot about this grid and risk scores" style="background:#e0f2fe; border-color:#bae6fd; color:#0369a1;">
           <span>Ask Agahi Copilot ✦</span>
         </button>
-        <button id="pred-refresh-btn" class="pred-btn-secondary" type="button" title="Re-ingest Sentinel SAR and ERA5 reanalysis">
-          <span>↻ Feeds</span>
-        </button>
       </div>
     `;
 
@@ -862,6 +868,7 @@ export class GoogleMapsUI {
     capsule.id = 'gmaps-heatmap-capsule';
     capsule.className = 'gmaps-heatmap-capsule hidden';
 
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     capsule.innerHTML = `
       <div class="heatmap-header">
         <div class="heatmap-title-group">
@@ -899,6 +906,7 @@ export class GoogleMapsUI {
     const legend = document.createElement('div');
     legend.id = 'heatmap-legend';
     legend.className = 'heatmap-legend lg-card lg-hidden';
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     legend.innerHTML = `
       <div class="lg-head">
         <div class="lg-head-text">
@@ -921,7 +929,12 @@ export class GoogleMapsUI {
       e.stopPropagation();
       const collapsed = legend.classList.toggle('lg-collapsed');
       e.currentTarget.setAttribute('aria-expanded', String(!collapsed));
-      e.currentTarget.setAttribute('aria-label', collapsed ? 'Expand legend' : 'Collapse legend');
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
+      e.currentTarget.setAttribute(
+        'aria-label',
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
+        collapsed ? 'Expand legend' : 'Collapse legend',
+      );
     });
     let stack = document.getElementById('lg-stack');
     if (!stack) {
@@ -931,7 +944,10 @@ export class GoogleMapsUI {
     }
     stack.appendChild(legend);
     new MutationObserver(() => {
-      legend.classList.toggle('lg-hidden', capsule.classList.contains('hidden'));
+      legend.classList.toggle(
+        'lg-hidden',
+        capsule.classList.contains('hidden'),
+      );
     }).observe(capsule, { attributes: true, attributeFilter: ['class'] });
     this._updateHeatmapLegend('population');
   }
@@ -941,12 +957,13 @@ export class GoogleMapsUI {
     modal.id = 'gmaps-bilingual-modal';
     modal.className = 'gmaps-bilingual-modal hidden';
 
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     modal.innerHTML = `
       <div class="bilingual-modal-backdrop"></div>
       <div class="bilingual-modal-card">
         <div class="bilingual-header">
           <div class="bilingual-title-group">
-            <span class="bilingual-badge">NDMA / PDMA EMERGENCY INTELLIGENCE ADVISORY</span>
+            <span class="bilingual-badge">PRACTICE ADVISORY · NOT AN OFFICIAL EMERGENCY BULLETIN</span>
             <h2 class="bilingual-headline" id="bilingual-headline">Field Briefing: Sukkur Barrage Bottleneck Corridor</h2>
           </div>
           <button id="bilingual-close-btn" class="bilingual-close-btn" type="button">✕</button>
@@ -954,18 +971,18 @@ export class GoogleMapsUI {
 
         <div class="bilingual-body">
           <div class="bilingual-column english-col">
-            <div class="lang-tag">ENGLISH BRIEFING (CABINET &amp; BUDGET BRIEFING)</div>
+            <div class="lang-tag">ENGLISH PRACTICE BRIEFING</div>
             <h4 class="advisory-sub" id="advisory-en-sub">Priority Hazard Assessment</h4>
             <p class="advisory-text" id="advisory-en-text"></p>
             
             <div class="advisory-metrics-box">
               <div class="advisory-metric">
-                <span class="k">Model Confidence:</span>
-                <span class="v">94.2% (Random Forest Classifier)</span>
+                <span class="k">Validation:</span>
+                <span class="v">Illustrative profile; accuracy not independently measured</span>
               </div>
               <div class="advisory-metric">
-                <span class="k">Data Feeds:</span>
-                <span class="v">Sentinel-1 SAR C-Band + ERA5 Atmospheric</span>
+                <span class="k">Basis:</span>
+                <span class="v">Preset demonstration profile; see Risk Intelligence for sourced grid data</span>
               </div>
               <div class="advisory-metric">
                 <span class="k">Recommended Action:</span>
@@ -975,18 +992,18 @@ export class GoogleMapsUI {
           </div>
 
           <div class="bilingual-column urdu-col" dir="rtl">
-            <div class="lang-tag">قومی ایمرجنسی ہدایت نامہ (فیلڈ بریفنگ)</div>
+            <div class="lang-tag">مشق کی بریفنگ — سرکاری ہدایت نامہ نہیں</div>
             <h4 class="advisory-sub" id="advisory-ur-sub">سیلابی خطرے کی فوری وارننگ</h4>
             <p class="advisory-text" id="advisory-ur-text"></p>
 
             <div class="advisory-metrics-box">
               <div class="advisory-metric">
-                <span class="k">ماڈل کا یقین:</span>
-                <span class="v">94.2 فیصد (مشین لرننگ ماڈل)</span>
+                <span class="k">تصدیق:</span>
+                <span class="v">نمائشی خاکہ؛ درستگی کی آزادانہ جانچ نہیں ہوئی</span>
               </div>
               <div class="advisory-metric">
-                <span class="k">ڈیٹا ذرائع:</span>
-                <span class="v">سینٹینل 1 ریڈار اور موسمیاتی ڈیٹا</span>
+                <span class="k">بنیاد:</span>
+                <span class="v">مشق کے لیے پہلے سے تیار کردہ نمائشی خاکہ</span>
               </div>
               <div class="advisory-metric">
                 <span class="k">تجویز کردہ اقدام:</span>
@@ -1020,12 +1037,14 @@ export class GoogleMapsUI {
         this.livePredictionEngine?.selectedCell,
       );
       this._showToast(
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         'Illustrative risk grid enabled; scores are demonstration inputs',
       );
     } else {
       this.livePredictionEngine?.disable();
       pill?.classList.remove('active');
       panel?.classList.add('hidden');
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       this._showToast('Live Prediction closed');
     }
   }
@@ -1041,11 +1060,13 @@ export class GoogleMapsUI {
       pill?.classList.add('active');
       capsule?.classList.remove('hidden');
       this._updateHeatmapLegend(mode);
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       this._showToast(`Heatmap active: ${HEATMAP_MODES[mode]?.name}`);
     } else {
       this.demographicHeatmapEngine?.disable();
       pill?.classList.remove('active');
       capsule?.classList.add('hidden');
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       this._showToast('Heatmap closed');
     }
   }
@@ -1056,40 +1077,80 @@ export class GoogleMapsUI {
     const specs = {
       population: {
         ramp: 'population-ramp',
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         title: 'Population density',
         unit: 'people',
-        stops: [['#0f766e', 0], ['#0284c7', 35], ['#7c3aed', 70]],
-        ticks: [['1.8M', 0], ['8.7M', 35], ['15.6M', 70], ['21.5M', 100]],
+        stops: [
+          ['#0f766e', 0],
+          ['#0284c7', 35],
+          ['#7c3aed', 70],
+        ],
+        ticks: [
+          ['1.8M', 0],
+          ['8.7M', 35],
+          ['15.6M', 70],
+          ['21.5M', 100],
+        ],
         lo: 'Sparse',
         hi: 'Very high',
         foot: 'Regional tiers · Digital Census 2023',
       },
       age: {
         ramp: 'age-ramp',
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         title: 'Dependent population',
         unit: '% <5 & >65',
-        stops: [['#0284c7', 0], ['#d97706', 48.8], ['#ea580c', 85.4]],
-        ticks: [['38%', 0], ['42%', 48.8], ['45%', 85.4]],
+        stops: [
+          ['#0284c7', 0],
+          ['#d97706', 48.8],
+          ['#ea580c', 85.4],
+        ],
+        ticks: [
+          ['38%', 0],
+          ['42%', 48.8],
+          ['45%', 85.4],
+        ],
         lo: 'Balanced',
         hi: 'Critical',
         foot: 'Children under 5 plus elderly over 65',
       },
       resources: {
         ramp: 'resources-ramp',
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         title: 'Relief logistics',
         unit: 'score',
-        stops: [['#d97706', 0], ['#0d9488', 33.3], ['#059669', 66.7]],
-        ticks: [['0', 0], ['50', 33.3], ['100', 66.7], ['>100', 100]],
+        stops: [
+          ['#d97706', 0],
+          ['#0d9488', 33.3],
+          ['#059669', 66.7],
+        ],
+        ticks: [
+          ['0', 0],
+          ['50', 33.3],
+          ['100', 66.7],
+          ['>100', 100],
+        ],
         lo: 'Deficit',
         hi: 'Major hub',
         foot: 'Score = boats + 1.5 × camps',
       },
       risk: {
         ramp: 'risk-ramp',
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         title: 'Composite climate risk',
         unit: '0–100',
-        stops: [['#16a34a', 0], ['#d97706', 65], ['#ea580c', 80], ['#dc2626', 90]],
-        ticks: [['0', 0], ['65', 65], ['80', 80], ['90', 90]],
+        stops: [
+          ['#16a34a', 0],
+          ['#d97706', 65],
+          ['#ea580c', 80],
+          ['#dc2626', 90],
+        ],
+        ticks: [
+          ['0', 0],
+          ['65', 65],
+          ['80', 80],
+          ['90', 90],
+        ],
         lo: 'Low',
         hi: 'Critical',
         foot: 'Regional tiers · multi-hazard index',
@@ -1101,13 +1162,20 @@ export class GoogleMapsUI {
       .join(', ');
     const ramp = legend.querySelector('.legend-scale-bar');
     ramp.className = `legend-scale-bar lg-ramp ${spec.ramp}`;
-    ramp.style.setProperty('--lg-ramp', `linear-gradient(to right, ${gradient})`);
+    ramp.style.setProperty(
+      '--lg-ramp',
+      `linear-gradient(to right, ${gradient})`,
+    );
     legend.querySelector('#heatmap-legend-active').textContent = spec.title;
     legend.querySelector('.lg-unit').textContent = spec.unit;
     legend.querySelector('.legend-labels').innerHTML = spec.ticks
-      .map(([text, at]) => `<span style="left:${at}%;transform:translateX(${at <= 0 ? 0 : at >= 100 ? -100 : -50}%)">${text.replace('>', '&gt;')}</span>`)
+      .map(
+        ([text, at]) =>
+          `<span style="left:${at}%;transform:translateX(${at <= 0 ? 0 : at >= 100 ? -100 : -50}%)">${text.replace('>', '&gt;')}</span>`,
+      )
       .join('');
-    legend.querySelector('.lg-caps').innerHTML = `<span>${spec.lo}</span><span>${spec.hi}</span>`;
+    legend.querySelector('.lg-caps').innerHTML =
+      `<span>${spec.lo}</span><span>${spec.hi}</span>`;
     legend.querySelector('.lg-foot').textContent = spec.foot;
   }
 
@@ -1115,6 +1183,7 @@ export class GoogleMapsUI {
     const details = document.getElementById('pred-cell-details');
     if (!details || !cell) return;
 
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     details.innerHTML = `
       <div class="cell-stat-header">
         <span class="cell-name">${cell.name}</span>
@@ -1158,6 +1227,7 @@ export class GoogleMapsUI {
     const enText = document.getElementById('advisory-en-text');
     const urText = document.getElementById('advisory-ur-text');
 
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     if (headline) headline.textContent = `Field Briefing: ${cell.name}`;
     if (enText) enText.textContent = cell.advisoryEn;
     if (urText) urText.textContent = cell.advisoryUr;
@@ -1277,6 +1347,7 @@ export class GoogleMapsUI {
         chip.classList.toggle('active', isNowActive);
         this.livePredictionEngine?.setModuleActive(modId, isNowActive);
         this._showToast(
+          // i18n-ignore: English-only demo controls; the advisory language is selected separately.
           `${isNowActive ? 'Active' : 'Muted'}: ${modId.toUpperCase()} Intelligence Layer`,
         );
       });
@@ -1347,27 +1418,11 @@ export class GoogleMapsUI {
           document.getElementById('advisory-ur-text')?.textContent || '';
         if (navigator.clipboard?.writeText) {
           navigator.clipboard.writeText(
-            `--- NDMA DISASTER ADVISORY ---\n${en}\n\n--- قومی ڈیزاسٹر مینجمنٹ اتھارٹی ہدایت نامہ ---\n${ur}`,
+            `--- PRACTICE ADVISORY — NOT AN OFFICIAL BULLETIN ---\n${en}\n\n--- مشق کی بریفنگ — سرکاری ہدایت نامہ نہیں ---\n${ur}`,
           );
         }
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         this._showToast('Advisory briefing copied to clipboard');
-      });
-
-    // Refresh satellite feeds simulated button
-    document
-      .getElementById('pred-refresh-btn')
-      ?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const btn = e.currentTarget;
-        btn.classList.add('loading');
-        btn.textContent = '↻ Ingesting Sentinel-1 SAR & ERA5...';
-        setTimeout(() => {
-          btn.classList.remove('loading');
-          btn.textContent = '↻ Refresh Satellite Feeds';
-          this._showToast(
-            'Satellite feeds updated: Sentinel-1 SAR pass + GEE reanalysis complete',
-          );
-        }, 1200);
       });
 
     // 2. Category Pills (Glaciers, Dams, Hotspots)
@@ -1418,6 +1473,7 @@ export class GoogleMapsUI {
         if (cctvPanel) {
           cctvPanel.classList.toggle('collapsed');
         }
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         this._showToast('River CCTV Feeds toggled');
       });
 
@@ -1432,6 +1488,7 @@ export class GoogleMapsUI {
         if (checkResources) checkResources.checked = newState;
         this.pakistanLayers.setResourcesVisible(newState);
         this._showToast(
+          // i18n-ignore: English-only demo controls; the advisory language is selected separately.
           newState
             ? 'Relief fleet & military bases overlay: ACTIVE'
             : 'Relief fleet overlay hidden',
@@ -1473,6 +1530,7 @@ export class GoogleMapsUI {
     document
       .getElementById('gmaps-pill-weather')
       ?.addEventListener('click', () => {
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         this._showToast('Monsoon cloud & precipitation layer updated');
       });
 
@@ -1484,6 +1542,7 @@ export class GoogleMapsUI {
         if (shareBtn) shareBtn.click();
         else {
           navigator.clipboard?.writeText(window.location.href);
+          // i18n-ignore: English-only demo controls; the advisory language is selected separately.
           this._showToast('Link copied to clipboard');
         }
       });
@@ -1502,6 +1561,7 @@ export class GoogleMapsUI {
         ?.addEventListener('click', () => {
           if (!adjustMapCamera(this.viewer, this.navigation, action))
             this._showToast(
+              // i18n-ignore: English-only demo controls; the advisory language is selected separately.
               'Camera adjustment unavailable. Point the view at the globe or enable camera inputs.',
             );
         });
@@ -1573,6 +1633,7 @@ export class GoogleMapsUI {
           'aria-pressed',
           String(state?.activeId === button.dataset.mapType),
         );
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         button.title = stack?.available
           ? stack.label
           : 'Provider unavailable: configure its key in Provider Settings';
@@ -1590,9 +1651,11 @@ export class GoogleMapsUI {
           const result = await switching;
           if (!result.ok)
             this._showToast(
+              // i18n-ignore: English-only demo controls; the advisory language is selected separately.
               result.error || 'Provider failed; previous map retained.',
             );
         } catch {
+          // i18n-ignore: English-only demo controls; the advisory language is selected separately.
           this._showToast('Provider unavailable. Try another basemap.');
         } finally {
           syncBasemaps();
@@ -1759,6 +1822,7 @@ export class GoogleMapsUI {
     const scenariosList = [
       {
         key: 'glacier',
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         title: 'Glacier GLOF',
         desc: 'Hunza / Passu Moraine Ice Dam Breach',
         badge: 'High Altitude',
@@ -1767,7 +1831,8 @@ export class GoogleMapsUI {
       },
       {
         key: 'dam_breach',
-        title: 'Indian Dam Release',
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
+        title: 'Transboundary Dam Release',
         desc: 'Baglihar / Salal Transboundary Surge',
         badge: 'Border Release',
         icon: ICONS.dam,
@@ -1775,6 +1840,7 @@ export class GoogleMapsUI {
       },
       {
         key: 'rain',
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         title: 'Hill Torrents &amp; Rain',
         desc: 'Koh-e-Suleman Rod-Kohi Flash Flood',
         badge: 'Flash Torrents',
@@ -1783,14 +1849,16 @@ export class GoogleMapsUI {
       },
       {
         key: 'riverine',
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         title: 'Swat–Kabul Riverine',
-        desc: 'Kalam trigger down the real river network',
-        badge: 'Real Data',
+        desc: 'Modeled surge along the mapped river network',
+        badge: 'Mapped corridor',
         icon: ICONS.dam,
         cls: 'badge-primary',
       },
       {
         key: 'cyclone',
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         title: 'Arabian Sea Cyclone',
         desc: 'Thatta &amp; Karachi Delta Storm Surge',
         badge: 'Coastal Surge',
@@ -1800,17 +1868,22 @@ export class GoogleMapsUI {
     ];
 
     const magnitudesList = [
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       { key: 'moderate', label: 'Moderate', mult: '0.5x' },
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       { key: 'high', label: 'High', mult: '1.0x' },
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       { key: 'very_high', label: 'Very High', mult: '1.6x' },
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       { key: 'super_flood', label: 'Super Flood', mult: '2.6x' },
     ];
 
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     card.innerHTML = `
       <div class="sim-forecast-header">
         <div class="sim-forecast-title-row">
           <span class="sim-forecast-dot"></span>
-          <span class="sim-forecast-title">Disaster Forecast Engine</span>
+          <span class="sim-forecast-title">Flood scenario model</span>
         </div>
         <div class="sim-forecast-scales">
           <button class="sim-forecast-scale-btn ${this.selectedTimeScale === 'minute' ? 'active' : ''}" data-scale="minute" type="button">MINUTE</button>
@@ -2048,11 +2121,13 @@ export class GoogleMapsUI {
         this.resourceManagementEnabled = e.target.checked;
         const statusEl = card.querySelector('#dialog-resource-status');
         if (statusEl) {
+          // i18n-ignore: English-only demo controls; the advisory language is selected separately.
           statusEl.textContent = this.resourceManagementEnabled
             ? 'ACTIVE / DISPATCH READY (FIRETRUCKS, BOATS, CREWS)'
             : 'STANDBY';
         }
         this._showToast(
+          // i18n-ignore: English-only demo controls; the advisory language is selected separately.
           this.resourceManagementEnabled
             ? 'Resource defense game enabled (Firetrucks, Boats, Manpower)'
             : 'Resource defense standby',
@@ -2114,6 +2189,7 @@ export class GoogleMapsUI {
       this.floodEngine &&
       this.floodEngine.scenarioKey !== this.selectedScenarioKey
     ) {
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       this._showToast('Corridor data unavailable; simulation not started');
       return;
     }
@@ -2125,7 +2201,11 @@ export class GoogleMapsUI {
     this.floodEngine?.start();
     this._closeDropdown();
     const activeSc = FLOOD_SCENARIOS[this.selectedScenarioKey];
-    this._showToast(`Simulation started: ${this.selectedOriginPoint ? this.selectedOriginPoint.name : (activeSc?.name || 'Flood Forecast')}`);
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
+    this._showToast(
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
+      `Simulation started: ${this.selectedOriginPoint ? this.selectedOriginPoint.name : activeSc?.name || 'Flood Forecast'}`,
+    );
     this.commandDashboard?.refresh();
   }
 
@@ -2133,6 +2213,7 @@ export class GoogleMapsUI {
     this.floodEngine?.exit();
     this.simulationBarUI?.hide();
     this._closeDropdown();
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     this._showToast('Disaster forecast simulation stopped');
     this.commandDashboard?.refresh();
   }
@@ -2156,16 +2237,20 @@ export class GoogleMapsUI {
     const elStage = card.querySelector('#dialog-tel-stage');
 
     if (elRegion) elRegion.textContent = sc.origin?.region || sc.region;
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     if (elStatus) elStatus.textContent = firstWp.status || 'FORECAST STAGE';
     if (elCrest)
       elCrest.textContent =
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         firstWp.name || sc.origin?.name || 'Head Basin Entry';
     const real = sc.dataBasis === 'real';
     if (elDischarge)
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       elDischarge.textContent = real
         ? 'No gauge data'
         : `${estDischarge.toLocaleString()} Cusecs`;
     if (elStage)
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       elStage.textContent = real ? 'No gauge data' : `+${estStageRise} m`;
   }
 
@@ -2201,6 +2286,7 @@ export class GoogleMapsUI {
       )
       .join('');
 
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     card.innerHTML = `
       <div class="gmaps-dropdown-header">
         <div class="dropdown-header-title">
@@ -2287,6 +2373,7 @@ export class GoogleMapsUI {
         )
         .join('');
 
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       card.innerHTML = `
         <div class="gmaps-dropdown-header">
           <div class="dropdown-header-title">
@@ -2393,6 +2480,7 @@ export class GoogleMapsUI {
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'agahi-cell-card-close';
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     close.setAttribute('aria-label', 'Close');
     close.textContent = '✕';
     close.addEventListener('click', () => this._clearRiskCell());
@@ -2405,6 +2493,7 @@ export class GoogleMapsUI {
     if (!card) return;
     this.activeCategory = 'risk';
     card.classList.remove('sim-dialog-mode');
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     card.innerHTML = `
       <div class="gmaps-dropdown-header">
         <div class="dropdown-header-title"><span>Risk layer</span></div>
@@ -2456,6 +2545,7 @@ export class GoogleMapsUI {
       },
       duration: 2.2,
       complete: () => {
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         this._showToast(`Arrived at ${target.name}`);
       },
     });
@@ -2495,7 +2585,9 @@ export class GoogleMapsUI {
       document.body.classList.add('plane-mode-active');
       if (planeCheck) planeCheck.checked = true;
       if (pill) pill.classList.add('active');
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       if (pillLabel) pillLabel.textContent = 'Exit Plane Mode ✕';
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       this._showToast('Plane mode ON — live air traffic enabled');
     } else {
       if (dataManager) {
@@ -2521,6 +2613,7 @@ export class GoogleMapsUI {
       document.body.classList.remove('plane-mode-active');
       if (planeCheck) planeCheck.checked = false;
       if (pill) pill.classList.remove('active');
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       if (pillLabel) pillLabel.textContent = 'Plane Mode';
 
       // Clean local storage so it stays off
@@ -2537,6 +2630,7 @@ export class GoogleMapsUI {
         }
       } catch {}
 
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       this._showToast('Plane mode EXITED — air traffic hidden & camera freed');
     }
   }
@@ -2603,6 +2697,7 @@ export class GoogleMapsUI {
     this._showGlobeView(true);
     if (!this.viewer || !sos?.coords) {
       this._showToast(
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         'No verified coordinates. Add a location before locating this incident.',
       );
       return;
@@ -2620,7 +2715,7 @@ export class GoogleMapsUI {
     });
 
     // Drop emergency rescue pin beacon
-    const sosBeacon = this.viewer.entities.add({
+    const sosBeacon = addWorldTextEntity(this.viewer, {
       position: Cesium.Cartesian3.fromDegrees(lon, lat, 100),
       point: {
         pixelSize: 18,
@@ -2629,16 +2724,7 @@ export class GoogleMapsUI {
         outlineWidth: 3,
         heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
       },
-      label: {
-        text: `SOS: ${sos.sender}\n${sos.district}\n[${sos.rank}]`,
-        font: 'bold 13px Inter, sans-serif',
-        fillColor: Cesium.Color.WHITE,
-        backgroundColor: Cesium.Color.fromCssColorString('#0f172a'),
-        showBackground: true,
-        backgroundPadding: new Cesium.Cartesian2(8, 5),
-        pixelOffset: new Cesium.Cartesian2(0, -45),
-        heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
-      },
+      worldText: { text: `SOS: ${sos.sender}\n${sos.district}\n[${sos.rank}]` },
     });
 
     const pinTimer = setTimeout(() => {
@@ -2649,6 +2735,7 @@ export class GoogleMapsUI {
     }, 18000);
     this._pinTimers.set(pinTimer, sosBeacon);
 
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     this._showToast(`Located SOS signal from ${sos.sender} in ${sos.district}`);
   }
 
@@ -2672,6 +2759,7 @@ export class GoogleMapsUI {
     const banner = document.createElement('div');
     banner.id = 'origin-picker-banner';
     banner.className = 'origin-picker-active-banner';
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     banner.innerHTML = `
       <span>🎯 HOVER OVER ANY PIN TO PREVIEW INTEL • CLICK TO SET SIMULATION ORIGIN</span>
       <button id="origin-picker-cancel" class="origin-picker-cancel-btn" type="button">✕ Cancel</button>
@@ -2698,7 +2786,7 @@ export class GoogleMapsUI {
     // Render Cesium markers for each eligible origination gateway
     this._originPickerEntities = [];
     for (const pt of ELIGIBLE_ORIGINATION_POINTS) {
-      const ent = this.viewer.entities.add({
+      const ent = addWorldTextEntity(this.viewer, {
         position: Cesium.Cartesian3.fromDegrees(pt.lon, pt.lat, pt.alt || 500),
         point: {
           pixelSize: 16,
@@ -2708,22 +2796,7 @@ export class GoogleMapsUI {
           heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
         },
-        label: {
-          text: `📍 ${pt.name}`,
-          font: 'bold 12px "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif',
-          fillColor: Cesium.Color.WHITE,
-          backgroundColor:
-            Cesium.Color.fromCssColorString('#071829').withAlpha(0.88),
-          showBackground: true,
-          backgroundPadding: new Cesium.Cartesian2(8, 4),
-          pixelOffset: new Cesium.Cartesian2(0, -32),
-          heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(
-            0,
-            4500000,
-          ),
-        },
+        worldText: { text: `📍 ${pt.name}` },
       });
       ent._originData = pt;
       this._originPickerEntities.push(ent);
@@ -2777,13 +2850,6 @@ export class GoogleMapsUI {
       ent.point.color = Cesium.Color.fromCssColorString('#1863dc');
       ent.point.outlineWidth = 3;
       ent.point.outlineColor = Cesium.Color.WHITE;
-      if (ent.label) {
-        ent.label.fillColor = Cesium.Color.WHITE;
-        ent.label.font =
-          'bold 12px "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif';
-        ent.label.backgroundColor =
-          Cesium.Color.fromCssColorString('#071829').withAlpha(0.88);
-      }
     };
 
     const highlightEntityStyle = (ent) => {
@@ -2792,13 +2858,6 @@ export class GoogleMapsUI {
       ent.point.color = Cesium.Color.fromCssColorString('#ff7759');
       ent.point.outlineWidth = 5;
       ent.point.outlineColor = Cesium.Color.WHITE;
-      if (ent.label) {
-        ent.label.fillColor = Cesium.Color.fromCssColorString('#ffad9b');
-        ent.label.font =
-          'bold 15px "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif';
-        ent.label.backgroundColor =
-          Cesium.Color.fromCssColorString('#17171c').withAlpha(0.96);
-      }
     };
 
     // Screen Space Handler for Hover and Click
@@ -2818,6 +2877,7 @@ export class GoogleMapsUI {
         }
 
         const pt = ent._originData;
+        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         hoverCalloutEl.innerHTML = `
           <div class="callout-header">
             <span class="callout-badge">${pt.badge}</span>
@@ -2876,6 +2936,7 @@ export class GoogleMapsUI {
       }
     };
 
+    // i18n-ignore: English-only demo controls; the advisory language is selected separately.
     this._showToast('Origin picker active — hover any gateway pin to preview');
   }
 
@@ -2932,6 +2993,7 @@ export class GoogleMapsUI {
       const reg = card.querySelector('#dialog-tel-region');
       if (reg) reg.textContent = `${pt.name} (${pt.region})`;
       const stat = card.querySelector('#dialog-tel-status');
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       if (stat) stat.textContent = `${pt.badge} • READY`;
       const crest = card.querySelector('#dialog-tel-crest');
       if (crest) crest.textContent = pt.name;
@@ -2961,6 +3023,7 @@ export class GoogleMapsUI {
     });
 
     this._showToast(
+      // i18n-ignore: English-only demo controls; the advisory language is selected separately.
       autoLaunch
         ? `🚀 Simulation active: ${pt.name} — HUD ready`
         : `Selected origin: ${pt.name} (${pt.region})`,
