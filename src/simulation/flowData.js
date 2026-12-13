@@ -131,7 +131,8 @@ export const ELIGIBLE_ORIGINATION_POINTS = [
     lon: 74.886,
     alt: 2540,
     badge: 'GLOF ACTIVE',
-    description: 'High-altitude moraine ice-dam failure sending sudden flash torrents into Indus headwaters.',
+    description:
+      'High-altitude moraine ice-dam failure sending sudden flash torrents into Indus headwaters.',
   },
   {
     id: 'origin_passu',
@@ -155,7 +156,8 @@ export const ELIGIBLE_ORIGINATION_POINTS = [
     lon: 72.698,
     alt: 450,
     badge: 'HYDEL DISCHARGE',
-    description: 'World largest earth-filled dam overflow discharging over 600,000 cfs downstream.',
+    description:
+      'World largest earth-filled dam overflow discharging over 600,000 cfs downstream.',
   },
   {
     id: 'origin_kabul_nowshera',
@@ -163,11 +165,12 @@ export const ELIGIBLE_ORIGINATION_POINTS = [
     name: 'Kabul River Funnel (Nowshera)',
     type: 'Riverine Super Flood',
     region: 'Nowshera / Charsadda, KP',
-    lat: 34.020,
-    lon: 71.980,
+    lat: 34.02,
+    lon: 71.98,
     alt: 285,
     badge: 'CRITICAL INFLOW',
-    description: 'Transboundary surge from Kabul & Swat rivers converging into Nowshera bottlenecks.',
+    description:
+      'Transboundary surge from Kabul & Swat rivers converging into Nowshera bottlenecks.',
   },
   {
     id: 'origin_baglihar_marala',
@@ -175,11 +178,12 @@ export const ELIGIBLE_ORIGINATION_POINTS = [
     name: 'Marala Headworks / Chenab Surge',
     type: 'Indian Dam Release',
     region: 'Sialkot / Gujrat Border',
-    lat: 32.670,
-    lon: 74.470,
+    lat: 32.67,
+    lon: 74.47,
     alt: 240,
     badge: 'TRANSBOUNDARY RELEASE',
-    description: 'Sudden high-velocity Indian dam releases into River Chenab threatening Punjab farmlands.',
+    description:
+      'Sudden high-velocity Indian dam releases into River Chenab threatening Punjab farmlands.',
   },
   {
     id: 'origin_sulaimanki',
@@ -187,11 +191,12 @@ export const ELIGIBLE_ORIGINATION_POINTS = [
     name: 'Sulaimanki Headworks (Sutlej River)',
     type: 'Indian Dam Release',
     region: 'Kasur / Bahawalnagar',
-    lat: 30.370,
-    lon: 73.870,
+    lat: 30.37,
+    lon: 73.87,
     alt: 180,
     badge: 'BORDER SURGE',
-    description: 'Sudden flood discharges from Harike/Ferozepur entering Punjab border districts.',
+    description:
+      'Sudden flood discharges from Harike/Ferozepur entering Punjab border districts.',
   },
   {
     id: 'origin_kohe_suleman',
@@ -199,11 +204,12 @@ export const ELIGIBLE_ORIGINATION_POINTS = [
     name: 'Koh-e-Suleman Hill Torrents',
     type: 'Hill Torrents & Cloudburst',
     region: 'Rajanpur & D.G. Khan',
-    lat: 29.850,
-    lon: 70.320,
+    lat: 29.85,
+    lon: 70.32,
     alt: 350,
     badge: 'FLASH TORRENT',
-    description: 'Severe monsoon cloudburst over Koh-e-Suleman sending violent rod-kohi surges into Indus plains.',
+    description:
+      'Severe monsoon cloudburst over Koh-e-Suleman sending violent rod-kohi surges into Indus plains.',
   },
   {
     id: 'origin_guddu',
@@ -215,7 +221,8 @@ export const ELIGIBLE_ORIGINATION_POINTS = [
     lon: 69.704,
     alt: 85,
     badge: 'SUPER FLOOD ZONE',
-    description: 'Sindh gateway handling pooled discharges of all five Punjab rivers.',
+    description:
+      'Sindh gateway handling pooled discharges of all five Punjab rivers.',
   },
   {
     id: 'origin_sukkur',
@@ -227,7 +234,8 @@ export const ELIGIBLE_ORIGINATION_POINTS = [
     lon: 68.847,
     alt: 65,
     badge: 'CRITICAL BOTTLENECK',
-    description: '66 sluice gates regulating water into 7 massive canals; high backwater inundation risk.',
+    description:
+      '66 sluice gates regulating water into 7 massive canals; high backwater inundation risk.',
   },
   {
     id: 'origin_keti_bandar',
@@ -235,11 +243,12 @@ export const ELIGIBLE_ORIGINATION_POINTS = [
     name: 'Indus Delta / Keti Bandar',
     type: 'Arabian Sea Cyclone Surge',
     region: 'Thatta & Karachi Coastal Belt',
-    lat: 24.150,
-    lon: 67.450,
+    lat: 24.15,
+    lon: 67.45,
     alt: 5,
     badge: 'COASTAL STORM SURGE',
-    description: 'Category 3-4 cyclone pushing 5-meter marine backflow up the Indus delta estuaries.',
+    description:
+      'Category 3-4 cyclone pushing 5-meter marine backflow up the Indus delta estuaries.',
   },
 ];
 
