@@ -28,4 +28,6 @@ The existing Agaahi intelligence system remains available through Risk Intel and
 
 ## Verification
 
+The existing DISPLAY ▸ **Draw** control adds map annotations for review. Areas and routes follow the ground; use Clear to remove annotations.
+
 Use `npm run build`, `npm test`, `npm run check:boundaries` and the focused browser scripts under `scripts/qa-*.mjs`. Run the development server first. Browser fixture checks isolate external providers and do not measure live tile availability or forecast accuracy.
