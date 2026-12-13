@@ -17,6 +17,7 @@ const browser = await puppeteer.launch({
   executablePath,
   args: ['--no-sandbox', '--disable-dev-shm-usage'],
 });
+const TILE_PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWMIyikHAAJJATbAR49fAAAAAElFTkSuQmCC';
 const checks = [];
 const check = (name, value) => {
   assert.ok(value, name);
@@ -33,6 +34,15 @@ try {
       return brand.right <= search.left && logo.right <= brand.right;
     });
   page.setDefaultTimeout(60000);
+  check(
+    'fixture map tiles decode in the browser',
+    await page.evaluate((png) => new Promise((resolve) => {
+      const image = new Image();
+      image.onload = () => resolve(image.naturalWidth === 1 && image.naturalHeight === 1);
+      image.onerror = () => resolve(false);
+      image.src = 'data:image/png;base64,' + png;
+    }), TILE_PNG),
+  );
   await page.setViewport({ width: 1280, height: 900 });
   const errors = [];
   const submissions = [];
@@ -91,7 +101,7 @@ try {
         contentType: 'image/png',
         headers: { 'access-control-allow-origin': '*' },
         body: Buffer.from(
-          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWMIyikHAAJJATbAR49fAAAAAElFTkSuQmCC',
+          TILE_PNG,
           'base64',
         ),
       });
