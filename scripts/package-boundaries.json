@@ -1674,6 +1674,7 @@
       "src/tools/queries/climate.js",
       "src/tools/views.js",
       "src/ui/commandDashboard.js",
+      "src/overlays/entityWorldText.js",
       "src/layers/pakistanLayers.js",
       "src/simulation/corridorResponse.js",
       "src/simulation/countryThreatPolygons.js",
