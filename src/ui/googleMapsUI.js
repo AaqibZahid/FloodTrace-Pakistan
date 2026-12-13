@@ -859,9 +859,6 @@ export class GoogleMapsUI {
         <button id="pred-copilot-btn" class="pred-btn-secondary" type="button" title="Ask Agahi Copilot about this grid and risk scores" style="background:#e0f2fe; border-color:#bae6fd; color:#0369a1;">
           <span>Ask Agahi Copilot ✦</span>
         </button>
-        <button id="pred-refresh-btn" class="pred-btn-secondary" type="button" title="Re-ingest Sentinel SAR and ERA5 reanalysis">
-          <span>↻ Feeds</span>
-        </button>
       </div>
     `;
 
@@ -1378,26 +1375,6 @@ export class GoogleMapsUI {
         }
         // i18n-ignore: English-only demo controls; the advisory language is selected separately.
         this._showToast('Advisory briefing copied to clipboard');
-      });
-
-    // Refresh satellite feeds simulated button
-    document
-      .getElementById('pred-refresh-btn')
-      ?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const btn = e.currentTarget;
-        btn.classList.add('loading');
-        // i18n-ignore: English-only demo controls; the advisory language is selected separately.
-        btn.textContent = '↻ Ingesting Sentinel-1 SAR & ERA5...';
-        setTimeout(() => {
-          btn.classList.remove('loading');
-          // i18n-ignore: English-only demo controls; the advisory language is selected separately.
-          btn.textContent = '↻ Refresh Satellite Feeds';
-          this._showToast(
-            // i18n-ignore: English-only demo controls; the advisory language is selected separately.
-            'Satellite feeds updated: Sentinel-1 SAR pass + GEE reanalysis complete',
-          );
-        }, 1200);
       });
 
     // 2. Category Pills (Glaciers, Dams, Hotspots)
