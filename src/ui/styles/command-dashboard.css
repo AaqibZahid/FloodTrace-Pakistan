@@ -89,8 +89,9 @@ body.cd-no-right {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   min-width: 0;
+  max-width: 190px;
 }
 
 .cd-logo {
