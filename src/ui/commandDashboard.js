@@ -90,13 +90,11 @@ const SOS_CATEGORY = {
   'p4-supply': 'Supply',
 };
 const PRIMARY_PILLS = [
+  '#gmaps-pill-rescue',
   '#gmaps-pill-risk',
   '#gmaps-pill-copilot',
   '#gmaps-pill-weather',
   '.gmaps-pill[data-category="dams"]',
-  '#gmaps-pill-planes',
-  '#gmaps-pill-cctv',
-  '#gmaps-pill-rescue',
 ];
 const PILL_LABELS = {
   'gmaps-pill-weather': 'Weather',
@@ -386,16 +384,16 @@ export class CommandDashboard {
       </div>
       <div class="cd-search-slot"></div>
       <nav class="cd-nav-slot" aria-label="Primary"></nav>
-      <div class="cd-live" title="Time since this page loaded">
+      <div class="cd-live" title="Demonstration · current Pakistan time. Scenarios are modeled.">
         <span class="cd-live-dot" aria-hidden="true"></span>
         <div class="cd-live-text">
-          <span class="cd-live-label">LIVE</span>
+          <span class="cd-live-label">DEMO</span>
           <span class="cd-live-time" data-r="live-time"></span>
         </div>
       </div>
-      <div class="cd-lang" role="group" aria-label="Language">
-        <button type="button" data-act="lang" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-act="lang" data-lang="ur" aria-pressed="false" lang="ur">اردو</button>
+      <div class="cd-lang" role="group" aria-label="Risk advisory language" title="Risk advisory language; dashboard controls remain in English">
+        <button type="button" data-act="lang" data-lang="en" aria-pressed="true" aria-label="Risk advisory in English">EN</button>
+        <button type="button" data-act="lang" data-lang="ur" aria-pressed="false" aria-label="Risk advisory in Urdu" lang="ur">اردو</button>
       </div>
       <div class="cd-header-actions">
         <button type="button" class="cd-btn cd-btn-outline cd-btn-sm" data-act="operations" aria-expanded="false" aria-controls="cd-operations">Operations</button>
@@ -517,10 +515,10 @@ export class CommandDashboard {
         <header class="cd-card-head">
           <span class="cd-card-icon">${icon('bolt')}</span>
           <div class="cd-card-titles">
-            <h2 id="cd-fc-title">Disaster Forecast Engine</h2>
-            <p>Select a scenario and run predictive simulation</p>
+            <h2 id="cd-fc-title">Flood scenario model</h2>
+            <p>Explore modeled floods; not a validated forecast</p>
           </div>
-          <button type="button" class="cd-icon-btn" data-act="collapse" aria-expanded="true" aria-label="Collapse Disaster Forecast Engine">${icon('minus')}</button>
+          <button type="button" class="cd-icon-btn" data-act="collapse" aria-expanded="true" aria-label="Collapse Flood scenario model">${icon('minus')}</button>
         </header>
         <div class="cd-card-body">
           <div class="cd-tiles" role="group" aria-label="Scenario">${tiles}</div>
@@ -688,7 +686,7 @@ export class CommandDashboard {
       <div class="cd-sys-stats">
         <div><span>FPS</span><b data-r="sys-fps">—</b></div>
         <div><span>Latency</span><b data-r="sys-latency">—</b></div>
-        <div><span>Data</span><b data-r="sys-fresh">—</b></div>
+        <div><span>Last fetch</span><b data-r="sys-fresh">—</b></div>
       </div>
       <button type="button" class="cd-switch-row" role="switch" aria-checked="false" data-act="lowbw" data-r="sys-lowbw"><span class="cd-switch" aria-hidden="true"></span>Low-bandwidth mode</button>`,
       'System status',
@@ -885,7 +883,7 @@ export class CommandDashboard {
     btn.setAttribute('aria-expanded', String(!collapsed));
     btn.setAttribute(
       'aria-label',
-      `${collapsed ? 'Expand' : 'Collapse'} Disaster Forecast Engine`,
+      `${collapsed ? 'Expand' : 'Collapse'} Flood scenario model`,
     );
     btn.innerHTML = icon(collapsed ? 'plus' : 'minus');
   }
@@ -1490,8 +1488,7 @@ export class CommandDashboard {
   tickClock() {
     const { r } = this;
     if (!r['live-time']) return;
-    const mins = Math.floor((Date.now() - this.loadedAt) / 60000);
-    r['live-time'].textContent = `${pktStamp()} (${mins < 1 ? 'just now' : `${mins} min ago`})`;
+    r['live-time'].textContent = pktStamp();
   }
 
   tickSlow() {
@@ -1511,7 +1508,7 @@ export class CommandDashboard {
     if (this.r['sys-fresh']) {
       const age = this.lastNetAt === null ? null : (Date.now() - this.lastNetAt) / 1000;
       this.r['sys-fresh'].textContent =
-        age === null ? '—' : age < 60 ? 'Live' : `${Math.floor(age / 60)}m ago`;
+        age === null ? '—' : age < 60 ? 'Recent' : `${Math.floor(age / 60)}m ago`;
     }
   }
 

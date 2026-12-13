@@ -946,7 +946,7 @@ export class GoogleMapsUI {
       <div class="bilingual-modal-card">
         <div class="bilingual-header">
           <div class="bilingual-title-group">
-            <span class="bilingual-badge">NDMA / PDMA EMERGENCY INTELLIGENCE ADVISORY</span>
+            <span class="bilingual-badge">PRACTICE ADVISORY · NOT AN OFFICIAL EMERGENCY BULLETIN</span>
             <h2 class="bilingual-headline" id="bilingual-headline">Field Briefing: Sukkur Barrage Bottleneck Corridor</h2>
           </div>
           <button id="bilingual-close-btn" class="bilingual-close-btn" type="button">✕</button>
@@ -954,18 +954,18 @@ export class GoogleMapsUI {
 
         <div class="bilingual-body">
           <div class="bilingual-column english-col">
-            <div class="lang-tag">ENGLISH BRIEFING (CABINET &amp; BUDGET BRIEFING)</div>
+            <div class="lang-tag">ENGLISH PRACTICE BRIEFING</div>
             <h4 class="advisory-sub" id="advisory-en-sub">Priority Hazard Assessment</h4>
             <p class="advisory-text" id="advisory-en-text"></p>
             
             <div class="advisory-metrics-box">
               <div class="advisory-metric">
-                <span class="k">Model Confidence:</span>
-                <span class="v">94.2% (Random Forest Classifier)</span>
+                <span class="k">Validation:</span>
+                <span class="v">Illustrative profile; accuracy not independently measured</span>
               </div>
               <div class="advisory-metric">
-                <span class="k">Data Feeds:</span>
-                <span class="v">Sentinel-1 SAR C-Band + ERA5 Atmospheric</span>
+                <span class="k">Basis:</span>
+                <span class="v">Preset demonstration profile; see Risk Intelligence for sourced grid data</span>
               </div>
               <div class="advisory-metric">
                 <span class="k">Recommended Action:</span>
@@ -975,18 +975,18 @@ export class GoogleMapsUI {
           </div>
 
           <div class="bilingual-column urdu-col" dir="rtl">
-            <div class="lang-tag">قومی ایمرجنسی ہدایت نامہ (فیلڈ بریفنگ)</div>
+            <div class="lang-tag">مشق کی بریفنگ — سرکاری ہدایت نامہ نہیں</div>
             <h4 class="advisory-sub" id="advisory-ur-sub">سیلابی خطرے کی فوری وارننگ</h4>
             <p class="advisory-text" id="advisory-ur-text"></p>
 
             <div class="advisory-metrics-box">
               <div class="advisory-metric">
-                <span class="k">ماڈل کا یقین:</span>
-                <span class="v">94.2 فیصد (مشین لرننگ ماڈل)</span>
+                <span class="k">تصدیق:</span>
+                <span class="v">نمائشی خاکہ؛ درستگی کی آزادانہ جانچ نہیں ہوئی</span>
               </div>
               <div class="advisory-metric">
-                <span class="k">ڈیٹا ذرائع:</span>
-                <span class="v">سینٹینل 1 ریڈار اور موسمیاتی ڈیٹا</span>
+                <span class="k">بنیاد:</span>
+                <span class="v">مشق کے لیے پہلے سے تیار کردہ نمائشی خاکہ</span>
               </div>
               <div class="advisory-metric">
                 <span class="k">تجویز کردہ اقدام:</span>
@@ -1347,7 +1347,7 @@ export class GoogleMapsUI {
           document.getElementById('advisory-ur-text')?.textContent || '';
         if (navigator.clipboard?.writeText) {
           navigator.clipboard.writeText(
-            `--- NDMA DISASTER ADVISORY ---\n${en}\n\n--- قومی ڈیزاسٹر مینجمنٹ اتھارٹی ہدایت نامہ ---\n${ur}`,
+            `--- PRACTICE ADVISORY — NOT AN OFFICIAL BULLETIN ---\n${en}\n\n--- مشق کی بریفنگ — سرکاری ہدایت نامہ نہیں ---\n${ur}`,
           );
         }
         this._showToast('Advisory briefing copied to clipboard');
@@ -1810,7 +1810,7 @@ export class GoogleMapsUI {
       <div class="sim-forecast-header">
         <div class="sim-forecast-title-row">
           <span class="sim-forecast-dot"></span>
-          <span class="sim-forecast-title">Disaster Forecast Engine</span>
+          <span class="sim-forecast-title">Flood scenario model</span>
         </div>
         <div class="sim-forecast-scales">
           <button class="sim-forecast-scale-btn ${this.selectedTimeScale === 'minute' ? 'active' : ''}" data-scale="minute" type="button">MINUTE</button>
