@@ -349,8 +349,8 @@ export const CITY_POIS = {
     name: 'Peshawar',
     groundElevation: 420,
     viewBounds: {
-      southwest: { lat: 34.1, lng: 71.35 },
-      northeast: { lat: 34.2, lng: 71.45 },
+      southwest: { lat: 34.01, lng: 71.35 },
+      northeast: { lat: 34.2, lng: 71.58 },
     },
     pois: [
       {
