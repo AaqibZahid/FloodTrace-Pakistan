@@ -508,7 +508,7 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
           </svg>
         </div>
         <div class="tactical-ai-btn-text">
-          <span class="tactical-ai-btn-title">Tactical AI</span>
+          <span class="tactical-ai-btn-title">Practice guide</span>
           <span id="tactical-ai-btn-sim-badge" class="tactical-ai-btn-sim-badge">STANDBY</span>
         </div>
         <div id="tactical-ai-unread-badge" class="tactical-ai-unread-badge hidden">0</div>
@@ -521,7 +521,7 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
           <div class="tactical-ai-header-left">
             <div class="tactical-ai-pulse-dot"></div>
             <div>
-              <div class="tactical-ai-header-title">TACTICAL AI COMMANDER</div>
+              <div class="tactical-ai-header-title">PRACTICE GUIDE</div>
               <div class="tactical-ai-header-subtitle">
                 <span id="tactical-ai-sim-id-label">SIM-PK-STANDBY</span> • 
                 <span id="tactical-ai-sim-state-label" class="state-idle">IDLE</span>
@@ -580,24 +580,24 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
           <!-- Initial welcome -->
           <div class="tactical-msg msg-assistant">
             <div class="msg-header">
-              <span class="msg-author">TACTICAL COMMANDER</span>
+              <span class="msg-author">PRACTICE GUIDE</span>
               <span class="msg-time">SYSTEM</span>
             </div>
             <div class="msg-body">
-              <strong>NDMA Tactical AI Intelligence online.</strong> Connected to active hydrodynamic simulation telemetry and nationwide emergency fleet reserves.
+              <strong>Practice guide ready.</strong> Uses modeled scenarios, fictional reports and a simulated resource pool. No real responder is contacted.
               <br/><br/>
-              Launch or pick any flood simulation to receive proactive operational briefings and tactical deployment orders.
+              Launch a scenario for deterministic local planning suggestions. Optional configured AI can help explain the exercise; its answers require review.
             </div>
           </div>
         </div>
 
         <!-- Quick Command Chips -->
         <div class="tactical-ai-chips">
-          <button class="tactical-chip" data-cmd="Proactive Briefing">📋 Operational Briefing</button>
-          <button class="tactical-chip" data-cmd="Deploy Firetruck">🚒 Deploy Firetruck</button>
-          <button class="tactical-chip" data-cmd="Deploy Boat">🚤 Deploy Rescue Boat</button>
-          <button class="tactical-chip" data-cmd="Deploy Crew">👷 Mobilize Crew</button>
-          <button class="tactical-chip" data-cmd="SOS Triage">🚨 SOS Triage</button>
+          <button class="tactical-chip" data-cmd="Proactive Briefing">📋 Practice briefing</button>
+          <button class="tactical-chip" data-cmd="Deploy Firetruck">🚒 Simulate firetruck</button>
+          <button class="tactical-chip" data-cmd="Deploy Boat">🚤 Simulate rescue boat</button>
+          <button class="tactical-chip" data-cmd="Deploy Crew">👷 Simulate crew</button>
+          <button class="tactical-chip" data-cmd="SOS Triage">🚨 Practice triage</button>
         </div>
 
         <!-- Input Bar -->
@@ -605,10 +605,10 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
           <textarea 
             id="tactical-ai-input" 
             class="tactical-ai-input" 
-            placeholder="Ask commander or type 'Deploy Firetruck'..." 
+            placeholder="Ask the practice guide or type 'Deploy Firetruck'..." 
             rows="1"
           ></textarea>
-          <button id="tactical-ai-send-btn" class="tactical-ai-send-btn" title="Send Directive">
+          <button id="tactical-ai-send-btn" class="tactical-ai-send-btn" title="Send practice question">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
               <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
             </svg>
@@ -817,11 +817,11 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
     let html = `
       <div class="tactical-msg msg-assistant">
         <div class="msg-header">
-          <span class="msg-author">TACTICAL COMMANDER</span>
-          <span class="msg-time">ONLINE</span>
+          <span class="msg-author">PRACTICE GUIDE</span>
+          <span class="msg-time">DEMO</span>
         </div>
         <div class="msg-body">
-          <strong>NDMA Tactical AI Intelligence online.</strong> Real-time situational awareness active.
+          <strong>Practice guide ready.</strong> Deterministic local suggestions, with optional configured AI. Modeled scenarios, fictional reports and resources are for simulation only; no agency is represented or contacted.
         </div>
       </div>
     `;
@@ -829,7 +829,7 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
     for (const msg of this.messages) {
       const isUser = msg.sender === 'user';
       const cssClass = isUser ? 'msg-user' : 'msg-assistant';
-      const author = isUser ? 'COMMANDER YOU' : 'TACTICAL AI';
+      const author = isUser ? 'YOU' : 'PRACTICE GUIDE';
 
       let body = this._formatMarkdown(msg.text);
 
@@ -842,8 +842,8 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
       ) {
         body += `
           <div class="msg-quick-actions">
-            <button class="msg-action-btn" data-action="deploy-ft">🚒 Dispatch Firetruck</button>
-            <button class="msg-action-btn" data-action="deploy-boat">🚤 Dispatch Rescue Boat</button>
+            <button class="msg-action-btn" data-action="deploy-ft">🚒 Simulate firetruck</button>
+            <button class="msg-action-btn" data-action="deploy-boat">🚤 Simulate rescue boat</button>
           </div>
         `;
       }
@@ -864,14 +864,14 @@ This deterministic guide is not a forecast or an agency directive. All dispatch 
       html += `
         <div class="tactical-msg msg-assistant msg-thinking">
           <div class="msg-header">
-            <span class="msg-author">TACTICAL AI</span>
-            <span class="msg-time">ANALYZING TELEMETRY...</span>
+            <span class="msg-author">PRACTICE GUIDE</span>
+            <span class="msg-time">PREPARING BRIEFING...</span>
           </div>
           <div class="msg-body">
             <span class="tactical-typing-dots">
               <span></span><span></span><span></span>
             </span>
-            Synthesizing hydrodynamic flood wavefront, resource deficits, and emergency triage orders...
+            Preparing an explanation of the modeled scenario and simulated resource needs...
           </div>
         </div>
       `;
