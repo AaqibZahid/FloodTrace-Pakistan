@@ -1,3 +1,4 @@
+import { addWorldTextEntity } from '../overlays/entityWorldText.js';
 /**
  * @module simulation/livePredictionEngine
  * @description Real-Time AI Risk Prediction & Earth Observation Pipeline Engine for Pakistan.
@@ -332,7 +333,7 @@ export class LivePredictionEngine {
       }
 
       // Central High-Precision Intelligence Marker & Label
-      const pinEntity = this.viewer.entities.add({
+      const pinEntity = addWorldTextEntity(this.viewer, {
         name: `Prediction Marker: ${cell.name}`,
         position: Cesium.Cartesian3.fromDegrees(cell.lon, cell.lat, 350),
         point: {
@@ -342,23 +343,7 @@ export class LivePredictionEngine {
           outlineWidth: 2,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
         },
-        // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
-        label: {
-          text: `${cell.name}\nScore: ${cell.compositeScore}/100 [${cell.compositeGrade}]\nSAR: ${cell.sarBackscatterDb} dB | LST: ${cell.lstAnomalyC}`,
-          font: '600 12px "Space Grotesk", -apple-system, sans-serif',
-          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-          fillColor: Cesium.Color.WHITE,
-          outlineColor: Cesium.Color.fromCssColorString('#17171c'),
-          outlineWidth: 3,
-          showBackground: true,
-          backgroundColor: Cesium.Color.fromCssColorString('#17171c').withAlpha(0.92),
-          backgroundPadding: new Cesium.Cartesian2(10, 6),
-          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-          pixelOffset: new Cesium.Cartesian2(0, -14),
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          scaleByDistance: new Cesium.NearFarScalar(1.0e3, 1.0, 5.0e6, 0.45),
-          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0.0, 4.5e6),
-        },
+        worldText: { text: `${cell.name}\nScore: ${cell.compositeScore}/100 [${cell.compositeGrade}]\nSAR: ${cell.sarBackscatterDb} dB | LST: ${cell.lstAnomalyC}` },
       });
       pinEntity.predictionCellData = cell;
       this._entities.push(pinEntity);
