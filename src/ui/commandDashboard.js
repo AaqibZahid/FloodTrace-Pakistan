@@ -386,10 +386,10 @@ export class CommandDashboard {
       </div>
       <div class="cd-search-slot"></div>
       <nav class="cd-nav-slot" aria-label="Primary"></nav>
-      <div class="cd-live" title="Time since this page loaded">
+      <div class="cd-live" title="Demonstration · current Pakistan time. Scenarios are modeled.">
         <span class="cd-live-dot" aria-hidden="true"></span>
         <div class="cd-live-text">
-          <span class="cd-live-label">LIVE</span>
+          <span class="cd-live-label">DEMO</span>
           <span class="cd-live-time" data-r="live-time"></span>
         </div>
       </div>
@@ -688,7 +688,7 @@ export class CommandDashboard {
       <div class="cd-sys-stats">
         <div><span>FPS</span><b data-r="sys-fps">—</b></div>
         <div><span>Latency</span><b data-r="sys-latency">—</b></div>
-        <div><span>Data</span><b data-r="sys-fresh">—</b></div>
+        <div><span>Last fetch</span><b data-r="sys-fresh">—</b></div>
       </div>
       <button type="button" class="cd-switch-row" role="switch" aria-checked="false" data-act="lowbw" data-r="sys-lowbw"><span class="cd-switch" aria-hidden="true"></span>Low-bandwidth mode</button>`,
       'System status',
@@ -1490,8 +1490,7 @@ export class CommandDashboard {
   tickClock() {
     const { r } = this;
     if (!r['live-time']) return;
-    const mins = Math.floor((Date.now() - this.loadedAt) / 60000);
-    r['live-time'].textContent = `${pktStamp()} (${mins < 1 ? 'just now' : `${mins} min ago`})`;
+    r['live-time'].textContent = pktStamp();
   }
 
   tickSlow() {
@@ -1511,7 +1510,7 @@ export class CommandDashboard {
     if (this.r['sys-fresh']) {
       const age = this.lastNetAt === null ? null : (Date.now() - this.lastNetAt) / 1000;
       this.r['sys-fresh'].textContent =
-        age === null ? '—' : age < 60 ? 'Live' : `${Math.floor(age / 60)}m ago`;
+        age === null ? '—' : age < 60 ? 'Recent' : `${Math.floor(age / 60)}m ago`;
     }
   }
 
