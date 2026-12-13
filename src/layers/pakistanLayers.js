@@ -303,6 +303,7 @@ export const RELIEF_RESOURCES = [
     lon: 73.08,
     radiusM: 28000,
     assets: '24x Mi-17 Heavy Lift & Bell 412 Rescue Squadrons',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     status: 'ACTIVE AIR BRIDGE',
     color: '#00e676',
   },
@@ -314,6 +315,7 @@ export const RELIEF_RESOURCES = [
     lon: 71.42,
     radiusM: 32000,
     assets: '60 Rescue Flotillas, 40k Food Rations, 18 Aircraft',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     status: 'FORWARD LOGISTICS CENTER',
     color: '#00e676',
   },
@@ -325,6 +327,7 @@ export const RELIEF_RESOURCES = [
     lon: 68.45,
     radiusM: 35000,
     assets: 'C-130 Hercules Staging & High-Water Amphibious Force',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     status: 'SUPER-FLOOD STAGING',
     color: '#00e676',
   },
@@ -336,6 +339,7 @@ export const RELIEF_RESOURCES = [
     lon: 68.86,
     radiusM: 25000,
     assets: '140 Evacuation Boats, Dive Teams, Water Ambulances',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     status: 'WATER SURFACE COMMAND',
     color: '#00e5ff',
   },
@@ -347,6 +351,7 @@ export const RELIEF_RESOURCES = [
     lon: 68.36,
     radiusM: 28000,
     assets: '55,000 Emergency Tents, Mobile Water Filtration Rigs',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     status: 'LOWER SINDH STOCKPILE',
     color: '#00e676',
   },
@@ -358,6 +363,7 @@ export const RELIEF_RESOURCES = [
     lon: 71.99,
     radiusM: 20000,
     assets: '350 Bed Field Hospital & Epidemic Control Unit',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     status: 'EMERGENCY MEDICAL',
     color: '#ff9100',
   },
@@ -369,6 +375,7 @@ export const RELIEF_RESOURCES = [
     lon: 66.97,
     radiusM: 30000,
     assets: 'Torrent Rapid Assessment & Satellite Uplink Post',
+    // i18n-ignore: English-only hackathon scenario labels; legacy map locales do not translate the exercise.
     status: 'PROVINCIAL COMMAND',
     color: '#00e676',
   },
