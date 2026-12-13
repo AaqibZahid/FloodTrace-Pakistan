@@ -203,8 +203,11 @@ export function createOverpassAlprSource({
 } = {}) {
   async function fetchAlprNodes(box, signal) {
     signal?.throwIfAborted();
-    if (!validTileBounds(box) || box.north - box.south > MAX_VIEWPORT_DEGREES ||
-        box.east - box.west > MAX_VIEWPORT_DEGREES)
+    if (
+      !validTileBounds(box) ||
+      box.north - box.south > MAX_VIEWPORT_DEGREES ||
+      box.east - box.west > MAX_VIEWPORT_DEGREES
+    )
       throw new TypeError('ALPR requires a bounded city viewport');
     const response = await fetchImpl(OVERPASS_URL, {
       method: 'POST',
