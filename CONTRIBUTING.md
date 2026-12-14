@@ -1,14 +1,14 @@
-# Contributing to God's Eye View
+# Contributing to FloodTrace Pakistan / Agaahi
 
-Thanks for being here. God's Eye View is an open foundation for live spatial intelligence in the browser, and it gets better when more people run it, break it, and extend it.
+FloodTrace Pakistan / Agaahi builds on the God's Eye View geospatial foundation. Contributions should preserve the existing map and provider contracts and keep modeled scenarios and practice responses clearly identified.
 
 ## Getting set up
 
 Use Node.js 24.14.x or 26.x (also enforced by `package.json`).
 
 ```bash
-git clone https://github.com/bilawalsidhu/gods-eye-view.git
-cd gods-eye-view
+git clone https://github.com/AaqibZahid/FloodTrace-Pakistan.git
+cd FloodTrace-Pakistan
 nvm install 24.14.0
 nvm use 24.14.0
 npm install
