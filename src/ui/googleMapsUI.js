@@ -1,13 +1,11 @@
 import { addWorldTextEntity } from '../overlays/entityWorldText.js';
 /**
  * @module ui/googleMapsUI
- * @description Google Maps Light Theme UI overlay for Agaahi:
- * - Crisp floating white search bar with hamburger menu, input, search icon, and directions/action button
- * - Horizontal category pills (Simulate Flood, Glaciers & GLOF, Dams & Barrages, Live CCTVs, Flood Hotspots, Relief Fleet, Weather)
- * - Floating interactive dropdown cards for points of interest
- * - Bottom-left Google Maps Layers card with layer switcher
- * - Bottom-right floating navigation capsule (+ / - zoom, 3D tilt, compass, locate)
- * - Bottom status strip with flood severity scale
+ * @description Agaahi's custom DOM controls over a Cesium viewer.
+ * The historical module name does not mean the map embeds Google Maps JS.
+ * Owns search, layer menus, camera buttons and simulation panels; the command
+ * dashboard composes their desktop presentation. Camera actions use the shared
+ * navigation controller, while basemap providers are selected by the scene.
  */
 
 import * as Cesium from 'cesium';
