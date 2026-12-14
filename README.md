@@ -47,7 +47,7 @@ Use fictional information in reports. Reports, priorities and assignments are ke
 
 The welcome and rescue screens extend the current map dashboard’s dark neutral surfaces, restrained borders, typography and controls. Operations starts collapsed. Population and resource entities are created only when enabled. Navigation buttons adjust around the inspected map point and respect camera input and distance limits. Basemap state comes from the map controller, including provider availability and fallback.
 
-## Scope and validation
+## Scope and limitations
 
 Modeled hazard → affected location → fictional incident → reviewed priority → simulated response. This is an interactive proof of concept, not validated forecasting or operational emergency infrastructure. Reports remain in the current tab. No practice action contacts real responders. Unknown locations require verified coordinates before simulated dispatch.
 
@@ -55,7 +55,7 @@ Optional remote AI is disabled without explicitly configured credentials; local 
 
 The existing Agaahi intelligence system remains available through Risk Intel and Copilot. Pipeline documentation is in [pipeline/agahi/README.md](pipeline/agahi/README.md); provenance and limitations remain in [DATA_SOURCES.md](DATA_SOURCES.md) and the intelligence panels. Risk scores and resource/travel estimates require independent evaluation before operational use.
 
-## Verification
+## Development
 
 The existing DISPLAY ▸ **Draw** control adds map annotations for review. Areas and routes follow the ground; use Clear to remove annotations.
 
