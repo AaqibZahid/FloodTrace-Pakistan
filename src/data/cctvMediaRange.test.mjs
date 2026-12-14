@@ -437,7 +437,8 @@ test('a client that disconnects mid-stream stops the upstream read', async (t) =
       upstreamReleased.promise,
       new Promise((_, reject) => {
         releaseDeadline = setTimeout(
-          () => reject(new Error('The upstream did not release after disconnect')),
+          () =>
+            reject(new Error('The upstream did not release after disconnect')),
           550,
         );
       }),
