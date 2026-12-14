@@ -1,6 +1,6 @@
 # FloodTrace Pakistan / Agaahi
 
-A hackathon proof of concept for exploring modeled floods and practicing response decisions in Pakistan. It connects **modeled hazard → affected location → fictional incident → reviewed priority → simulated response**.
+Originally built as a hackathon proof of concept, FloodTrace Pakistan / Agaahi is now being refined after the event. It explores modeled floods and practice response decisions in Pakistan, connecting **modeled hazard → affected location → fictional incident → reviewed priority → simulated response**.
 
 
 The current dark command dashboard, Agaahi risk grids, copilot and data pipelines are preserved. The entry and rescue exercise extend that interface.
