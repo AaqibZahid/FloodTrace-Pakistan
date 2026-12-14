@@ -5,6 +5,35 @@ Originally built as a hackathon proof of concept, FloodTrace Pakistan / Agaahi i
 
 The current dark command dashboard, Agaahi risk grids, copilot and data pipelines are preserved. The entry and rescue exercise extend that interface.
 
+## From hazard to a reviewed response
+
+The idea behind the prototype is to make each decision visible: explore a hazard, understand a reported need, review the priority, and approve a response within a limited resource pool. The map supplies context; the operator retains the allocation decision.
+
+```mermaid
+flowchart TB
+  Scenario["Choose a flood scenario, severity and timeline"] --> Map["Explore the modeled flood on the 3D map"]
+  Grid[("Bundled risk grids")] --> Map
+  Providers["Optional provider APIs"] -. "Geographical context" .-> Map
+  Map -->|Open Rescue| Report["Review a fictional incident and its coordinates"]
+  AI["Optional configured AI"] -. "Suggested fields for operator review" .-> Report
+  Report --> Priority["Explainable, rule-based priority"]
+  Map -. "Shared scenario context" .-> Priority
+  Priority --> Check{"Coordinates, access and resources checked?"}
+  Check -->|Blocked or incomplete| Report
+  Check -->|Ready| Approval["Operator approves simulated dispatch"]
+  Approval --> Reserve["Reserve a unit and personnel from the shared pool"]
+  Reserve --> Travel["Simulated map movement, then ON SCENE"]
+  Travel --> Complete["Operator confirms completion and releases the unit"]
+  Complete -. "Resources available for the next incident" .-> Check
+
+  classDef context fill:#e8f0fe,stroke:#5578a8,color:#172b4d;
+  classDef decision fill:#fff3d6,stroke:#a47722,color:#3d2b08;
+  class Grid,Providers,AI context;
+  class Check,Approval,Complete decision;
+```
+
+The browser's [exercise session](src/simulation/exerciseSession.js) shares scenario and resource state between the map and Rescue. [Priority rules](src/simulation/rescueAllocation.js) explain the reviewed need; the [resource simulation](src/simulation/resourceDefenseGame.js) owns reservations, movement and release. Optional AI can suggest fields, but does not approve incident dispatch. Reports and assignments remain in the current tab; refreshing resets the exercise.
+
 ## Try the demonstration
 
 Use Node 24.14 or newer; the allocation gates require Node 24. Run `npm install` and `npm run dev -- --host 127.0.0.1 --port 4173`, then open `http://127.0.0.1:4173`.
