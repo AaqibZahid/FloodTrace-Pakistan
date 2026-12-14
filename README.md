@@ -55,6 +55,29 @@ Optional remote AI is disabled without explicitly configured credentials; local 
 
 The existing Agaahi intelligence system remains available through Risk Intel and Copilot. Pipeline documentation is in [pipeline/agahi/README.md](pipeline/agahi/README.md); provenance and limitations remain in [DATA_SOURCES.md](DATA_SOURCES.md) and the intelligence panels. Risk scores and resource/travel estimates require independent evaluation before operational use.
 
+## How the 3D map works
+
+[CesiumJS](https://cesium.com/platform/cesiumjs/) draws the globe in the browser with WebGL. The default keyless view combines Esri satellite imagery with Re:Earth terrain; imagery tiles and terrain meshes stream in as the camera moves. OSM is an imagery fallback. Configured Google Photorealistic 3D Tiles provide an optional mesh-based view, including buildings where the provider has coverage.
+
+The search box, command dashboard and camera buttons are Agaahi's HTML/CSS interface. [Map navigation](src/ui/mapNavigation.js) translates zoom, rotation, tilt and north-reset actions into Cesium camera changes around the inspected location. The **3D** button changes camera tilt; it does not fetch or generate 3D buildings. Flood areas, exercise vehicles and labels are additional overlays. [Scene construction](src/app/scene.js) owns provider selection and [viewer setup](src/app/viewer.js) owns the renderer. See [application construction](docs/APPLICATION.md) for component lifetimes and [code boundaries](docs/CODE-BOUNDARIES.md) for dependency rules.
+
+## Repository guide
+
+| Location | What belongs here |
+| --- | --- |
+| `src/entry.js`, `src/main.js` | Welcome/rescue routing and map startup |
+| `src/app/`, `src/standalone/` | Viewer construction, component ownership and default configuration |
+| `src/ui/`, `src/overlays/` | Controls, panels, camera navigation and shared map text |
+| `src/simulation/`, `src/intelligence/` | Modeled scenarios, rescue allocation, risk grids and advisory tools |
+| `src/layers/`, `src/data/`, `src/sources/` | Optional geospatial layers, bundled datasets, source adapters and lifecycle state |
+| `server/` | Local provider APIs, optional AI endpoints and MCP server |
+| `public/`, `config/` | Runtime assets, event data and source configuration |
+| `pipeline/agahi/` | Risk-grid and derived-fact preparation |
+| `scripts/`, `build/`, `tools/` | Build, QA, formatting, boundary checks and integration tooling |
+| `docs/`, `pinokio/`, root deployment files | Architecture, provenance, launcher and deployment instructions |
+
+Tests live beside the modules they cover as `*.test.mjs`; they account for many of the source files. `node_modules/`, `dist/` and local cache/evidence folders are generated and ignored by Git. Compatibility facades and the optional non-flood layers retain existing controls and package exports.
+
 ## Development
 
 The existing DISPLAY ▸ **Draw** control adds map annotations for review. Areas and routes follow the ground; use Clear to remove annotations.
